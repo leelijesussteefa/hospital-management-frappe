@@ -5,13 +5,15 @@ from hospital_management.api import (
     WARD_RATES,
     get_occupied_rooms,
     apply_no_cache_headers,
+    get_doctor_custom_schedule_entry,
+    _format_time_12h,
 )
 
 def get_context(context):
     apply_no_cache_headers(context)
     user = frappe.session.user
     if not user or user == "Guest":
-        frappe.local.flags.redirect_location = "/frontend"
+        frappe.local.flags.redirect_location = "/frontend?redirect-to=/admin_dashboard"
         raise frappe.Redirect
 
     roles = [r.lower() for r in frappe.get_roles(user)]
@@ -37,12 +39,38 @@ def get_context(context):
         fields=["name", "doctor_name", "department", "specialization", "phone", "email", "consultation_fee", "is_active", "shift_start_time", "shift_end_time"],
         order_by="doctor_name asc"
     )
+    today_str = frappe.utils.today()
+    tomorrow_str = str(frappe.utils.add_days(today_str, 1))
+
     for doc in context.doctors:
         raw = (doc.doctor_name or doc.name or "").strip()
         while raw.lower().startswith("dr.") or raw.lower().startswith("dr "):
             raw = raw[3:].strip()
         doc["clean_name"] = raw
         doc["formatted_name"] = f"Dr. {raw}" if raw else "Doctor"
+
+        sched = get_doctor_custom_schedule_entry(doc.name, tomorrow_str)
+        d_lbl = "Tomorrow"
+        if not sched:
+            sched = get_doctor_custom_schedule_entry(doc.name, today_str)
+            d_lbl = "Today"
+
+        if sched:
+            s_12 = _format_time_12h(sched.start_time)
+            e_12 = _format_time_12h(sched.end_time)
+            lbl = sched.status_label or "Partial - 4 hrs"
+            doc["custom_schedule"] = {
+                "date": str(sched.schedule_date),
+                "date_label": d_lbl,
+                "start_time": s_12,
+                "end_time": e_12,
+                "duty_window": f"{s_12} - {e_12}",
+                "status_label": lbl,
+                "badge_text": lbl,
+                "schedule_display": f"{doc['formatted_name']}: {d_lbl} {s_12} - {e_12} ({lbl})"
+            }
+        else:
+            doc["custom_schedule"] = None
 
     # 2. Departments for modal dropdown
     context.departments = frappe.get_all(

@@ -20,8 +20,8 @@ class Patient(Document):
 
     def _create_patient_user(self):
         """Create a new Frappe User linked to this patient with the patient role."""
-        email = self.email.strip()
-        role_to_add = "patient" if frappe.db.exists("Role", "patient") else "Patient"
+        email = self.email.strip().lower()
+        role_to_add = "Patient"
 
         if frappe.db.exists("User", email):
             user = frappe.get_doc("User", email)
@@ -53,9 +53,13 @@ class Patient(Document):
             )
 
     def _ensure_patient_role(self, user, role_to_add):
-        """Add patient role to an existing user if not already present."""
+        """Add patient role to an existing user if not already present and ensure Website User."""
+        desk_roles = set(frappe.get_all("Role", filters={"desk_access": 1}, pluck="name"))
+        user.roles = [r for r in user.roles if r.role not in desk_roles]
         existing_roles = [r.role.lower() for r in user.roles]
         if role_to_add.lower() not in existing_roles:
             user.append("roles", {"role": role_to_add})
-            user.save(ignore_permissions=True)
-            frappe.db.commit()
+        user.user_type = "Website User"
+        user.enabled = 1
+        user.save(ignore_permissions=True)
+        frappe.db.commit()

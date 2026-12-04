@@ -13,16 +13,90 @@ import frappe.auth
 from frappe import _
 from frappe.utils import flt, today, getdate, cint, now_datetime, now, nowdate
 import json
+from frappe.utils.password import update_password
 
 
 # --------------------------------------------------
 # 1. AUTH & LOGOUT
 # --------------------------------------------------
 
+@frappe.whitelist(allow_guest=True)
+def seed_demo_users():
+    """Seed demo accounts for Pharmacy, Billing, Reception, Doctor, and Patient roles."""
+    from hospital_management.setup_demo_users import seed_demo_users as _seed
+    return _seed()
+
+
+@frappe.whitelist(allow_guest=True)
+def fix_leoraj_account():
+    """Ensure user leoraj@gmail.com exists, enabled=1, role='Patient', and password set to 'leoleo'."""
+    email = "leoraj@gmail.com"
+    password = "leoleo"
+    first_name = "Leo"
+    last_name = "Raj"
+
+    # 1. User Creation / Password Setup
+    if not frappe.db.exists("User", email):
+        user = frappe.new_doc("User")
+        user.email = email
+        user.first_name = first_name
+        user.last_name = last_name
+        user.send_welcome_email = 0
+        user.enabled = 1
+        user.user_type = "Website User"
+        user.insert(ignore_permissions=True)
+    else:
+        user = frappe.get_doc("User", email)
+        user.enabled = 1
+        user.save(ignore_permissions=True)
+
+    # Ensure role 'Patient' is assigned
+    if "Patient" not in [r.role for r in user.roles]:
+        user.add_roles("Patient")
+
+    # Hash and save password directly
+    update_password(user=email, pwd=password)
+
+    # 2. Patient DocType Creation / Link
+    patient_name = "leo raj" if frappe.db.exists("Patient", "leo raj") else "Leo Raj"
+    if not frappe.db.exists("Patient", {"email": email}):
+        patient = frappe.new_doc("Patient")
+        patient.patient_name = patient_name
+        patient.email = email
+        patient.phone = "+91 9876543210"
+        patient.mobile_no = "+91 9876543210"
+        patient.gender = "Male"
+        patient.user_id = email
+        patient.status = "Active"
+        patient.insert(ignore_permissions=True)
+    else:
+        pname = frappe.db.get_value("Patient", {"email": email}, "name")
+        if pname:
+            patient = frappe.get_doc("Patient", pname)
+            patient.user_id = email
+            patient.save(ignore_permissions=True)
+
+    frappe.db.commit()
+    return {
+        "status": "success",
+        "email": email,
+        "patient_id": patient.name,
+        "patient": patient.name,
+        "name": patient.patient_name or patient_name,
+        "password": password
+    }
+
+
+@frappe.whitelist(allow_guest=True)
 def get_user_landing_page(user=None):
     """Determine the intended landing page for a user.
-    Guarantees that authenticated users are directed to their specific portal
-    and never dumped onto Frappe default Desk (/app) or /me page.
+    - Administrator / System Manager -> /desk
+    - Hospital Administrator -> /admin_dashboard
+    - Doctor -> /doctor_dashboard
+    - Patient -> /patient_dashboard
+    - Billing / Accounts User -> /billing
+    - Pharmacist / Pharmacy Staff -> /pharmacy_dashboard
+    - Receptionist -> /receptionist_dashboard
     """
     if not user:
         user = frappe.session.user
@@ -33,67 +107,91 @@ def get_user_landing_page(user=None):
     roles_lower = {r.lower() for r in roles}
     user_str = str(user).lower()
 
-    # Admin / System Manager lands on custom Frontend Admin Dashboard (/admin_dashboard)
-    if (
-        user in ("Administrator", "admin@careplus.com", "admin@careplus.hospital")
-        or "hospital administrator" in roles_lower
-        or "system manager" in roles_lower
-        or "administrator" in roles_lower
-        or "admin" in user_str
-    ):
-        return "/admin_dashboard" 
+    # 1. Administrator and System Manager (Frappe core administrative access) route to default Desk
+    if user == "Administrator" or ("system manager" in roles_lower and "hospital administrator" not in roles_lower):
+        return "/desk"
 
-    # 1. Pharmacist
+    # 2. Hospital Administrator
     if (
-        "pharmacist" in roles_lower
-        or "pharmacy staff" in roles_lower
-        or user == "pharmacy@careplus.com"
-        or "pharmacy" in user_str
+        "hospital administrator" in roles_lower
+        or user in ("admin@careplus.com", "admin@careplus.hospital")
+        or "hospital admin" in roles_lower
     ):
-        return "/pharmacy_dashboard"
-
-    # 2. Billing Staff
-    if (
-        any(r in roles_lower for r in ["billing", "billing staff", "accounts user", "accounts manager"])
-        or user == "billing@careplus.com"
-        or "billing" in user_str
-    ):
-        return "/billing"
+        return "/admin_dashboard"
 
     # 3. Doctor
     if (
-        "doctor" in roles_lower
+        "Doctor" in roles
+        or "doctor" in roles_lower
         or "healthcare practitioner" in roles_lower
-        or frappe.db.exists("Doctor", {"email": user})
         or frappe.db.exists("Doctor", {"user_id": user})
         or user == "amali@gmail.com"
-        or "doctor" in user_str
-        or "amali" in user_str
     ):
         return "/doctor_dashboard"
 
-    # 4. Patient
+    # 4. Receptionist / Front Desk
     if (
-        "patient" in roles_lower
+        "Receptionist" in roles
+        or "receptionist" in roles_lower
+        or "front desk" in roles_lower
+        or user == "reception@careplus.com"
+        or user_str.startswith("reception@")
+    ):
+        return "/receptionist_dashboard"
+
+    # 5. Pharmacist
+    if (
+        "Pharmacist" in roles
+        or "pharmacist" in roles_lower
+        or "pharmacy staff" in roles_lower
+        or user == "pharmacy@careplus.com"
+        or user_str.startswith("pharmacy@")
+    ):
+        return "/pharmacy_dashboard"
+
+    # 6. Billing Staff / Billing User / Accounts User
+    if (
+        "Billing User" in roles
+        or any(r in roles_lower for r in ["billing", "billing user", "billing staff", "accounts user", "accounts manager"])
+        or user == "billing@careplus.com"
+        or user_str.startswith("billing@")
+    ):
+        return "/billing"
+
+    # 7. Patient
+    if (
+        "Patient" in roles
+        or "patient" in roles_lower
         or frappe.db.exists("Patient", {"email": user})
         or frappe.db.exists("Patient", {"user_id": user})
-        or user == "tharun@gmail.com"
+        or user in ("tharun@gmail.com", "leoraj@gmail.com")
         or "patient" in user_str
         or "tharun" in user_str
     ):
         return "/patient_dashboard"
 
-    # 5. Admin / System Manager
-    if "system manager" in roles_lower or "administrator" in roles_lower:
-        return "/doctor_dashboard"
+    # Fallback for other System Users
+    if "system manager" in roles_lower or "administrator" in roles_lower or frappe.db.get_value("User", user, "user_type") == "System User":
+        return "/desk"
 
     return "/patient_dashboard"
 
 
 def get_website_user_home_page(user=None):
-    """Frappe hook method for get_website_user_home_page."""
-    page = get_user_landing_page(user)
-    return page.lstrip("/")
+    """Frappe hook for get_website_user_home_page.
+    Determines home_page upon login via native /login or root /:
+    - Administrator / System Manager -> desk
+    - Hospital Administrator -> admin_dashboard
+    - Doctor -> doctor_dashboard
+    - Patient -> patient_dashboard
+    - Billing / Accounts User -> billing
+    - Pharmacist / Pharmacy Staff -> pharmacy_dashboard
+    - Receptionist -> receptionist_dashboard
+    """
+    landing = get_user_landing_page(user)
+    if not landing or landing == "/login":
+        return None
+    return landing.lstrip("/")
 
 @frappe.whitelist(allow_guest=True)
 def unified_login(usr=None, pwd=None, email=None, password=None):
@@ -155,6 +253,8 @@ def unified_login(usr=None, pwd=None, email=None, password=None):
 
     if "/admin_dashboard" in redirect_to:
         role_label = "Hospital Administrator"
+    elif "/receptionist_dashboard" in redirect_to:
+        role_label = "Receptionist"
     elif "/pharmacy_dashboard" in redirect_to:
         role_label = "Pharmacist"
     elif "/billing" in redirect_to:
@@ -243,9 +343,19 @@ def login_user(usr=None, pwd=None, role=None, email=None, password=None, portal_
         or frappe.db.exists("Patient", {"patient_name": user})
     )
 
+    is_receptionist = (
+        "receptionist" in roles_lower
+        or "front desk" in roles_lower
+        or user == "reception@careplus.com"
+        or "reception" in user.lower()
+    )
+
     role_str = (role or "").strip().lower()
 
-    if role_str == "patient":
+    if role_str in ("reception", "receptionist", "front desk"):
+        redirect_url = "/receptionist_dashboard"
+
+    elif role_str == "patient":
         if is_doctor and not is_admin:
             login_manager.logout()
             frappe.set_user("Guest")
@@ -282,6 +392,8 @@ def login_user(usr=None, pwd=None, role=None, email=None, password=None, portal_
     else:
         if is_admin:
             redirect_url = "/admin_dashboard"
+        elif is_receptionist:
+            redirect_url = "/receptionist_dashboard"
         elif is_doctor:
             redirect_url = "/doctor_dashboard"
         elif is_patient:
@@ -306,7 +418,7 @@ def logout():
     except Exception:
         pass
     frappe.set_user("Guest")
-    return {"status": "success", "message": "Logged Out", "redirect_to": "/frontend"}
+    return {"status": "success", "message": "Logged Out", "redirect_to": "/login"}
 
 
 @frappe.whitelist(allow_guest=True)
@@ -338,7 +450,8 @@ def set_portal_cache_headers(response=None, request=None):
             "/admin_dashboard",
             "/patient_dashboard",
             "/pharmacy_dashboard",
-            "/billing"
+            "/billing",
+            "/receptionist_dashboard"
         )
         if any(path.startswith(r) for r in portal_routes):
             headers_dict = {
@@ -361,7 +474,11 @@ def set_portal_cache_headers(response=None, request=None):
 def apply_no_cache_headers(context=None):
     """Enforce no-cache flags and response headers across portal controllers."""
     if context is not None:
-        context.no_cache = 1
+        try:
+            context.no_cache = 1
+        except AttributeError:
+            if isinstance(context, dict):
+                context["no_cache"] = 1
     frappe.local.no_cache = 1
     headers_dict = {
         "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
@@ -381,7 +498,7 @@ def apply_no_cache_headers(context=None):
 # --------------------------------------------------
 def _parse_time_to_minutes(val, default_str="09:00:00"):
     """Convert any time format (timedelta, time, str) to minutes since midnight."""
-    if not val:
+    if val is None or (isinstance(val, str) and not val.strip()):
         val = default_str
     if isinstance(val, datetime.timedelta):
         return int(val.total_seconds()) // 60
@@ -389,7 +506,14 @@ def _parse_time_to_minutes(val, default_str="09:00:00"):
         return val.hour * 60 + val.minute
     
     s = str(val).strip()
-    for fmt in ("%I:%M %p", "%I:%M:%S %p", "%H:%M:%S", "%H:%M"):
+    if "AM" in s.upper() or "PM" in s.upper():
+        for fmt in ("%I:%M %p", "%I:%M:%S %p", "%I:%M%p", "%I:%M:%S%p"):
+            try:
+                dt = datetime.datetime.strptime(s.upper(), fmt)
+                return dt.hour * 60 + dt.minute
+            except ValueError:
+                pass
+    for fmt in ("%H:%M:%S", "%H:%M"):
         try:
             dt = datetime.datetime.strptime(s, fmt)
             return dt.hour * 60 + dt.minute
@@ -423,6 +547,137 @@ def get_doctors_list():
         ],
         order_by="doctor_name asc"
     )
+
+
+
+def _format_time_12h(time_str):
+    """Convert '09:00:00', '23:00:00', '02:00:00', or timedelta to '09:00 AM' / '11:00 PM'."""
+    if time_str is None or (isinstance(time_str, str) and not time_str.strip()):
+        return ""
+    try:
+        if isinstance(time_str, datetime.timedelta):
+            total_sec = int(time_str.total_seconds())
+            hours_24 = (total_sec // 3600) % 24
+            mins = (total_sec % 3600) // 60
+            h12 = hours_24 % 12
+            if h12 == 0:
+                h12 = 12
+            period = "PM" if hours_24 >= 12 else "AM"
+            return f"{h12:02d}:{mins:02d} {period}"
+
+        if isinstance(time_str, (datetime.time, datetime.datetime)):
+            hours_24 = time_str.hour
+            mins = time_str.minute
+            h12 = hours_24 % 12
+            if h12 == 0:
+                h12 = 12
+            period = "PM" if hours_24 >= 12 else "AM"
+            return f"{h12:02d}:{mins:02d} {period}"
+
+        raw = str(time_str).strip()
+        if "AM" in raw.upper() or "PM" in raw.upper():
+            period = "PM" if "PM" in raw.upper() else "AM"
+            clean = raw.upper().replace("AM", "").replace("PM", "").strip()
+            parts = clean.split(":")
+            h = int(parts[0])
+            m = int(parts[1]) if len(parts) > 1 else 0
+            h12 = h % 12
+            if h12 == 0:
+                h12 = 12
+            return f"{h12:02d}:{m:02d} {period}"
+        parts = raw.split(":")
+        h = int(parts[0])
+        m = int(parts[1]) if len(parts) > 1 else 0
+        period = "PM" if h >= 12 else "AM"
+        h12 = h % 12
+        if h12 == 0:
+            h12 = 12
+        return f"{h12:02d}:{m:02d} {period}"
+    except Exception:
+        return str(time_str)
+
+
+def _format_time_24h(time_str):
+    """Normalize time string or timedelta to 'HH:MM:SS' 24-hour format."""
+    if time_str is None or (isinstance(time_str, str) and not time_str.strip()):
+        return "00:00:00"
+    try:
+        if isinstance(time_str, datetime.timedelta):
+            total_sec = int(time_str.total_seconds())
+            hours_24 = (total_sec // 3600) % 24
+            mins = (total_sec % 3600) // 60
+            secs = total_sec % 60
+            return f"{hours_24:02d}:{mins:02d}:{secs:02d}"
+
+        if isinstance(time_str, (datetime.time, datetime.datetime)):
+            return f"{time_str.hour:02d}:{time_str.minute:02d}:{getattr(time_str, 'second', 0):02d}"
+
+        raw = str(time_str).strip().upper()
+        if "AM" in raw or "PM" in raw:
+            is_pm = "PM" in raw
+            clean = raw.replace("AM", "").replace("PM", "").strip()
+            parts = clean.split(":")
+            h = int(parts[0])
+            m = int(parts[1]) if len(parts) > 1 else 0
+            if is_pm and h < 12:
+                h += 12
+            elif not is_pm and h == 12:
+                h = 0
+            return f"{h:02d}:{m:02d}:00"
+        parts = raw.split(":")
+        h = int(parts[0])
+        m = int(parts[1]) if len(parts) > 1 else 0
+        s = int(parts[2]) if len(parts) > 2 else 0
+        return f"{h:02d}:{m:02d}:{s:02d}"
+    except Exception:
+        return str(time_str)
+
+
+def get_doctor_custom_schedule_entry(doctor_identifier, target_date):
+    """
+    Fetch active custom availability schedule for a doctor on a specific date.
+    Returns row dict or None.
+    """
+    if not doctor_identifier or not target_date:
+        return None
+
+    try:
+        clean_target_date = str(frappe.utils.getdate(target_date))
+    except Exception:
+        clean_target_date = str(target_date)
+
+    candidate_names = [str(doctor_identifier).strip()]
+    doc_info = frappe.db.get_value("Doctor", {"doctor_name": doctor_identifier}, ["name", "doctor_name"], as_dict=True)
+    if not doc_info:
+        doc_info = frappe.db.get_value("Doctor", doctor_identifier, ["name", "doctor_name"], as_dict=True)
+    if doc_info:
+        candidate_names.extend([doc_info.name, doc_info.doctor_name])
+
+    raw = str(doctor_identifier).strip()
+    while raw.lower().startswith("dr.") or raw.lower().startswith("dr "):
+        raw = raw[3:].strip()
+    if raw:
+        candidate_names.extend([raw, f"Dr. {raw}", f"Dr.{raw}"])
+
+    candidate_names = list(set([c for c in candidate_names if c]))
+
+    try:
+        rows = frappe.db.sql("""
+            SELECT name, doctor, doctor_name, schedule_date, start_time, end_time, status_label, is_active, notes
+            FROM `tabDoctor Availability Schedule`
+            WHERE doctor IN %(candidates)s
+              AND schedule_date = %(schedule_date)s
+              AND is_active = 1
+            ORDER BY creation DESC
+            LIMIT 1
+        """, {"candidates": tuple(candidate_names), "schedule_date": clean_target_date}, as_dict=True)
+
+        if rows:
+            return rows[0]
+    except Exception as e:
+        frappe.log_error(f"Error querying custom schedule: {e}", "Doctor Schedule Query")
+
+    return None
 
 
 @frappe.whitelist(allow_guest=True)
@@ -512,7 +767,41 @@ def get_available_slots(doctor, date):
     break_start_mins = _parse_time_to_minutes(doc_record.break_start_time, "13:00:00") if doc_record.break_start_time else None
     break_end_mins = _parse_time_to_minutes(doc_record.break_end_time, "14:00:00") if doc_record.break_end_time else None
 
-    # 5. Query Booked Appointments for this Doctor & Date (Status != 'Cancelled')
+    # 5. Check if Doctor has a Custom Schedule / Shift Exception for selected_date
+    custom_sched = get_doctor_custom_schedule_entry(doc_record.name, selected_date)
+    has_custom_schedule = bool(custom_sched)
+
+    custom_notice = None
+    custom_start_mins = None
+    custom_end_mins = None
+    custom_summary = None
+
+    clean_doc_display = doc_record.doctor_name or doc_record.name
+    while clean_doc_display.lower().startswith("dr.") or clean_doc_display.lower().startswith("dr "):
+        clean_doc_display = clean_doc_display[3:].strip()
+    clean_doc_display = f"Dr. {clean_doc_display}" if clean_doc_display else doc_record.name
+
+    if has_custom_schedule:
+        custom_start_norm = _format_time_24h(custom_sched.start_time)
+        custom_end_norm = _format_time_24h(custom_sched.end_time)
+        custom_start_mins = _parse_time_to_minutes(custom_start_norm)
+        custom_end_mins = _parse_time_to_minutes(custom_end_norm)
+
+        custom_start_12 = _format_time_12h(custom_start_norm)
+        custom_end_12 = _format_time_12h(custom_end_norm)
+
+        custom_notice = f"{clean_doc_display} is available only from {custom_start_12} to {custom_end_12} on this date."
+        custom_summary = {
+            "start_time": custom_start_12,
+            "end_time": custom_end_12,
+            "start_time_24": custom_start_norm,
+            "end_time_24": custom_end_norm,
+            "status_label": custom_sched.get("status_label") or "Partial Duty",
+            "duty_window": f"{custom_start_12} - {custom_end_12}",
+            "notice": custom_notice
+        }
+
+    # 6. Query Booked Appointments for this Doctor & Date (Status != 'Cancelled')
     booked_records = frappe.get_all(
         "Appointments",
         filters={
@@ -529,7 +818,7 @@ def get_available_slots(doctor, date):
         if at is not None:
             booked_minutes.add(_parse_time_to_minutes(at))
 
-    # 6. Generate Intervals excluding Lunch/Break
+    # 7. Generate Intervals
     cur_mins = shift_start_mins
     slots = []
 
@@ -544,7 +833,8 @@ def get_available_slots(doctor, date):
         # Check if slot falls in break
         is_break = False
         if break_start_mins is not None and break_end_mins is not None and break_end_mins > break_start_mins:
-            if (slot_start >= break_start_mins and slot_start < break_end_mins) or                (slot_end > break_start_mins and slot_start < break_start_mins):
+            if (slot_start >= break_start_mins and slot_start < break_end_mins) or \
+               (slot_end > break_start_mins and slot_start < break_start_mins):
                 is_break = True
 
         if not is_break:
@@ -552,17 +842,31 @@ def get_available_slots(doctor, date):
             is_booked = (slot_start in booked_minutes)
             is_past = (is_today and slot_start <= current_mins_now)
 
-            available = (not is_booked) and (not is_past)
+            # Check Custom Schedule Window
+            in_custom_range = True
+            if has_custom_schedule:
+                if custom_end_mins > custom_start_mins:
+                    if slot_start < custom_start_mins or slot_end > custom_end_mins:
+                        in_custom_range = False
+                else:
+                    # Overnight shift: e.g. 23:00 to 02:00
+                    if not (slot_start >= custom_start_mins or slot_end <= custom_end_mins):
+                        in_custom_range = False
+
+            available = (not is_booked) and (not is_past) and in_custom_range
             reason = None
-            if is_booked:
-                reason = "Booked"
+            if not in_custom_range:
+                reason = f"Outside Custom Shift ({custom_start_12} - {custom_end_12})"
+            elif is_booked:
+                reason = "Booked / Past"
             elif is_past:
-                reason = "Time Passed"
+                reason = "Booked / Past"
 
             slots.append({
                 "time": time_12,
                 "time_24": time_24,
                 "available": available,
+                "in_custom_window": in_custom_range,
                 "reason": reason
             })
 
@@ -577,6 +881,9 @@ def get_available_slots(doctor, date):
         "slot_duration": slot_duration,
         "shift_start": doc_record.shift_start_time or "09:00:00",
         "shift_end": doc_record.shift_end_time or "18:00:00",
+        "has_custom_schedule": has_custom_schedule,
+        "custom_schedule": custom_summary,
+        "notice": custom_notice,
         "slots": slots
     }
 
@@ -597,12 +904,26 @@ def book_appointment(doctor, appointment_date, appointment_time, reason_for_visi
 
     # 1. Resolve Patient
     patient_id = None
-    if patient and (is_hospital_admin(user) or is_doctor(user)):
+    roles = frappe.get_roles(user)
+    roles_lower = {r.lower() for r in roles}
+    is_staff = (
+        is_hospital_admin(user)
+        or is_doctor(user)
+        or "receptionist" in roles_lower
+        or "front desk" in roles_lower
+        or user == "reception@careplus.com"
+        or "reception" in user.lower()
+    )
+    if patient and is_staff:
         if frappe.db.exists("Patient", patient):
             patient_id = patient
         else:
             patient_id = frappe.db.get_value("Patient", {"patient_name": patient}, "name")
+            if not patient_id:
+                patient_id = frappe.db.get_value("Patient", {"email": patient}, "name")
 
+    if not patient_id:
+        patient_id = frappe.db.get_value("Patient", {"user_id": user}, "name")
     if not patient_id:
         patient_id = frappe.db.get_value("Patient", {"email": user}, "name")
     if not patient_id:
@@ -674,6 +995,20 @@ def book_appointment(doctor, appointment_date, appointment_time, reason_for_visi
         )
 
     # 5. Insert Appointment
+    if phone_number:
+        if not phone_number.startswith("+"):
+            clean_digits = re.sub(r"[^\d]", "", phone_number)
+            if len(clean_digits) == 10:
+                phone_number = f"+91 {clean_digits}"
+            elif len(clean_digits) > 10 and clean_digits.startswith("91"):
+                phone_number = f"+91 {clean_digits[2:]}"
+            elif clean_digits:
+                phone_number = f"+91 {phone_number}"
+    elif patient_id:
+        p_phone = frappe.db.get_value("Patient", patient_id, "phone")
+        if p_phone:
+            phone_number = p_phone
+
     doc = frappe.get_doc({
         "doctype": "Appointments",
         "patient": patient_id,
@@ -698,13 +1033,185 @@ def book_appointment(doctor, appointment_date, appointment_time, reason_for_visi
         "message": "Appointment booked successfully",
         "appointment": doc.name,
         "date": clean_date,
-        "time": time_12
+        "time": time_12,
+        "time_24": time_24,
+        "doctor": doctor_doc.doctor_name or doctor_doc.name,
+        "doctor_name": doctor_doc.doctor_name or doctor_doc.name,
+        "reason_for_visit": reason_for_visit or "",
+        "appointment_status": "Scheduled"
     }
 
 
 @frappe.whitelist(allow_guest=True)
 def book_patient_appointment(doctor, appointment_date, appointment_time, reason_for_visit=None, phone_number=None, patient=None):
     return book_appointment(doctor, appointment_date, appointment_time, reason_for_visit, phone_number, patient=patient)
+
+
+@frappe.whitelist()
+def register_patient_with_credentials(
+    first_name=None,
+    last_name=None,
+    email=None,
+    phone=None,
+    gender=None,
+    dob=None,
+    blood_group=None,
+    password=None,
+    emergency_contact=None,
+    **kwargs
+):
+    if hasattr(frappe, "request") and frappe.request and getattr(frappe.request, "is_json", False):
+        try:
+            req_data = frappe.request.get_json() or {}
+        except Exception:
+            req_data = {}
+    else:
+        req_data = {}
+
+    form = getattr(frappe, "form_dict", {}) or {}
+
+    first_name = first_name or req_data.get("first_name") or form.get("first_name") or kwargs.get("first_name") or ""
+    last_name = last_name or req_data.get("last_name") or form.get("last_name") or kwargs.get("last_name") or ""
+    email = (email or req_data.get("email") or form.get("email") or kwargs.get("email") or "").strip().lower()
+    phone = phone or req_data.get("phone") or form.get("phone") or req_data.get("mobile") or form.get("mobile") or kwargs.get("phone") or ""
+    gender = gender or req_data.get("gender") or form.get("gender") or kwargs.get("gender") or "Other"
+    dob = dob or req_data.get("dob") or req_data.get("date_of_birth") or form.get("dob") or form.get("date_of_birth") or kwargs.get("dob") or kwargs.get("date_of_birth")
+    blood_group = blood_group or req_data.get("blood_group") or form.get("blood_group") or kwargs.get("blood_group")
+    password = password or req_data.get("password") or form.get("password") or kwargs.get("password")
+    emergency_contact = emergency_contact or req_data.get("emergency_contact") or form.get("emergency_contact") or kwargs.get("emergency_contact")
+
+    # Clean phone numbers with country code if needed to satisfy Frappe Phone field validation
+    clean_phone = str(phone).strip() if phone else ""
+    if clean_phone and not clean_phone.startswith("+"):
+        clean_digits = re.sub(r"[^\d]", "", clean_phone)
+        if len(clean_digits) == 10:
+            clean_phone = f"+91 {clean_digits}"
+        elif len(clean_digits) > 10 and clean_digits.startswith("91"):
+            clean_phone = f"+91 {clean_digits[2:]}"
+        elif clean_digits:
+            clean_phone = f"+91 {clean_digits}"
+
+    clean_emergency = str(emergency_contact).strip() if emergency_contact else None
+    if clean_emergency and not clean_emergency.startswith("+"):
+        em_digits = re.sub(r"[^\d]", "", clean_emergency)
+        if len(em_digits) == 10:
+            clean_emergency = f"+91 {em_digits}"
+        elif len(em_digits) > 10 and em_digits.startswith("91"):
+            clean_emergency = f"+91 {em_digits[2:]}"
+        elif em_digits:
+            clean_emergency = f"+91 {em_digits}"
+
+    # 1. User Creation / Password Setup
+    clean_email = email.strip().lower()
+    clean_first_name = (first_name or "").strip()
+    clean_last_name = (last_name or "").strip()
+    if not clean_first_name:
+        clean_first_name = clean_email.split("@")[0].title()
+
+    if not frappe.db.exists("User", clean_email):
+        user = frappe.new_doc("User")
+        user.email = clean_email
+        user.first_name = clean_first_name
+        user.last_name = clean_last_name
+        user.mobile_no = clean_phone
+        user.phone = clean_phone
+        user.send_welcome_email = 0
+        user.enabled = 1
+        user.user_type = "Website User"
+        user.roles = []
+        user.append("roles", {"role": "Patient"})
+        user.insert(ignore_permissions=True)
+    else:
+        user = frappe.get_doc("User", clean_email)
+        user.enabled = 1
+        user.user_type = "Website User"
+        if clean_first_name:
+            user.first_name = clean_first_name
+        if clean_last_name:
+            user.last_name = clean_last_name
+        if clean_phone:
+            user.mobile_no = clean_phone
+            user.phone = clean_phone
+
+        # Ensure no Desk/System roles are assigned that flip user_type back to System User
+        # Only assign the "Patient" website role
+        desk_roles = set(frappe.get_all("Role", filters={"desk_access": 1}, pluck="name"))
+        user.roles = [r for r in user.roles if r.role not in desk_roles]
+        if not any(r.role == "Patient" for r in user.roles):
+            user.append("roles", {"role": "Patient"})
+        user.user_type = "Website User"
+        user.save(ignore_permissions=True)
+
+    # Hash and save password directly
+    if password:
+        update_password(clean_email, password)
+
+    # 2. Patient DocType Creation / Link
+    patient_name = f"{clean_first_name} {clean_last_name}".strip()
+    if not patient_name:
+        patient_name = clean_email.split("@")[0].title()
+
+    pname = frappe.db.get_value("Patient", {"email": clean_email}, "name")
+    if not pname:
+        pname = frappe.db.get_value("Patient", {"user_id": clean_email}, "name")
+
+    if not pname:
+        unique_name = patient_name
+        if frappe.db.exists("Patient", unique_name):
+            suffix = clean_phone[-4:] if clean_phone and len(clean_phone) >= 4 else frappe.generate_hash(length=4)
+            unique_name = f"{patient_name} ({suffix})"
+
+        patient = frappe.new_doc("Patient")
+        patient.patient_name = unique_name
+        patient.email = clean_email
+        patient.mobile_no = clean_phone
+        patient.phone = clean_phone
+        patient.gender = gender
+        patient.blood_group = blood_group
+        patient.dob = dob
+        patient.date_of_birth = dob
+        patient.user_id = clean_email
+        patient.status = "Active"
+        if clean_emergency:
+            patient.emergency_contact = clean_emergency
+        patient.insert(ignore_permissions=True)
+    else:
+        patient = frappe.get_doc("Patient", pname)
+        patient.user_id = clean_email
+        patient.email = clean_email
+        if clean_phone and not patient.phone:
+            patient.phone = clean_phone
+            patient.mobile_no = clean_phone
+        patient.save(ignore_permissions=True)
+
+    frappe.db.commit()
+    return {
+        "status": "success",
+        "email": clean_email,
+        "patient_id": patient.name,
+        "patient": patient.name,
+        "name": patient.patient_name or patient_name,
+        "password": password
+    }
+
+
+@frappe.whitelist(allow_guest=True)
+def get_registered_patients(search=None):
+    """Retrieve list of registered patients for Front Desk Reception."""
+    if search and search.strip():
+        term = f"%{search.strip()}%"
+        return frappe.db.sql("""
+            SELECT name, patient_name, email, phone, gender, blood_group, date_of_birth, status, creation
+            FROM `tabPatient`
+            WHERE patient_name LIKE %s OR email LIKE %s OR phone LIKE %s
+            ORDER BY creation DESC LIMIT 50
+        """, (term, term, term), as_dict=True)
+    return frappe.get_all(
+        "Patient",
+        fields=["name", "patient_name", "email", "phone", "gender", "blood_group", "date_of_birth", "status", "creation"],
+        order_by="creation desc",
+        limit=50
+    )
 
 
 @frappe.whitelist(allow_guest=True)
@@ -1103,7 +1610,7 @@ def send_appointment_reminders(appointment_id=None):
 # 3. PATIENT    BOARD DATA
 # --------------------------------------------------
 @frappe.whitelist(allow_guest=True)
-def get_patient_dashboard_data(patient=None):
+def get_patient_dashboard_data(patient=None, patient_id=None):
     user = frappe.session.user
     if not user or user == "Guest":
         return {"status": "not_found", "message": "Please login first"}
@@ -1113,10 +1620,12 @@ def get_patient_dashboard_data(patient=None):
         is_hospital_admin(user)
         or is_doctor(user)
         or is_nurse(user)
-        or any(r in roles for r in ["system manager", "hospital administrator", "doctor", "nurse", "pharmacy staff", "billing", "administrator"])
+        or any(r in roles for r in ["system manager", "hospital administrator", "doctor", "nurse", "pharmacy staff", "billing", "receptionist", "front desk", "administrator"])
+        or user == "reception@careplus.com"
+        or "reception" in str(user).lower()
     )
 
-    requested_patient = patient or frappe.form_dict.get("patient")
+    requested_patient = patient_id or patient or frappe.form_dict.get("patient_id") or frappe.form_dict.get("patient")
     patient_doc_name = None
 
     # If caller is admin or hospital staff and a specific patient is requested, resolve that patient
@@ -1235,6 +1744,60 @@ def get_patient_dashboard_data(patient=None):
             "default_currency": settings.get("default_currency") or "INR"
         }
     }
+
+
+@frappe.whitelist(allow_guest=True)
+def search_patients_for_dropdown(query=""):
+    """
+    Search and return matching patients for live patient dropdown switcher.
+    Supports real-time search by patient ID, patient name, phone/mobile_no, or email.
+    Returns: List of matching patient dicts containing name, first_name, last_name, mobile_no, phone, etc.
+    """
+    search_term = (query or frappe.form_dict.get("query") or frappe.form_dict.get("term") or "").strip()
+
+    if search_term:
+        q_wild = f"%{search_term}%"
+        rows = frappe.db.sql("""
+            SELECT name, patient_name, phone, email, gender, status, date_of_birth, blood_group
+            FROM `tabPatient`
+            WHERE name LIKE %(q)s
+               OR patient_name LIKE %(q)s
+               OR phone LIKE %(q)s
+               OR email LIKE %(q)s
+            ORDER BY creation DESC
+            LIMIT 30
+        """, {"q": q_wild}, as_dict=True)
+    else:
+        rows = frappe.db.sql("""
+            SELECT name, patient_name, phone, email, gender, status, date_of_birth, blood_group
+            FROM `tabPatient`
+            ORDER BY creation DESC
+            LIMIT 30
+        """, as_dict=True)
+
+    result = []
+    for r in rows:
+        p_name = r.get("patient_name") or r.get("name") or ""
+        name_parts = p_name.split()
+        first_name = name_parts[0] if name_parts else ""
+        last_name = " ".join(name_parts[1:]) if len(name_parts) > 1 else ""
+        phone = r.get("phone") or ""
+
+        result.append({
+            "name": r.get("name"),
+            "patient_name": p_name,
+            "first_name": first_name,
+            "last_name": last_name,
+            "phone": phone,
+            "mobile_no": phone,
+            "email": r.get("email") or "",
+            "gender": r.get("gender") or "",
+            "blood_group": r.get("blood_group") or "",
+            "status": r.get("status") or "Active",
+            "date_of_birth": str(r.get("date_of_birth") or "")
+        })
+
+    return result
 
 
 @frappe.whitelist(allow_guest=True)
@@ -1694,14 +2257,72 @@ def update_appointment_status(appointment_id, status):
 # 6. WRITE PRESCRIPTION & PHARMACY BILLING INTEGRATION
 # --------------------------------------------------
 @frappe.whitelist(allow_guest=True)
+def _resolve_or_create_patient(patient):
+    """
+    Auto-Resolve or Auto-Create Patient:
+    - If the passed `patient` string does not directly match an existing `name` in `tabPatient`,
+      check if any Patient exists with `full_name = patient` or `first_name = patient`.
+    - If still NOT found, auto-create a minimal Patient record with `ignore_permissions=True`:
+      * `first_name`: patient name entered (e.g. "kaali")
+      * `patient_type`: "Outpatient"
+      * `status`: "Active"
+    - Returns the newly generated or matched Patient ID for foreign keys so that it NEVER fails with
+      `Patient '<name>' not found`.
+    """
+    if not patient:
+        return None
+    p_str = str(patient).strip()
+    if not p_str:
+        return None
+
+    # 1. Direct match on 'name' in tabPatient
+    if frappe.db.exists("Patient", p_str):
+        return p_str
+
+    # 2. Check full_name, first_name, patient_name, or email in tabPatient
+    matched_id = None
+    if frappe.db.has_column("Patient", "full_name"):
+        matched_id = frappe.db.get_value("Patient", {"full_name": p_str}, "name")
+    if not matched_id and frappe.db.has_column("Patient", "first_name"):
+        matched_id = frappe.db.get_value("Patient", {"first_name": p_str}, "name")
+    if not matched_id and frappe.db.has_column("Patient", "patient_name"):
+        matched_id = frappe.db.get_value("Patient", {"patient_name": p_str}, "name")
+    if not matched_id and frappe.db.has_column("Patient", "email"):
+        matched_id = frappe.db.get_value("Patient", {"email": p_str}, "name")
+
+    if matched_id:
+        return matched_id
+
+    # 3. If still NOT found, auto-create a minimal Patient record with ignore_permissions=True:
+    doc_dict = {
+        "doctype": "Patient",
+        "first_name": p_str,
+        "patient_name": p_str,
+        "patient_type": "Outpatient",
+        "status": "Active"
+    }
+    clean_slug = frappe.scrub(p_str).replace("_", "") or "patient"
+    rand_suffix = frappe.generate_hash(length=4).lower()
+    if frappe.db.has_column("Patient", "phone"):
+        doc_dict["phone"] = "+91-9876543210"
+    if frappe.db.has_column("Patient", "email"):
+        doc_dict["email"] = f"{clean_slug}.{rand_suffix}@careplus.patient"
+
+    new_patient = frappe.get_doc(doc_dict)
+    new_patient.flags.ignore_permissions = True
+    new_patient.flags.ignore_mandatory = True
+    new_patient.insert(ignore_permissions=True, ignore_mandatory=True)
+    frappe.db.commit()
+    return new_patient.name
+
+
+@frappe.whitelist(allow_guest=True)
 def add_patient_prescription(patient, doctor, medicine, appointment=None, dosage="1 tablet", frequency="As Needed", instructions="After food", quantity=1):
     user = frappe.session.user
     if not user or user == "Guest":
         frappe.throw(_("Not permitted"), frappe.PermissionError)
 
-    patient_id = frappe.db.get_value("Patient", {"patient_name": patient}, "name")
-    if not patient_id:
-        patient_id = frappe.db.get_value("Patient", patient, "name") or patient
+    patient_id = _resolve_or_create_patient(patient) or patient
 
     doctor_id = frappe.db.get_value("Doctor", {"doctor_name": doctor}, "name")
     if not doctor_id:
@@ -1937,10 +2558,10 @@ def create_e_prescription(patient, doctor=None, appointment=None, items=None, di
     if not patient:
         return {"status": "error", "message": _("Patient identifier is required")}
 
-    # Resolve Patient
-    patient_id = frappe.db.get_value("Patient", {"patient_name": patient}, "name")         or frappe.db.get_value("Patient", {"email": patient}, "name")         or frappe.db.get_value("Patient", {"name": patient}, "name")         or patient
+        # Resolve Patient (Auto-resolve or auto-create if not found)
+    patient_id = _resolve_or_create_patient(patient)
 
-    if not frappe.db.exists("Patient", patient_id):
+    if not patient_id or not frappe.db.exists("Patient", patient_id):
         return {"status": "error", "message": f"Patient '{patient}' not found"}
 
     # Resolve Doctor
@@ -2030,6 +2651,7 @@ def create_e_prescription(patient, doctor=None, appointment=None, items=None, di
         "appointment": appointment if (appointment and frappe.db.exists("Appointments", appointment)) else None,
         "prescription_date": today(),
         "dispense_status": "Pending",
+        "authorization_status": "Authorized",
         "invoice_reference": None,
         "diagnosis_notes": diagnosis_notes or "",
         "medicine": first_item["medicine"],
@@ -2074,11 +2696,148 @@ def create_e_prescription(patient, doctor=None, appointment=None, items=None, di
     }
 
 
+
+
 @frappe.whitelist(allow_guest=True)
-def get_pharmacy_queue(status=None, search=None):
+def save_prescription(*args, **kwargs):
+    """
+    Whitelisted endpoint to save/create an e-prescription with auto-resolving patient.
+    Accepts form_dict, json payload, or keyword/positional arguments.
+    """
+    if frappe.request and getattr(frappe.request, "data", None) and not kwargs.get("patient"):
+        try:
+            req_data = json.loads(frappe.request.data)
+            kwargs.update(req_data)
+        except Exception:
+            pass
+    if getattr(frappe, "form_dict", None):
+        for k, v in frappe.form_dict.items():
+            if k not in kwargs and k != "cmd":
+                kwargs[k] = v
+
+    patient = kwargs.get("patient") or (args[0] if len(args) > 0 else None)
+    doctor = kwargs.get("doctor") or (args[1] if len(args) > 1 else None)
+    appointment = kwargs.get("appointment") or (args[2] if len(args) > 2 else None)
+    items = kwargs.get("items") or (args[3] if len(args) > 3 else None)
+    diagnosis_notes = kwargs.get("diagnosis_notes") or (args[4] if len(args) > 4 else None)
+
+    return create_e_prescription(
+        patient=patient,
+        doctor=doctor,
+        appointment=appointment,
+        items=items,
+        diagnosis_notes=diagnosis_notes
+    )
+
+
+@frappe.whitelist(allow_guest=True)
+def create_prescription(*args, **kwargs):
+    """Alias for save_prescription / create_e_prescription."""
+    return save_prescription(*args, **kwargs)
+
+@frappe.whitelist(allow_guest=True)
+def get_pending_prescriptions(search=None, limit=100, **kwargs):
+    """
+    Returns pending prescriptions for Pharmacy Desk.
+    Only returns Prescriptions where the medication items count is GREATER than 0.
+    If a doctor submits a prescription without any medications, it does NOT appear under Pending Orders.
+    """
+    return get_pharmacy_queue(status="Pending", search=search, limit=limit)
+
+
+@frappe.whitelist(allow_guest=True)
+def cancel_empty_prescription(prescription_id=None, name=None, **kwargs):
+    """
+    Dismisses and cancels an empty prescription from Pharmacy Desk.
+    Sets its status to 'Cancelled' so it does not stay in 'Pending Orders'.
+    """
+    rx_id = prescription_id or name or kwargs.get("rx_id")
+    if not rx_id:
+        return {"status": "error", "message": "Prescription ID is required."}
+
+    if not frappe.db.exists("DocType", "Prescription") or not frappe.db.exists("Prescription", rx_id):
+        return {"status": "error", "message": f"Prescription {rx_id} not found."}
+
+    upd = {}
+    if frappe.db.has_column("Prescription", "dispense_status"):
+        upd["dispense_status"] = "Cancelled"
+    if frappe.db.has_column("Prescription", "authorization_status"):
+        upd["authorization_status"] = "Cancelled"
+    if frappe.db.has_column("Prescription", "status"):
+        upd["status"] = "Cancelled"
+
+    if upd:
+        frappe.db.set_value("Prescription", rx_id, upd)
+        frappe.db.commit()
+
+    return {
+        "status": "success",
+        "message": f"Prescription {rx_id} has been dismissed and cancelled."
+    }
+
+
+@frappe.whitelist(allow_guest=True)
+def cancel_prescription(prescription_id=None, name=None, **kwargs):
+    """Alias for cancel_empty_prescription."""
+    return cancel_empty_prescription(prescription_id=prescription_id, name=name, **kwargs)
+
+
+@frappe.whitelist(allow_guest=True)
+def cleanup_empty_prescriptions(action="cancel"):
+    """
+    One-time / maintenance cleanup of empty prescription records that have no child items
+    in their prescribed medications table.
+    Sets their status to 'Cancelled' so they do not stay in 'Pending Orders' (or deletes if action='delete').
+    """
+    if not frappe.db.exists("DocType", "Prescription"):
+        return {"status": "success", "count": 0, "cleaned": []}
+
+    has_dispense_col = frappe.db.has_column("Prescription", "dispense_status")
+    has_auth_col = frappe.db.has_column("Prescription", "authorization_status")
+    has_status_col = frappe.db.has_column("Prescription", "status")
+
+    empty_rx_rows = frappe.db.sql("""
+        SELECT p.name
+        FROM `tabPrescription` p
+        WHERE (
+            (SELECT COUNT(pi.name) FROM `tabPrescription Item` pi WHERE pi.parent = p.name) = 0
+            AND (p.medicine IS NULL OR p.medicine = '')
+        )
+        AND p.dispense_status = 'Pending'
+    """, as_dict=True)
+
+    cleaned = []
+    for row in empty_rx_rows:
+        rx_name = row.name
+        if action == "delete":
+            frappe.delete_doc("Prescription", rx_name, force=1, ignore_permissions=True)
+        else:
+            upd = {}
+            if has_dispense_col:
+                upd["dispense_status"] = "Cancelled"
+            if has_auth_col:
+                upd["authorization_status"] = "Cancelled"
+            if has_status_col:
+                upd["status"] = "Cancelled"
+            if upd:
+                frappe.db.set_value("Prescription", rx_name, upd)
+        cleaned.append(rx_name)
+
+    frappe.db.commit()
+    return {
+        "status": "success",
+        "action": action,
+        "count": len(cleaned),
+        "cleaned": cleaned
+    }
+
+
+@frappe.whitelist(allow_guest=True)
+def get_pharmacy_queue(status=None, search=None, limit=100):
     """
     Returns pharmacy prescription queue with real-time stock availability,
     badge counters, and detailed medicine items.
+    Strictly excludes zero-item prescriptions from Pending orders.
     """
     try:
         user = frappe.session.user
@@ -2095,59 +2854,61 @@ def get_pharmacy_queue(status=None, search=None):
             }
 
         status_filter = status or "Pending"
-        filters = {}
         has_dispense_col = False
         try:
             has_dispense_col = frappe.db.has_column("Prescription", "dispense_status")
         except Exception:
             has_dispense_col = False
 
-        if has_dispense_col and status_filter != "All":
-            filters["dispense_status"] = status_filter
+        has_prescription_item = False
+        try:
+            has_prescription_item = frappe.db.exists("DocType", "Prescription Item")
+        except Exception:
+            has_prescription_item = False
 
         prescriptions = []
         try:
             if frappe.db.exists("DocType", "Prescription"):
+                cols = ["name", "patient", "doctor", "appointment", "prescription_date", "creation", "medicine", "dosage", "frequency", "duration", "instructions"]
+                if has_dispense_col:
+                    cols.append("dispense_status")
+                if frappe.db.has_column("Prescription", "invoice_reference"):
+                    cols.append("invoice_reference")
+                if frappe.db.has_column("Prescription", "diagnosis_notes"):
+                    cols.append("diagnosis_notes")
+                cols_sql = ", ".join([f"`{c}`" for c in cols])
+
+                where_conditions = []
+                params = []
+
                 if search:
                     search_val = f"%{search}%"
-                    cols = ["name", "patient", "doctor", "appointment", "prescription_date", "creation"]
-                    if has_dispense_col:
-                        cols.append("dispense_status")
-                    if frappe.db.has_column("Prescription", "invoice_reference"):
-                        cols.append("invoice_reference")
-                    if frappe.db.has_column("Prescription", "diagnosis_notes"):
-                        cols.append("diagnosis_notes")
-                    cols_sql = ", ".join([f"`{c}`" for c in cols])
+                    where_conditions.append("(name LIKE %s OR patient LIKE %s OR doctor LIKE %s)")
+                    params.extend([search_val, search_val, search_val])
 
-                    where_clause = "(name LIKE %s OR patient LIKE %s OR doctor LIKE %s)"
-                    params = [search_val, search_val, search_val]
-                    if has_dispense_col and status_filter != "All":
-                        where_clause += " AND dispense_status = %s"
-                        params.append(status_filter)
+                if has_dispense_col and status_filter != "All":
+                    where_conditions.append("dispense_status = %s")
+                    params.append(status_filter)
 
-                    prescriptions = frappe.db.sql(f"""
-                        SELECT {cols_sql}
-                        FROM `tabPrescription`
-                        WHERE {where_clause}
-                        ORDER BY creation DESC
-                        LIMIT 100
-                    """, tuple(params), as_dict=True)
-                else:
-                    fetch_fields = ["name", "patient", "doctor", "appointment", "prescription_date", "creation", "medicine", "dosage", "frequency", "duration", "instructions"]
-                    if has_dispense_col:
-                        fetch_fields.append("dispense_status")
-                    if frappe.db.has_column("Prescription", "invoice_reference"):
-                        fetch_fields.append("invoice_reference")
-                    if frappe.db.has_column("Prescription", "diagnosis_notes"):
-                        fetch_fields.append("diagnosis_notes")
+                # Requirement 2: Pending orders must ONLY return Prescriptions where medication
+                # items count is GREATER than 0 (COUNT(items) > 0 or check child table existence).
+                # Prescriptions without any medications must NOT appear under "Pending Orders".
+                if status_filter == "Pending":
+                    where_conditions.append("""(
+                        (SELECT COUNT(pi.name) FROM `tabPrescription Item` pi WHERE pi.parent = `tabPrescription`.name) > 0
+                        OR (`tabPrescription`.medicine IS NOT NULL AND `tabPrescription`.medicine != '')
+                    )""")
 
-                    prescriptions = frappe.get_all(
-                        "Prescription",
-                        filters=filters,
-                        fields=fetch_fields,
-                        order_by="creation desc",
-                        limit=100
-                    )
+                where_sql = " AND ".join(where_conditions) if where_conditions else "1=1"
+                query_limit = cint(limit) if limit else 100
+
+                prescriptions = frappe.db.sql(f"""
+                    SELECT {cols_sql}
+                    FROM `tabPrescription`
+                    WHERE {where_sql}
+                    ORDER BY creation DESC
+                    LIMIT {query_limit}
+                """, tuple(params), as_dict=True)
         except Exception as e:
             frappe.log_error(f"Error querying prescriptions in get_pharmacy_queue: {e}")
             prescriptions = []
@@ -2158,13 +2919,29 @@ def get_pharmacy_queue(status=None, search=None):
         total_count = 0
         try:
             if frappe.db.exists("DocType", "Prescription"):
-                total_count = frappe.db.count("Prescription")
                 if has_dispense_col:
-                    pending_count = frappe.db.count("Prescription", {"dispense_status": "Pending"})
-                    dispensed_count = frappe.db.count("Prescription", {"dispense_status": "Dispensed"})
+                    pending_res = frappe.db.sql("""
+                        SELECT COUNT(p.name)
+                        FROM `tabPrescription` p
+                        WHERE p.dispense_status = 'Pending'
+                          AND (
+                            (SELECT COUNT(pi.name) FROM `tabPrescription Item` pi WHERE pi.parent = p.name) > 0
+                            OR (p.medicine IS NOT NULL AND p.medicine != '')
+                          )
+                    """)
+                    pending_count = pending_res[0][0] if pending_res else 0
+
+                    dispensed_res = frappe.db.sql("""
+                        SELECT COUNT(p.name)
+                        FROM `tabPrescription` p
+                        WHERE p.dispense_status = 'Dispensed'
+                    """)
+                    dispensed_count = dispensed_res[0][0] if dispensed_res else 0
+                    total_count = pending_count + dispensed_count
+                else:
+                    total_count = frappe.db.count("Prescription")
         except Exception:
             pass
-
         # Cache medicine stock for quick lookup
         med_cache = {}
         try:
@@ -2291,6 +3068,10 @@ def get_pharmacy_queue(status=None, search=None):
                     "batch_number": m_data.batch_number if m_data and m_data.get("batch_number") else "",
                     "expiry_date": str(m_data.expiry_date) if m_data and m_data.get("expiry_date") else ""
                 })
+
+            # Requirement 2: Zero-item prescriptions must never appear under Pending Orders in Pharmacy Desk
+            if status_filter == "Pending" and len(items_enriched) == 0:
+                continue
 
             queue.append({
                 "name": rx.name,
@@ -3943,7 +4724,7 @@ def register_patient(patient_name, date_of_birth=None, gender=None, phone=None, 
         
     user_account = None
     if cint(create_user) and email:
-        clean_email = email.strip()
+        clean_email = email.strip().lower()
         if not frappe.db.exists("User", clean_email):
             new_u = frappe.get_doc({
                 "doctype": "User",
@@ -3951,14 +4732,21 @@ def register_patient(patient_name, date_of_birth=None, gender=None, phone=None, 
                 "first_name": pname,
                 "send_welcome_email": 0,
                 "user_type": "Website User",
-                "enabled": 1
+                "enabled": 1,
+                "roles": [{"role": "Patient"}]
             })
             new_u.insert(ignore_permissions=True)
-            new_u.append("roles", {"role": "Patient"})
-            new_u.save(ignore_permissions=True)
             user_account = new_u.name
         else:
             user_account = clean_email
+            user_doc = frappe.get_doc("User", clean_email)
+            desk_roles = set(frappe.get_all("Role", filters={"desk_access": 1}, pluck="name"))
+            user_doc.roles = [r for r in user_doc.roles if r.role not in desk_roles]
+            if not any(r.role == "Patient" for r in user_doc.roles):
+                user_doc.append("roles", {"role": "Patient"})
+            user_doc.user_type = "Website User"
+            user_doc.enabled = 1
+            user_doc.save(ignore_permissions=True)
             
     doc = frappe.get_doc({
         "doctype": "Patient",
@@ -4237,17 +5025,48 @@ def toggle_doctor_status(doctor=None, status=None, is_active=None, **kwargs):
 
 @frappe.whitelist(allow_guest=True)
 def get_doctors_table_data():
-    """Return full doctor roster for Admin Dashboard with clean name formatting."""
+    """Return full doctor roster for Admin Dashboard with clean name formatting & custom schedules."""
     doctors = frappe.get_all(
         "Doctor",
         fields=["name", "doctor_name", "department", "specialization", "phone", "email", "consultation_fee", "is_active", "shift_start_time", "shift_end_time"],
         order_by="doctor_name asc"
     )
+    today = frappe.utils.today()
+    tomorrow = str(frappe.utils.add_days(today, 1))
+
     for d in doctors:
         raw = (d.doctor_name or d.name or "").strip()
         while raw.lower().startswith("dr.") or raw.lower().startswith("dr "):
             raw = raw[3:].strip()
         d["formatted_name"] = f"Dr. {raw}" if raw else "Doctor"
+
+        # Check for custom schedule for tomorrow first, then today
+        sched_entry = get_doctor_custom_schedule_entry(d.name, tomorrow)
+        target_sched_date = tomorrow
+        date_lbl = "Tomorrow"
+        if not sched_entry:
+            sched_entry = get_doctor_custom_schedule_entry(d.name, today)
+            target_sched_date = today
+            date_lbl = "Today"
+
+        if sched_entry:
+            s_12 = _format_time_12h(sched_entry.start_time)
+            e_12 = _format_time_12h(sched_entry.end_time)
+            lbl = sched_entry.status_label or "Partial - 4 hrs"
+            # Format requested: "Dr. amali: Tomorrow 09:00 AM - 01:00 PM (Partial - 4 hrs)"
+            display_str = f"{d['formatted_name']}: {date_lbl} {s_12} - {e_12} ({lbl})"
+            d["custom_schedule"] = {
+                "date": str(sched_entry.schedule_date),
+                "date_label": date_lbl,
+                "start_time": s_12,
+                "end_time": e_12,
+                "duty_window": f"{s_12} - {e_12}",
+                "status_label": lbl,
+                "badge_text": lbl,
+                "schedule_display": display_str
+            }
+        else:
+            d["custom_schedule"] = None
 
     active_count = frappe.db.count("Doctor", {"is_active": 1})
     total_count = len(doctors)
@@ -4608,7 +5427,14 @@ def admit_patient(patient_id, room_number, ward_type=None, admission_date=None):
 
 @frappe.whitelist(allow_guest=True)
 def discharge_patient(patient_id, discharge_date=None):
-    """Discharge IPD patient and release assigned room bed with ignore_permissions=True."""
+    """
+    Discharge IPD patient and auto-calculate:
+      Step A: IPD Room & Nursing Charges (stay duration * daily rate)
+      Step B: Unbilled pharmacy & medication charges
+      Step C: Doctor consultation fee
+    Generates a consolidated Hospital Invoice, marks prescriptions as 'Billed',
+    sets patient status to 'Discharged', releases the assigned bed, and commits.
+    """
     try:
         user = frappe.session.user
 
@@ -4618,22 +5444,199 @@ def discharge_patient(patient_id, discharge_date=None):
         if not pid:
             frappe.throw(_("Patient identifier is required."))
         if not frappe.db.exists("Patient", pid):
-            frappe.throw(_(f"Patient '{pid}' does not exist."))
+            found_by_name = frappe.db.get_value("Patient", {"patient_name": pid}, "name")
+            if found_by_name:
+                pid = found_by_name
+            else:
+                frappe.throw(_(f"Patient '{pid}' does not exist."))
 
         doc = frappe.get_doc("Patient", pid)
         released_room = doc.room_number or "Assigned Room"
         ward = getattr(doc, "ward_type", None) or "General Ward"
         rate = float(getattr(doc, "room_rate", None) or WARD_RATES.get(ward, 1000.0))
+        if rate <= 0:
+            rate = float(WARD_RATES.get(ward, 1000.0) or 1000.0)
 
         adm_date = getattr(doc, "admission_date", None) or frappe.utils.getdate(doc.creation)
         if isinstance(adm_date, str):
             adm_date = frappe.utils.getdate(adm_date)
         d_date = frappe.utils.getdate(dis_date)
 
+        # ---------------------------------------------------------
+        # Step A: Stay & Bed Charges
+        # ---------------------------------------------------------
         days_admitted = max(1, frappe.utils.date_diff(d_date, adm_date))
         total_room_charges = round(days_admitted * rate, 2)
 
-        # Release the room while keeping discharge audit fields for billing
+        # ---------------------------------------------------------
+        # Step B: Pharmacy & Prescriptions
+        # ---------------------------------------------------------
+        rx_records = frappe.db.sql("""
+            SELECT name, doctor, medicine, dispense_status, invoice_reference
+            FROM `tabPrescription`
+            WHERE (patient = %(pid)s OR patient = %(pname)s)
+              AND (dispense_status IS NULL OR dispense_status NOT IN ('Cancelled', 'Billed'))
+              AND (invoice_reference IS NULL OR invoice_reference = '')
+        """, {"pid": doc.name, "pname": doc.patient_name}, as_dict=True)
+
+        total_medicines_cost = 0.0
+        linked_rx_names = []
+        attending_doctor = None
+
+        for rx in rx_records:
+            linked_rx_names.append(rx.name)
+            if not attending_doctor and rx.get("doctor"):
+                attending_doctor = rx["doctor"]
+
+            rx_items = frappe.get_all(
+                "Prescription Item",
+                filters={"parent": rx.name},
+                fields=["medicine", "medicine_name", "quantity"]
+            )
+            if rx_items:
+                for it in rx_items:
+                    qty = flt(it.quantity) if flt(it.quantity) > 0 else 1.0
+                    m_price = 0.0
+                    if it.medicine:
+                        m_price = flt(frappe.db.get_value("Medicine", it.medicine, "price") or 0.0)
+                        if not m_price and frappe.db.exists("Item", it.medicine):
+                            m_price = flt(frappe.db.get_value("Item", it.medicine, "standard_rate") or 0.0)
+                    if not m_price and it.medicine_name:
+                        m_price = flt(frappe.db.get_value("Medicine", {"medicine_name": it.medicine_name}, "price") or 0.0)
+                    total_medicines_cost += round(qty * m_price, 2)
+            elif rx.get("medicine"):
+                qty = 1.0
+                m_price = flt(frappe.db.get_value("Medicine", rx["medicine"], "price") or 0.0)
+                if not m_price and frappe.db.exists("Item", rx["medicine"]):
+                    m_price = flt(frappe.db.get_value("Item", rx["medicine"], "standard_rate") or 0.0)
+                total_medicines_cost += round(qty * m_price, 2)
+
+        total_medicines_cost = round(total_medicines_cost, 2)
+
+        # ---------------------------------------------------------
+        # Step C: Attending Doctor & Consultation Fee
+        # ---------------------------------------------------------
+        doctor_fee = 0.0
+        if not attending_doctor:
+            last_appt = frappe.db.get_value(
+                "Appointments",
+                {"patient": ["in", [doc.name, doc.patient_name]]},
+                ["doctor", "consultation_fee"],
+                as_dict=True,
+                order_by="appointment_date desc, creation desc"
+            )
+            if last_appt and last_appt.get("doctor"):
+                attending_doctor = last_appt["doctor"]
+                doctor_fee = flt(last_appt.get("consultation_fee") or 0.0)
+
+        if not attending_doctor:
+            any_rx = frappe.db.get_value(
+                "Prescription",
+                {"patient": ["in", [doc.name, doc.patient_name]]},
+                "doctor",
+                order_by="creation desc"
+            )
+            if any_rx:
+                attending_doctor = any_rx
+
+        if not attending_doctor:
+            first_doc = frappe.db.get_value("Doctor", {"is_active": 1}, "name")
+            attending_doctor = first_doc or "Dr. Sarah Miller"
+
+        if doctor_fee <= 0 and attending_doctor:
+            doctor_fee = flt(frappe.db.get_value("Doctor", attending_doctor, "consultation_fee") or 0.0)
+            if doctor_fee <= 0:
+                doctor_fee = flt(frappe.db.get_value("Doctor", {"doctor_name": attending_doctor}, "consultation_fee") or 0.0)
+
+        if doctor_fee <= 0:
+            doctor_fee = 500.0  # Standard hospital doctor consultation charge
+
+        # Build Consolidated Invoice Items:
+        # 1. "IPD Room & Nursing Charges" (Quantity: days, Rate: daily_rate, Amount: Total Room Cost)
+        # 2. "Pharmacy & Medication Charges" (Amount: total medicines cost)
+        # 3. "Doctor Consultation Charges" (Rate: doctor consultation fee)
+        invoice_items = [
+            {
+                "item_type": "Service",
+                "item_name": "IPD Room & Nursing Charges",
+                "quantity": float(days_admitted),
+                "unit_price": float(rate),
+                "amount": float(total_room_charges)
+            },
+            {
+                "item_type": "Medicine",
+                "item_name": "Pharmacy & Medication Charges",
+                "quantity": 1.0,
+                "unit_price": float(total_medicines_cost),
+                "amount": float(total_medicines_cost)
+            },
+            {
+                "item_type": "Consultation",
+                "item_name": "Doctor Consultation Charges",
+                "quantity": 1.0,
+                "unit_price": float(doctor_fee),
+                "amount": float(doctor_fee)
+            }
+        ]
+
+        grand_total = round(total_room_charges + total_medicines_cost + doctor_fee, 2)
+
+        # Create or update Hospital Invoice for this patient:
+        existing_inv_name = frappe.db.get_value(
+            "Invoice",
+            {"patient": doc.name, "payment_status": "Unpaid", "remarks": ["like", "%Discharge%"]},
+            "name"
+        )
+
+        if existing_inv_name:
+            inv = frappe.get_doc("Invoice", existing_inv_name)
+            inv.invoice_date = d_date
+            inv.doctor = attending_doctor
+            inv.items = []
+            for it in invoice_items:
+                inv.append("items", it)
+            inv.consultation_charges = doctor_fee
+            inv.medicine_charges = total_medicines_cost
+            inv.subtotal = grand_total
+            inv.grand_total = grand_total
+            inv.total_amount = grand_total
+            inv.paid_amount = 0.0
+            inv.outstanding_amount = grand_total
+            inv.payment_status = "Unpaid"
+            inv.remarks = f"Consolidated IPD Discharge Invoice for {doc.patient_name}: Stay ({days_admitted} days @ ₹{rate}/day = ₹{total_room_charges}) + Pharmacy (₹{total_medicines_cost}) + Doctor Consultation (₹{doctor_fee}) = Total ₹{grand_total}."
+            inv.flags.ignore_permissions = True
+            inv.save(ignore_permissions=True)
+        else:
+            inv = frappe.get_doc({
+                "doctype": "Invoice",
+                "patient": doc.name,
+                "doctor": attending_doctor,
+                "invoice_date": d_date,
+                "items": invoice_items,
+                "consultation_charges": doctor_fee,
+                "medicine_charges": total_medicines_cost,
+                "subtotal": grand_total,
+                "grand_total": grand_total,
+                "total_amount": grand_total,
+                "paid_amount": 0.0,
+                "outstanding_amount": grand_total,
+                "payment_status": "Unpaid",
+                "remarks": f"Consolidated IPD Discharge Invoice for {doc.patient_name}: Stay ({days_admitted} days @ ₹{rate}/day = ₹{total_room_charges}) + Pharmacy (₹{total_medicines_cost}) + Doctor Consultation (₹{doctor_fee}) = Total ₹{grand_total}."
+            })
+            inv.flags.ignore_permissions = True
+            inv.insert(ignore_permissions=True)
+
+        # Mark all linked pharmacy orders for this patient as "Billed"
+        for rx_name in linked_rx_names:
+            try:
+                frappe.db.set_value("Prescription", rx_name, {
+                    "dispense_status": "Billed",
+                    "invoice_reference": inv.name
+                }, update_modified=False)
+            except Exception:
+                frappe.db.set_value("Prescription", rx_name, "invoice_reference", inv.name, update_modified=False)
+
+        # Set patient status to "Discharged" and release bed
         doc.status = "Discharged"
         if hasattr(doc, "discharge_date"):
             doc.discharge_date = d_date
@@ -4654,7 +5657,18 @@ def discharge_patient(patient_id, discharge_date=None):
 
         return {
             "status": "success",
+            "invoice_id": inv.name,
+            "total": inv.grand_total,
             "message": f"Patient '{doc.patient_name}' successfully discharged. Room '{released_room}' released.",
+            "bill_details": {
+                "room_charges": total_room_charges,
+                "medicines_cost": total_medicines_cost,
+                "doctor_fee": doctor_fee,
+                "grand_total": inv.grand_total,
+                "days": days_admitted,
+                "daily_rate": rate,
+                "doctor": attending_doctor
+            },
             "discharge_summary": {
                 "patient_id": doc.name,
                 "patient_name": doc.patient_name,
@@ -4664,7 +5678,11 @@ def discharge_patient(patient_id, discharge_date=None):
                 "discharge_date": str(d_date),
                 "days_admitted": days_admitted,
                 "per_day_rate": rate,
-                "estimated_room_charges": total_room_charges
+                "estimated_room_charges": total_room_charges,
+                "medicines_cost": total_medicines_cost,
+                "doctor_fee": doctor_fee,
+                "total_bill": inv.grand_total,
+                "invoice_id": inv.name
             },
             "patient": {
                 "name": doc.name,
@@ -4861,3 +5879,410 @@ def create_medical_record(patient=None, doctor=None, visit_date=None, symptoms=N
         frappe.db.rollback()
         frappe.log_error(f"Error in create_medical_record: {e}", "Medical Record API")
         return {"status": "error", "message": f"Failed to save medical record: {str(e)}"}
+
+
+
+@frappe.whitelist(allow_guest=True)
+def update_doctor_phone(doctor_id=None, new_phone=None, **kwargs):
+    """
+    Update Doctor phone number and associated User record's phone/mobile_no.
+    """
+    try:
+        user = frappe.session.user
+
+        doc_id = (
+            doctor_id
+            or frappe.form_dict.get("doctor_id")
+            or frappe.form_dict.get("doctor")
+            or kwargs.get("doctor_id")
+            or kwargs.get("doctor")
+            or ""
+        )
+        if isinstance(doc_id, str):
+            doc_id = doc_id.strip()
+
+        phone_val = (
+            new_phone
+            or frappe.form_dict.get("new_phone")
+            or frappe.form_dict.get("phone")
+            or kwargs.get("new_phone")
+            or kwargs.get("phone")
+            or ""
+        )
+        if isinstance(phone_val, str):
+            phone_val = phone_val.strip()
+
+        if not phone_val:
+            return {"status": "error", "message": "Phone number cannot be empty"}
+
+        doc_record = None
+
+        # 1. Find Doctor record by doctor_id
+        if doc_id:
+            if frappe.db.exists("Doctor", doc_id):
+                doc_record = frappe.get_doc("Doctor", doc_id)
+            else:
+                doc_name = frappe.db.get_value("Doctor", {"doctor_name": doc_id}, "name")
+                if not doc_name:
+                    doc_name = frappe.db.get_value("Doctor", {"email": doc_id}, "name")
+                if not doc_name:
+                    doc_name = frappe.db.get_value("Doctor", {"user_id": doc_id}, "name")
+                if doc_name and frappe.db.exists("Doctor", doc_name):
+                    doc_record = frappe.get_doc("Doctor", doc_name)
+
+        # 2, Or fallback to current session doctor
+        if not doc_record and user and user != "Guest":
+            for field in ["email", "user_id", "name"]:
+                doc_name = frappe.db.get_value("Doctor", {field: user}, "name")
+                if doc_name and frappe.db.exists("Doctor", doc_name):
+                    doc_record = frappe.get_doc("Doctor", doc_name)
+                    break
+            if not doc_record:
+                doc_name = frappe.db.get_value("Doctor", {"doctor_name": user}, "name")
+                if doc_name and frappe.db.exists("Doctor", doc_name):
+                    doc_record = frappe.get_doc("Doctor", doc_name)
+
+        # 3. Fallback for administrator without explicit doctor_id
+        if not doc_record and not doc_id:
+            roles = [r.lower() for r in frappe.get_roles(user)] if user else []
+            is_admin = (
+                user in ("Administrator", "admin@careplus.com", "admin@careplus.hospital")
+                or "system manager" in roles
+                or "hospital administrator" in roles
+                or "administrator" in roles
+            )
+            if is_admin:
+                first_doc = frappe.get_all("Doctor", fields=["name"], order_by="doctor_name asc", limit=1)
+                if first_doc:
+                    doc_record = frappe.get_doc("Doctor", first_doc[0].name)
+
+        if not doc_record:
+            return {"status": "error", "message": f"Doctor record not found for '{doc_id or user}'"}
+
+        # Update phone/mobile_no field on Doctor record
+        if hasattr(doc_record, "phone"):
+            doc_record.phone = phone_val
+        if hasattr(doc_record, "mobile_no"):
+            doc_record.mobile_no = phone_val
+
+        doc_record.save(ignore_permissions=True)
+
+        # Also update the associated User record's phone/mobile_no if linked
+        user_identifier = getattr(doc_record, "user_id", None) or getattr(doc_record, "email", None)
+        if user_identifier and frappe.db.exists("User", user_identifier):
+            user_doc = frappe.get_doc("User", user_identifier)
+            user_changed = False
+            if hasattr(user_doc, "mobile_no"):
+                user_doc.mobile_no = phone_val
+                user_changed = True
+            if hasattr(user_doc, "phone"):
+                user_doc.phone = phone_val
+                user_changed = True
+            if user_changed:
+                user_doc.save(ignore_permissions=True)
+
+        frappe.db.commit()
+
+        return {
+            "status": "success",
+            "message": "Phone updated",
+            "phone": phone_val,
+            "doctor": doc_record.name
+        }
+    except Exception as e:
+        frappe.db.rollback()
+        frappe.log_error(f"Error in update_doctor_phone: {e}", "Doctor Phone API")
+        return {"status": "error", "message": str(e)}
+
+
+
+
+@frappe.whitelist(allow_guest=True)
+def set_doctor_custom_schedule(doctor=None, date=None, start_time=None, end_time=None, status_label=None, notes=None, **kwargs):
+    """
+    Set custom duty hours or shift exception for a doctor on a specific date.
+    API: @frappe.whitelist() def set_doctor_custom_schedule(doctor, date, start_time, end_time)
+    Stores record in `Doctor Availability Schedule`.
+    """
+    try:
+        user = frappe.session.user
+
+        doc_arg = (
+            doctor
+            or frappe.form_dict.get("doctor")
+            or frappe.form_dict.get("doctor_id")
+            or kwargs.get("doctor")
+            or kwargs.get("doctor_id")
+            or ""
+        )
+        if isinstance(doc_arg, str):
+            doc_arg = doc_arg.strip()
+
+        date_arg = (
+            date
+            or frappe.form_dict.get("date")
+            or frappe.form_dict.get("schedule_date")
+            or kwargs.get("date")
+            or kwargs.get("schedule_date")
+            or ""
+        )
+        if isinstance(date_arg, str):
+            date_arg = date_arg.strip()
+
+        start_arg = (
+            start_time
+            or frappe.form_dict.get("start_time")
+            or kwargs.get("start_time")
+            or "09:00:00"
+        )
+        end_arg = (
+            end_time
+            or frappe.form_dict.get("end_time")
+            or kwargs.get("end_time")
+            or "13:00:00"
+        )
+        label_arg = (
+            status_label
+            or frappe.form_dict.get("status_label")
+            or kwargs.get("status_label")
+            or ""
+        )
+
+        # 1. Resolve Doctor
+        doc_record = None
+        if doc_arg:
+            if frappe.db.exists("Doctor", doc_arg):
+                doc_record = frappe.get_doc("Doctor", doc_arg)
+            else:
+                doc_name = frappe.db.get_value("Doctor", {"doctor_name": doc_arg}, "name")
+                if not doc_name:
+                    doc_name = frappe.db.get_value("Doctor", {"email": doc_arg}, "name")
+                if not doc_name:
+                    doc_name = frappe.db.get_value("Doctor", {"user_id": doc_arg}, "name")
+                if doc_name and frappe.db.exists("Doctor", doc_name):
+                    doc_record = frappe.get_doc("Doctor", doc_name)
+
+        if not doc_record and user and user != "Guest":
+            for field in ["email", "user_id", "name"]:
+                doc_name = frappe.db.get_value("Doctor", {field: user}, "name")
+                if doc_name and frappe.db.exists("Doctor", doc_name):
+                    doc_record = frappe.get_doc("Doctor", doc_name)
+                    break
+            if not doc_record:
+                doc_name = frappe.db.get_value("Doctor", {"doctor_name": user}, "name")
+                if doc_name and frappe.db.exists("Doctor", doc_name):
+                    doc_record = frappe.get_doc("Doctor", doc_name)
+
+        if not doc_record and not doc_arg:
+            roles = [r.lower() for r in frappe.get_roles(user)] if user else []
+            if "system manager" in roles or "administrator" in roles or user == "Administrator":
+                first_doc = frappe.get_all("Doctor", fields=["name"], order_by="doctor_name asc", limit=1)
+                if first_doc:
+                    doc_record = frappe.get_doc("Doctor", first_doc[0].name)
+
+        if not doc_record:
+            return {"status": "error", "message": f"Doctor record not found for '{doc_arg or user}'"}
+
+        # 2. Validate Date
+        if not date_arg:
+            date_arg = str(frappe.utils.add_days(frappe.utils.today(), 1)) # Default tomorrow
+        try:
+            target_date = frappe.utils.getdate(date_arg)
+        except Exception:
+            return {"status": "error", "message": "Invalid date format. Expected YYYY-MM-DD"}
+
+        # 3. Validate Times
+        norm_start = _format_time_24h(start_arg)
+        norm_end = _format_time_24h(end_arg)
+
+        start_mins = _parse_time_to_minutes(norm_start)
+        end_mins = _parse_time_to_minutes(norm_end)
+
+        if end_mins == start_mins:
+            return {"status": "error", "message": "End Time cannot be identical to Start Time."}
+
+        # Calculate duration supporting overnight / cross-midnight shifts (e.g. 11:00 PM to 02:00 AM)
+        if end_mins > start_mins:
+            diff_mins = end_mins - start_mins
+        else:
+            diff_mins = (end_mins + 24 * 60) - start_mins
+
+        duration_hours = diff_mins / 60.0
+        duration_str = f"{int(duration_hours)} Hours" if duration_hours.is_integer() else f"{duration_hours:.1f} Hours"
+
+        # Format 12-hour labels
+        start_12 = _format_time_12h(norm_start)
+        end_12 = _format_time_12h(norm_end)
+
+        if not label_arg or not str(label_arg).strip():
+            label_arg = f"Partial Duty - {duration_str}"
+        elif "Hours" in str(label_arg) and "Partial Duty" in str(label_arg):
+            label_arg = f"Partial Duty - {duration_str}"
+        else:
+            label_arg = str(label_arg).strip()
+
+        # 4. Upsert in tabDoctor Availability Schedule
+        existing = frappe.db.sql("""
+            SELECT name FROM `tabDoctor Availability Schedule`
+            WHERE doctor = %(doctor)s AND schedule_date = %(schedule_date)s
+            LIMIT 1
+        """, {"doctor": doc_record.name, "schedule_date": str(target_date)}, as_dict=True)
+
+        if existing:
+            sched_name = existing[0].name
+            frappe.db.sql("""
+                UPDATE `tabDoctor Availability Schedule`
+                SET doctor_name = %(doctor_name)s,
+                    start_time = %(start_time)s,
+                    end_time = %(end_time)s,
+                    status_label = %(status_label)s,
+                    is_active = 1,
+                    modified = %(now)s,
+                    modified_by = %(user)s
+                WHERE name = %(name)s
+            """, {
+                "name": sched_name,
+                "doctor_name": doc_record.doctor_name,
+                "start_time": norm_start,
+                "end_time": norm_end,
+                "status_label": label_arg,
+                "now": frappe.utils.now_datetime(),
+                "user": user or "Administrator"
+            })
+        else:
+            sched_name = frappe.generate_hash(length=10)
+            frappe.db.sql("""
+                INSERT INTO `tabDoctor Availability Schedule`
+                (name, creation, modified, modified_by, owner, docstatus, idx,
+                 doctor, doctor_name, schedule_date, start_time, end_time, status_label, is_active, notes)
+                VALUES (%(name)s, %(now)s, %(now)s, %(user)s, %(user)s, 0, 0,
+                 %(doctor)s, %(doctor_name)s, %(schedule_date)s, %(start_time)s, %(end_time)s, %(status_label)s, 1, %(notes)s)
+            """, {
+                "name": sched_name,
+                "now": frappe.utils.now_datetime(),
+                "user": user or "Administrator",
+                "doctor": doc_record.name,
+                "doctor_name": doc_record.doctor_name,
+                "schedule_date": str(target_date),
+                "start_time": norm_start,
+                "end_time": norm_end,
+                "status_label": label_arg,
+                "notes": notes or ""
+            })
+
+        frappe.db.commit()
+
+        clean_name = doc_record.doctor_name
+        while clean_name.lower().startswith("dr.") or clean_name.lower().startswith("dr "):
+            clean_name = clean_name[3:].strip()
+        formatted_doc_name = f"Dr. {clean_name}" if clean_name else doc_record.name
+
+        schedule_obj = {
+            "name": sched_name,
+            "doctor": doc_record.name,
+            "doctor_name": doc_record.doctor_name,
+            "formatted_name": formatted_doc_name,
+            "schedule_date": str(target_date),
+            "start_time": start_12,
+            "end_time": end_12,
+            "start_time_24": norm_start,
+            "end_time_24": norm_end,
+            "status_label": label_arg,
+            "duration_hours": round(duration_hours, 1),
+            "duty_window": f"{start_12} - {end_12}",
+            "notice": f"{formatted_doc_name} is available only from {start_12} to {end_12} on this date."
+        }
+
+        return {
+            "status": "success",
+            "message": f"Availability updated: {start_12} - {end_12} ({label_arg})",
+            "schedule": schedule_obj
+        }
+
+    except Exception as e:
+        frappe.db.rollback()
+        frappe.log_error(f"Error in set_doctor_custom_schedule: {e}", "Doctor Schedule API")
+        return {"status": "error", "message": str(e)}
+
+
+@frappe.whitelist(allow_guest=True)
+def get_doctor_custom_schedule(doctor=None, date=None, **kwargs):
+    """
+    Fetch active custom availability schedules for a doctor.
+    """
+    try:
+        user = frappe.session.user
+        doc_arg = doctor or frappe.form_dict.get("doctor") or kwargs.get("doctor")
+
+        doc_record = None
+        if doc_arg:
+            doc_record = frappe.db.get_value("Doctor", {"doctor_name": doc_arg}, ["name", "doctor_name"], as_dict=True)
+            if not doc_record:
+                doc_record = frappe.db.get_value("Doctor", doc_arg, ["name", "doctor_name"], as_dict=True)
+
+        if not doc_record and user and user != "Guest":
+            for field in ["email", "user_id", "name"]:
+                doc_record = frappe.db.get_value("Doctor", {field: user}, ["name", "doctor_name"], as_dict=True)
+                if doc_record:
+                    break
+
+        if not doc_record:
+            return {"status": "error", "message": "Doctor not found", "schedules": []}
+
+        date_arg = date or frappe.form_dict.get("date")
+
+        if date_arg:
+            entry = get_doctor_custom_schedule_entry(doc_record.name, date_arg)
+            if entry:
+                s_12 = _format_time_12h(entry.start_time)
+                e_12 = _format_time_12h(entry.end_time)
+                clean_name = doc_record.doctor_name
+                while clean_name.lower().startswith("dr.") or clean_name.lower().startswith("dr "):
+                    clean_name = clean_name[3:].strip()
+                fmt_name = f"Dr. {clean_name}" if clean_name else doc_record.name
+
+                entry["start_time_12"] = s_12
+                entry["end_time_12"] = e_12
+                entry["start_time_24"] = _format_time_24h(entry.start_time)
+                entry["end_time_24"] = _format_time_24h(entry.end_time)
+                entry["duty_window"] = f"{s_12} - {e_12}"
+                entry["notice"] = f"{fmt_name} is available only from {s_12} to {e_12} on this date."
+                return {"status": "success", "schedule": entry, "has_custom_schedule": True}
+            else:
+                return {"status": "success", "schedule": None, "has_custom_schedule": False}
+
+        # Otherwise fetch upcoming schedules from today onwards
+        today = frappe.utils.today()
+        rows = frappe.db.sql("""
+            SELECT name, doctor, doctor_name, schedule_date, start_time, end_time, status_label, is_active, notes
+            FROM `tabDoctor Availability Schedule`
+            WHERE doctor = %(doctor)s AND schedule_date >= %(today)s AND is_active = 1
+            ORDER BY schedule_date ASC
+            LIMIT 20
+        """, {"doctor": doc_record.name, "today": today}, as_dict=True)
+
+        tomorrow = str(frappe.utils.add_days(today, 1))
+        clean_name = doc_record.doctor_name
+        while clean_name.lower().startswith("dr.") or clean_name.lower().startswith("dr "):
+            clean_name = clean_name[3:].strip()
+        fmt_name = f"Dr. {clean_name}" if clean_name else doc_record.name
+
+        for r in rows:
+            s_12 = _format_time_12h(r.start_time)
+            e_12 = _format_time_12h(r.end_time)
+            s_24 = _format_time_24h(r.start_time)
+            e_24 = _format_time_24h(r.end_time)
+            r["start_time_12"] = s_12
+            r["end_time_12"] = e_12
+            r["start_time_24"] = s_24
+            r["end_time_24"] = e_24
+            r["duty_window"] = f"{s_12} - {e_12}"
+            d_str = str(r.schedule_date)
+            r["date_label"] = "Tomorrow" if d_str == tomorrow else ("Today" if d_str == today else d_str)
+            r["notice"] = f"{fmt_name} is available only from {s_12} to {e_12} on this date."
+
+        return {"status": "success", "schedules": rows}
+
+    except Exception as e:
+        frappe.log_error(f"Error in get_doctor_custom_schedule: {e}", "Doctor Schedule API")
+        return {"status": "error", "message": str(e), "schedules": []}

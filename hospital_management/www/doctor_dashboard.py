@@ -7,29 +7,11 @@ def get_context(context):
 
     # Only redirect if strictly Guest
     if not user or user == "Guest":
-        frappe.local.flags.redirect_location = "/frontend"
+        frappe.local.flags.redirect_location = "/frontend?redirect-to=/doctor_dashboard"
         raise frappe.Redirect
 
     roles = frappe.get_roles(user)
     roles_lower = [r.lower() for r in roles]
-    is_doctor_doc = (
-        frappe.db.exists("Doctor", {"user": user}) or 
-        frappe.db.exists("Doctor", {"user_id": user}) or
-        frappe.db.exists("Doctor", {"email": user}) or
-        frappe.db.exists("Doctor", {"name": user}) or
-        frappe.db.exists("Doctor", {"doctor_name": user}) or
-        "Doctor" in roles or 
-        "doctor" in roles or
-        "doctor" in roles_lower or
-        "Administrator" in roles or 
-        "System Manager" in roles or
-        user == "Administrator" or
-        user == "amali@gmail.com"
-    )
-
-    if not is_doctor_doc:
-        frappe.local.flags.redirect_location = get_user_landing_page(user)
-        raise frappe.Redirect
 
     is_admin = (
         "system manager" in roles_lower
@@ -38,6 +20,18 @@ def get_context(context):
         or user == "Administrator"
         or user in ("admin@careplus.com", "admin@careplus.hospital")
     )
+
+    is_doctor_doc = (
+        is_admin
+        or "doctor" in roles_lower
+        or "healthcare practitioner" in roles_lower
+        or frappe.db.exists("Doctor", {"user_id": user})
+        or user == "amali@gmail.com"
+    )
+
+    if not is_doctor_doc and not is_admin:
+        frappe.local.flags.redirect_location = get_user_landing_page(user)
+        raise frappe.Redirect
 
     def set_ctx(k, v):
         try:
@@ -207,12 +201,39 @@ def get_context(context):
         except Exception:
             med_records = []
         set_ctx("medical_records", med_records)
+
+        # Custom shift availability schedules
+        custom_schedules = []
+        try:
+            today_str = str(frappe.utils.today())
+            tomorrow_str = str(frappe.utils.add_days(frappe.utils.today(), 1))
+            rows = frappe.db.sql("""
+                SELECT name, doctor, doctor_name, schedule_date, start_time, end_time, status_label, is_active
+                FROM `tabDoctor Availability Schedule`
+                WHERE (doctor = %(doc_name)s OR doctor = %(doc_orig)s) AND schedule_date >= %(today)s AND is_active = 1
+                ORDER BY schedule_date ASC
+                LIMIT 20
+            """, {"doc_name": doctor["name"], "doc_orig": doctor.get("doctor_name") or doctor["name"], "today": today_str}, as_dict=True)
+            from hospital_management.api import _format_time_12h
+            for r in rows:
+                s_12 = _format_time_12h(r.get("start_time"))
+                e_12 = _format_time_12h(r.get("end_time"))
+                r["start_time_12"] = s_12
+                r["end_time_12"] = e_12
+                r["duty_window"] = f"{s_12} - {e_12}"
+                d_str = str(r.get("schedule_date"))
+                r["date_label"] = "Tomorrow" if d_str == tomorrow_str else ("Today" if d_str == today_str else d_str)
+                custom_schedules.append(r)
+        except Exception:
+            custom_schedules = []
+        set_ctx("custom_schedules", custom_schedules)
     else:
         set_ctx("doctor", None)
         set_ctx("appointments", [])
         set_ctx("todays_appointments", [])
         set_ctx("prescriptions", [])
         set_ctx("medical_records", [])
+        set_ctx("custom_schedules", [])
 
     set_ctx("no_cache", 1)
     return context

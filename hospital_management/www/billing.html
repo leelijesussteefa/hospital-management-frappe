@@ -92,8 +92,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function initCarePlusThemeHead() {
+      try {
+        if (localStorage.getItem('careplus_theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --border-color: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+
       --bg-base: #090d16;
       --bg-surface: #0f172a;
       --bg-surface-elevated: #1e293b;
@@ -113,6 +128,314 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dark: #64748b;
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+
+      --bg-base: var(--bg-main);
+      --bg-surface: var(--bg-card);
+      --bg-surface-elevated: #f8fafc;
+      --bg-surface-glass: rgba(255, 255, 255, 0.88);
+      --border: var(--border-color);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text-main: var(--text-primary);
+      --text-muted: var(--text-secondary);
+      --text-dark: #64748b;
+      background: var(--bg-main) !important;
+      background-image: none !important;
+      color: var(--text-primary) !important;
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .kpi-card,
+    body.light-theme .panel-card,
+    body.light-theme .modal-card,
+    body.light-theme .invoice-receipt-card {
+      background: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-theme .custom-table th {
+      background: #f8fafc !important;
+      color: var(--text-secondary) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .custom-table td {
+      border-bottom-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+    body.light-theme .form-control,
+    body.light-theme .search-input {
+      background: #ffffff !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .tab-pill {
+      color: var(--text-secondary) !important;
+    }
+    body.light-theme .tab-pill.active {
+      background: var(--primary) !important;
+      color: #ffffff !important;
+    }
+    body.light-theme .btn-outline {
+      background: rgba(0, 0, 0, 0.05) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .patient-pill {
+      background: #f8fafc !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* High Contrast Light Theme Text Overrides */
+    body.light-theme {
+      background-color: #f1f5f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme h1,
+    body.light-theme h2,
+    body.light-theme h3,
+    body.light-theme h4,
+    body.light-theme h5,
+    body.light-theme h6,
+    body.light-theme .brand-title,
+    body.light-theme .brand-text h1,
+    body.light-theme .logo-text,
+    body.light-theme .navbar-brand,
+    body.light-theme .portal-title,
+    body.light-theme .header-info h2,
+    body.light-theme .page-title,
+    body.light-theme .section-title,
+    body.light-theme .greeting h2,
+    body.light-theme .hero-title,
+    body.light-theme .modal-title,
+    body.light-theme .card-title,
+    body.light-theme .panel-title {
+      color: #0f172a !important; /* Deep dark black */
+    }
+
+    body.light-theme p,
+    body.light-theme span:not(.badge):not(.status-tag):not(.badge-status):not(.badge-dot):not(.icon):not(.search-icon):not(.kpi-icon):not(.stat-icon):not(.brand-logo):not(.brand-icon):not(.pulse-dot),
+    body.light-theme label,
+    body.light-theme .sub-text,
+    body.light-theme .header-subtitle,
+    body.light-theme .hero-desc,
+    body.light-theme .header-info p,
+    body.light-theme .panel-subtitle,
+    body.light-theme .kpi-sub,
+    body.light-theme .patient-sub,
+    body.light-theme .stat-label,
+    body.light-theme .metric-label,
+    body.light-theme .metric-sub,
+    body.light-theme .date {
+      color: #334155 !important; /* Slate dark grey */
+    }
+
+    /* Card titles, metric values, and descriptions */
+    body.light-theme .stat-card,
+    body.light-theme .metric-card,
+    body.light-theme .dashboard-card,
+    body.light-theme .kpi-card,
+    body.light-theme .panel,
+    body.light-theme .panel-card,
+    body.light-theme .card,
+    body.light-theme .table-card,
+    body.light-theme .section,
+    body.light-theme .controls-card,
+    body.light-theme .modal-box,
+    body.light-theme .modal-card,
+    body.light-theme .modal-content,
+    body.light-theme .hero-banner {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .stat-card .value,
+    body.light-theme .stat-card .stat-value,
+    body.light-theme .stat-value,
+    body.light-theme .metric-card .stat-number,
+    body.light-theme .metric-val,
+    body.light-theme .kpi-value,
+    body.light-theme .count,
+    body.light-theme .amount-cell {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+
+    /* Tables, row text, headers, and patient lists */
+    body.light-theme table,
+    body.light-theme .table,
+    body.light-theme .custom-table {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table thead th,
+    body.light-theme .custom-table th {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+    }
+
+    body.light-theme table tbody tr,
+    body.light-theme .custom-table tbody tr {
+      border-bottom: 1px solid #e2e8f0 !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table tbody td,
+    body.light-theme .custom-table td,
+    body.light-theme .patient-name,
+    body.light-theme .doctor-name,
+    body.light-theme .doctor-cell,
+    body.light-theme .invoice-id {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme table tbody td strong,
+    body.light-theme .custom-table td strong {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme table tbody td small,
+    body.light-theme .contact-info,
+    body.light-theme .text-muted {
+      color: #475569 !important; /* Readable dark grey */
+    }
+
+    /* Input Fields, Search Boxes, and Select Dropdowns */
+    body.light-theme input.form-control,
+    body.light-theme select.form-control,
+    body.light-theme textarea.form-control,
+    body.light-theme .search-box input,
+    body.light-theme .patient-search-input,
+    body.light-theme input,
+    body.light-theme select,
+    body.light-theme textarea {
+      background-color: #ffffff !important;
+      border: 1px solid #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme select option,
+    body.light-theme select.form-control option {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme input::placeholder,
+    body.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    body.light-theme .pill {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .pill.active {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #0284c7 !important;
+    }
+
+    body.light-theme .invoice-id-badge {
+      background: rgba(2, 132, 199, 0.12) !important;
+      color: #0284c7 !important;
+      border-color: rgba(2, 132, 199, 0.3) !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme .careplus-toast {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    body.light-theme .careplus-toast-title {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .careplus-toast-msg {
+      color: #334155 !important;
+    }
+
+    body.light-theme .careplus-modal-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    body.light-theme .careplus-modal-title {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .careplus-modal-desc {
+      color: #334155 !important;
+    }
+
+    body.light-theme .careplus-modal-subtext {
+      color: #64748b !important;
+    }
+
+    body.light-theme .careplus-btn-cancel {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    body.light-theme .careplus-btn-cancel:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    /* THEME TOGGLE BUTTON */
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.08) rotate(12deg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    body.light-theme .theme-toggle-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+    }
+    body.light-theme .theme-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.16);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -1140,12 +1463,12 @@
       pointer-events: auto;
       min-width: 300px;
       max-width: 420px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       border-radius: 14px;
       padding: 14px 18px;
-      color: #fff;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -1170,29 +1493,68 @@
     .careplus-toast-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #0f172a !important;
       margin-bottom: 2px;
     }
     .careplus-toast-msg {
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #334155 !important;
       line-height: 1.45;
     }
     .careplus-toast.success {
-      border-color: rgba(16, 185, 129, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
     }
-    .careplus-toast.success .careplus-toast-title { color: #34d399; }
+    .careplus-toast.success .careplus-toast-title { color: #059669 !important; }
     .careplus-toast.warning {
-      border-color: rgba(245, 158, 11, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
     }
-    .careplus-toast.warning .careplus-toast-title { color: #fbbf24; }
+    .careplus-toast.warning .careplus-toast-title { color: #d97706 !important; }
     .careplus-toast.error {
-      border-color: rgba(244, 63, 94, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(244, 63, 94, 0.2);
+      border-color: #f43f5e;
+      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.15);
     }
-    .careplus-toast.error .careplus-toast-title { color: #fda4af; }
+    .careplus-toast.error .careplus-toast-title { color: #e11d48 !important; }
+
+    /* Universal Modern Ultra-Thin Scrollbar */
+    * {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    /* Chrome, Edge, Safari WebKit Engine */
+    ::-webkit-scrollbar {
+      width: 4px !important;
+      height: 4px !important;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28) !important;
+      border-radius: 9999px !important;
+      transition: background 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55) !important;
+    }
+
+    /* Specific wrappers: tables, dropdowns, modals, and sidebars */
+    .table-responsive,
+    .dropdown-menu,
+    .autocomplete-dropdown,
+    .doctor-search-dropdown,
+    .doctor-search-results-dropdown,
+    .modal-body,
+    .sidebar,
+    .drawer-content {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
 
   </style>
 </head>
@@ -1213,6 +1575,7 @@
         <span id="refreshIcon" class="refresh-icon">🔄</span>
         <span id="refreshText">Refresh Data</span>
       </button>
+      <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Theme">🌙</button>
       <button onclick="confirmAndLogout()" class="btn btn-outline" style="color:var(--rose)">⏻ Logout</button>
     </div>
   </header>
@@ -1450,6 +1813,56 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('customInvoiceModal')">Cancel</button>
           <button type="submit" class="btn btn-primary" id="custSubmitBtn">Generate Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. CANCEL INVOICE MODAL                                    -->
+  <!-- ========================================================= -->
+  <div class="modal-backdrop" id="cancelInvoiceModal">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(244, 63, 94, 0.2);">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:rgba(244, 63, 94, 0.15); color:var(--rose); border:1px solid rgba(244, 63, 94, 0.3); font-size:16px;">⚠️</span>
+          <div>
+            <h3 style="margin:0; font-size:17px; font-weight:700; color:#fff; display:flex; align-items:center; gap:8px;">
+              Cancel Invoice
+              <span class="badge badge-cancelled" style="font-size:10px; padding:2px 8px; font-weight:700;">DANGER</span>
+            </h3>
+          </div>
+        </div>
+        <button type="button" class="btn-close" onclick="closeCancelInvoiceModal()">&times;</button>
+      </div>
+
+      <form id="cancelInvoiceForm" onsubmit="handleCancelInvoiceSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="cancelInvoiceId" value="" />
+
+          <!-- Confirmation Warning Notice -->
+          <div style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; color: #fff;">
+            <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-main);">
+              Are you sure you want to cancel invoice <strong id="cancelInvoiceDisplayId" style="color: var(--rose); font-family: monospace; font-size: 14px; background: rgba(244, 63, 94, 0.15); padding: 2px 6px; border-radius: 4px;">-</strong>?
+              <span style="display:block; margin-top:4px; font-size:12px; color:var(--text-muted);">This action cannot be undone.</span>
+            </p>
+          </div>
+
+          <!-- Cancellation Reason Input -->
+          <div class="form-group" style="margin-bottom: 0;">
+            <label style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:7px; text-transform:uppercase; letter-spacing:0.5px;">
+              <span>Cancellation Reason *</span>
+              <span style="font-size:11px; text-transform:none; color:var(--text-muted); font-weight:normal;">Required</span>
+            </label>
+            <textarea id="cancelInvoiceReason" class="form-control" rows="3" required placeholder="e.g. Patient cancelled appointment" style="width:100%; resize:vertical; font-family:inherit;"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="background: rgba(15, 23, 42, 0.6); border-top: 1px solid var(--border);">
+          <button type="button" class="btn btn-outline" onclick="closeCancelInvoiceModal()">Dismiss / Keep Active</button>
+          <button type="submit" class="btn btn-danger" id="cancelConfirmBtn" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+            <span>❌</span> Confirm Cancellation
+          </button>
         </div>
       </form>
     </div>
@@ -1734,7 +2147,7 @@
         const canPay = (status === 'Unpaid' || status === 'Partially Paid') && outstanding > 0;
 
         return `
-          <tr>
+          <tr id="invoice-row-${inv.name}" data-invoice-id="${inv.name}">
             <td>
               <span class="invoice-id-badge">${inv.name}</span>
             </td>
@@ -1774,7 +2187,7 @@
                   📄 Slip
                 </button>
                 ${status !== 'Cancelled' ? `
-                  <button class="btn-action" style="color:var(--rose)" onclick="cancelInvoicePrompt('${inv.name}')" title="Cancel Invoice">
+                  <button class="btn-action" style="color:var(--rose)" onclick="openCancelInvoiceModal('${inv.name}')" title="Cancel Invoice">
                     ❌
                   </button>
                 ` : ''}
@@ -1892,16 +2305,68 @@
           const paid = Number(inv.paid_amount || 0);
           const balance = Number(inv.outstanding_amount !== undefined ? inv.outstanding_amount : Math.max(0, grand - paid));
 
-          let itemsRows = items.map((it, idx) => `
+          const isIpdDischarge = items.some(it => (it.item_name || '').toLowerCase().includes('ipd room') || (it.item_name || '').toLowerCase().includes('nursing charges')) || (inv.remarks || '').toLowerCase().includes('discharge');
+
+          let ipdBreakdownHtml = '';
+          if (isIpdDischarge) {
+            const roomItem = items.find(it => (it.item_name || '').toLowerCase().includes('ipd room') || (it.item_name || '').toLowerCase().includes('nursing charges'));
+            const medItem = items.find(it => (it.item_name || '').toLowerCase().includes('pharmacy') || (it.item_type || '') === 'Medicine');
+            const docItem = items.find(it => (it.item_name || '').toLowerCase().includes('doctor consultation') || (it.item_type || '') === 'Consultation');
+
+            const stayDays = roomItem ? (roomItem.quantity || 1) : 1;
+            const bedRate = roomItem ? Number(roomItem.unit_price || 0) : 0;
+            const roomTotal = roomItem ? Number(roomItem.amount || 0) : 0;
+            const medTotal = medItem ? Number(medItem.amount || 0) : Number(inv.medicine_charges || 0);
+            const docTotal = docItem ? Number(docItem.amount || 0) : Number(inv.consultation_charges || 0);
+
+            ipdBreakdownHtml = `
+              <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:12px 16px; margin:16px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                  <div style="font-weight:700; color:#166534; font-size:13px; display:flex; align-items:center; gap:6px;">
+                    <span>🏥</span> IPD Discharge Billing Breakdown
+                  </div>
+                  <div style="font-size:11px; color:#15803d; margin-top:3px; display:flex; gap:12px; flex-wrap:wrap;">
+                    <span>Days Stayed: <strong>${stayDays} Day${stayDays > 1 ? 's' : ''}</strong></span>
+                    <span>Daily Bed Rate: <strong>₹${bedRate.toFixed(2)}/day</strong></span>
+                  </div>
+                </div>
+                <div style="font-size:12px; color:#166534; text-align:right;">
+                  <span style="display:inline-block; margin-right:8px;">Bed Charges: <strong>₹${roomTotal.toFixed(2)}</strong></span> &bull;
+                  <span style="display:inline-block; margin:0 8px;">Medicines: <strong>₹${medTotal.toFixed(2)}</strong></span> &bull;
+                  <span style="display:inline-block; margin-left:8px;">Consultation Fee: <strong>₹${docTotal.toFixed(2)}</strong></span>
+                </div>
+              </div>
+            `;
+          }
+
+          let itemsRows = items.map((it, idx) => {
+            const isRoom = (it.item_name || '').toLowerCase().includes('ipd room');
+            const isMed = (it.item_name || '').toLowerCase().includes('pharmacy') || (it.item_type || '') === 'Medicine';
+            const isDoc = (it.item_name || '').toLowerCase().includes('doctor consultation') || (it.item_type || '') === 'Consultation';
+
+            let extraInfo = '';
+            if (isRoom) {
+              extraInfo = `<div style="font-size:11px; color:#059669; font-weight:500;">Stay: ${it.quantity || 1} day(s) &times; ₹${Number(it.unit_price || 0).toFixed(2)}/day (Bed Charges)</div>`;
+            } else if (isMed) {
+              extraInfo = `<div style="font-size:11px; color:#2563eb; font-weight:500;">Prescribed Inpatient Medications (Pharmacy)</div>`;
+            } else if (isDoc) {
+              extraInfo = `<div style="font-size:11px; color:#7c3aed; font-weight:500;">Physician Round & Clinical Consultation Fee</div>`;
+            }
+
+            return `
             <tr>
               <td class="text-center">${idx + 1}</td>
-              <td><strong>${escapeHtml(it.item_name || 'Medical Service')}</strong></td>
+              <td>
+                <strong>${escapeHtml(it.item_name || 'Medical Service')}</strong>
+                ${extraInfo}
+              </td>
               <td class="text-center"><span style="font-size:11px; background:#f1f5f9; padding:2px 8px; border-radius:4px;">${escapeHtml(it.item_type || 'General')}</span></td>
               <td class="text-center">${it.quantity || 1}</td>
               <td class="text-right">₹${Number(it.unit_price || 0).toFixed(2)}</td>
               <td class="text-right"><strong>₹${Number(it.amount || 0).toFixed(2)}</strong></td>
             </tr>
-          `).join('');
+          `;
+          }).join('');
 
           if (items.length === 0) {
             itemsRows = `<tr><td colspan="6" class="text-center" style="padding:16px; color:#64748b;">Consultation / Standard Medical Service Charge</td></tr>`;
@@ -1918,7 +2383,7 @@
                 </p>
               </div>
               <div class="bill-meta">
-                <div class="bill-title">Patient Bill / Receipt</div>
+                <div class="bill-title">${isIpdDischarge ? 'IPD Discharge Final Bill & Receipt' : 'Patient Bill / Receipt'}</div>
                 <p><strong>Invoice No:</strong> ${inv.name}</p>
                 <p><strong>Date:</strong> ${inv.invoice_date || '-'}</p>
                 ${inv.appointment ? `<p><strong>Appointment Ref:</strong> ${inv.appointment}</p>` : ''}
@@ -1943,6 +2408,8 @@
                 <p><strong>Department:</strong> ${doc.department || 'Clinical Services'}</p>
               </div>
             </div>
+
+            ${ipdBreakdownHtml}
 
             <table class="print-table">
               <thead>
@@ -2023,12 +2490,123 @@
     }
 
     // ─────────────────────────────────────────────
-    // 7. Cancel Invoice Prompt
+    // 7. Custom CarePlus Cancel Invoice Modal Handlers
     // ─────────────────────────────────────────────
-    async function cancelInvoicePrompt(invoiceId) {
-      const reason = prompt(`Are you sure you want to cancel invoice ${invoiceId}?
-Please enter reason for cancellation:`, 'Patient cancelled appointment');
-      if (reason === null) return;
+    function openCancelInvoiceModal(invoiceId) {
+      const hiddenId = document.getElementById('cancelInvoiceId');
+      const dispId = document.getElementById('cancelInvoiceDisplayId');
+      const reasonInput = document.getElementById('cancelInvoiceReason');
+
+      if (hiddenId) hiddenId.value = invoiceId || '';
+      if (dispId) dispId.textContent = invoiceId || '-';
+      if (reasonInput) reasonInput.value = 'Patient cancelled appointment';
+
+      openModal('cancelInvoiceModal');
+
+      setTimeout(() => {
+        if (reasonInput) {
+          reasonInput.focus();
+          reasonInput.select();
+        }
+      }, 100);
+    }
+    window.openCancelInvoiceModal = openCancelInvoiceModal;
+
+    // Maintain alias for compatibility
+    function cancelInvoicePrompt(invoiceId) {
+      openCancelInvoiceModal(invoiceId);
+    }
+    window.cancelInvoicePrompt = cancelInvoicePrompt;
+
+    function closeCancelInvoiceModal() {
+      closeModal('cancelInvoiceModal');
+      const form = document.getElementById('cancelInvoiceForm');
+      if (form) form.reset();
+    }
+    window.closeCancelInvoiceModal = closeCancelInvoiceModal;
+
+    function updateInvoiceRowToCancelled(invoiceId) {
+      // 1. Update in-memory invoice list
+      if (Array.isArray(allInvoices)) {
+        const inv = allInvoices.find(i => i.name === invoiceId);
+        if (inv) {
+          inv.payment_status = 'Cancelled';
+          inv.status = 'Cancelled';
+          inv.outstanding_amount = 0;
+        }
+      }
+
+      // 2. Locate row in DOM
+      let row = document.getElementById(`invoice-row-${invoiceId}`) ||
+                document.querySelector(`tr[data-invoice-id="${invoiceId}"]`);
+
+      if (!row) {
+        const badges = document.querySelectorAll('.invoice-id-badge');
+        for (const b of badges) {
+          if (b.textContent.trim() === invoiceId) {
+            row = b.closest('tr');
+            break;
+          }
+        }
+      }
+
+      if (row) {
+        // Update status badge
+        const badge = row.querySelector('.badge');
+        if (badge) {
+          badge.className = 'badge badge-cancelled';
+          badge.innerHTML = '<span class="badge-dot"></span>Cancelled';
+        }
+
+        // Update actions: remove Collect and Cancel buttons, preserve Slip button
+        const actionsDiv = row.querySelector('.actions-cell');
+        if (actionsDiv) {
+          actionsDiv.innerHTML = `
+            <button class="btn-action" onclick="viewInvoiceSlip('${escapeHtml(invoiceId)}')" title="Print Invoice Slip">
+              📄 Slip
+            </button>
+          `;
+        }
+
+        // Subtle animation to draw attention to updated status
+        row.style.transition = 'background 0.3s ease';
+        row.style.background = 'rgba(244, 63, 94, 0.08)';
+        setTimeout(() => {
+          row.style.background = '';
+        }, 1500);
+      }
+
+      // 3. Update KPI metrics if present
+      if (typeof updateKPIs === 'function' && Array.isArray(allInvoices)) {
+        updateKPIs();
+      }
+    }
+    window.updateInvoiceRowToCancelled = updateInvoiceRowToCancelled;
+
+    async function handleCancelInvoiceSubmit(event) {
+      if (event) event.preventDefault();
+
+      const hiddenId = document.getElementById('cancelInvoiceId');
+      const invoiceId = hiddenId ? hiddenId.value.trim() : '';
+      const reasonInput = document.getElementById('cancelInvoiceReason');
+      const reason = reasonInput ? reasonInput.value.trim() : '';
+
+      if (!invoiceId) {
+        showCarePlusToast('Invoice ID is missing.', 'error', 'Error');
+        return;
+      }
+
+      if (!reason) {
+        showCarePlusToast('Please enter a cancellation reason.', 'warning', 'Reason Required');
+        if (reasonInput) reasonInput.focus();
+        return;
+      }
+
+      const submitBtn = document.getElementById('cancelConfirmBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>⏳</span> Cancelling Invoice…';
+      }
 
       try {
         const res = await fetch('/api/method/hospital_management.api.cancel_invoice', {
@@ -2036,18 +2614,35 @@ Please enter reason for cancellation:`, 'Patient cancelled appointment');
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ invoice_id: invoiceId, reason: reason })
         });
+
         const data = await res.json();
-        if (data.message && data.message.status === 'success') {
-          showCarePlusToast(`Invoice ${invoiceId} cancelled successfully.`, 'success', 'Invoice Cancelled');
-          loadInvoices();
+        const msg = data.message || {};
+
+        if (msg.status === 'success' || data.message === 'success' || (typeof msg === 'string' && msg.includes('Cancelled'))) {
+          closeCancelInvoiceModal();
+
+          // Show modern toast alert: "Invoice cancelled successfully"
+          showCarePlusToast('Invoice cancelled successfully', 'success', 'Invoice Cancelled');
+          if (typeof showToast === 'function') {
+            showToast('Invoice cancelled successfully', 'success');
+          }
+
+          // Update the invoice row status to CANCELLED without full page reload
+          updateInvoiceRowToCancelled(invoiceId);
         } else {
-          showCarePlusToast('Cancel failed: ' + ((data.message && data.message.message) || 'Error'), 'error');
+          showCarePlusToast('Cancel failed: ' + (msg.message || data.message || 'Error cancelling invoice'), 'error', 'Failed');
         }
       } catch (err) {
-        console.error(err);
-        showCarePlusToast('Error cancelling invoice.', 'error');
+        console.error('Cancel invoice error:', err);
+        showCarePlusToast('Error cancelling invoice.', 'error', 'Error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>❌</span> Confirm Cancellation';
+        }
       }
     }
+    window.handleCancelInvoiceSubmit = handleCancelInvoiceSubmit;
 
     // ─────────────────────────────────────────────
     // 8. Custom Ad-Hoc Invoice Modal
@@ -2382,7 +2977,7 @@ Please enter reason for cancellation:`, 'Patient cancelled appointment');
 
       showCarePlusToast("Logged out successfully. Redirecting...", "success", "Signed Out");
       try {
-        await fetch('/api/method/hospital_management.api.logout', { method: 'POST' });
+        await fetch('/api/method/logout', { method: 'POST' });
       } catch (e) {
         console.error('Logout error:', e);
       }
@@ -2392,6 +2987,32 @@ Please enter reason for cancellation:`, 'Patient cancelled appointment');
 
     // Auto load on init
     loadInvoices();
+
+    // CarePlus Theme Toggle & Persistence
+    function setupCarePlusThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      const currentTheme = localStorage.getItem('careplus_theme') || 'dark';
+      if (currentTheme === 'light') {
+        document.body.classList.add('light-theme');
+        btn.textContent = '☀️';
+      } else {
+        document.body.classList.remove('light-theme');
+        btn.textContent = '🌙';
+      }
+
+      btn.addEventListener('click', function () {
+        const isLight = document.body.classList.toggle('light-theme');
+        const newTheme = isLight ? 'light' : 'dark';
+        btn.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('careplus_theme', newTheme);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCarePlusThemeToggle);
+    } else {
+      setupCarePlusThemeToggle();
+    }
   </script>
 
 <!-- CAREPLUS REUSABLE NOTIFICATION / CONFIRMATION MODAL -->

@@ -93,7 +93,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Dispense Status",
-   "options": "Pending\nDispensed\nCancelled"
+   "options": "Pending\nDispensed\nCancelled\nBilled"
   },
   {
    "fieldname": "invoice_reference",

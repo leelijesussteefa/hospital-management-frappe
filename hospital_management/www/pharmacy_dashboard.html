@@ -92,8 +92,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function initCarePlusThemeHead() {
+      try {
+        if (localStorage.getItem('careplus_theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --border-color: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+
       --bg: #090d16;
       --surface: #0f172a;
       --surface2: #1e293b;
@@ -113,6 +128,374 @@
       --text: #f8fafc;
       --text-dim: #94a3b8;
       --text-dark: #64748b;
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+
+      --bg: var(--bg-main);
+      --surface: var(--bg-card);
+      --surface2: #f8fafc;
+      --surface3: #e2e8f0;
+      --border: var(--border-color);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text: var(--text-primary);
+      --text-dim: var(--text-secondary);
+      --text-dark: #64748b;
+      background: var(--bg-main) !important;
+      background-image: none !important;
+      color: var(--text-primary) !important;
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .card,
+    body.light-theme .kpi-card,
+    body.light-theme .modal-card,
+    body.light-theme .drawer-panel,
+    body.light-theme .drawer-header {
+      background: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-theme .custom-table th,
+    body.light-theme .stock-table th {
+      background: #f8fafc !important;
+      color: var(--text-secondary) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .custom-table td,
+    body.light-theme .stock-table td {
+      border-bottom-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+    body.light-theme .form-control,
+    body.light-theme .search-input {
+      background: #ffffff !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .tab-pill,
+    body.light-theme .tab-btn {
+      color: var(--text-secondary) !important;
+    }
+    body.light-theme .tab-pill.active,
+    body.light-theme .tab-btn.active {
+      background: var(--primary) !important;
+      color: #ffffff !important;
+    }
+    body.light-theme .nav-link-btn {
+      background: rgba(0, 0, 0, 0.05) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .drawer-search input {
+      background: #ffffff !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* High Contrast Light Theme Text Overrides */
+    body.light-theme {
+      background-color: #f1f5f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme h1,
+    body.light-theme h2,
+    body.light-theme h3,
+    body.light-theme h4,
+    body.light-theme h5,
+    body.light-theme h6,
+    body.light-theme .brand-title,
+    body.light-theme .brand-text h1,
+    body.light-theme .logo-text,
+    body.light-theme .navbar-brand,
+    body.light-theme .portal-title,
+    body.light-theme .header-info h2,
+    body.light-theme .page-title,
+    body.light-theme .section-title,
+    body.light-theme .greeting h2,
+    body.light-theme .hero-title,
+    body.light-theme .modal-title,
+    body.light-theme .card-title,
+    body.light-theme .panel-title {
+      color: #0f172a !important; /* Deep dark black */
+    }
+
+    body.light-theme p,
+    body.light-theme span:not(.badge):not(.status-tag):not(.badge-status):not(.badge-dot):not(.icon):not(.search-icon):not(.kpi-icon):not(.stat-icon):not(.brand-logo):not(.brand-icon):not(.pulse-dot),
+    body.light-theme label,
+    body.light-theme .sub-text,
+    body.light-theme .header-subtitle,
+    body.light-theme .hero-desc,
+    body.light-theme .header-info p,
+    body.light-theme .panel-subtitle,
+    body.light-theme .kpi-sub,
+    body.light-theme .patient-sub,
+    body.light-theme .stat-label,
+    body.light-theme .metric-label,
+    body.light-theme .metric-sub,
+    body.light-theme .date {
+      color: #334155 !important; /* Slate dark grey */
+    }
+
+    /* Card titles, metric values, and descriptions */
+    body.light-theme .stat-card,
+    body.light-theme .metric-card,
+    body.light-theme .dashboard-card,
+    body.light-theme .kpi-card,
+    body.light-theme .panel,
+    body.light-theme .panel-card,
+    body.light-theme .card,
+    body.light-theme .table-card,
+    body.light-theme .section,
+    body.light-theme .controls-card,
+    body.light-theme .modal-box,
+    body.light-theme .modal-card,
+    body.light-theme .modal-content,
+    body.light-theme .hero-banner {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .stat-card .value,
+    body.light-theme .stat-card .stat-value,
+    body.light-theme .stat-value,
+    body.light-theme .metric-card .stat-number,
+    body.light-theme .metric-val,
+    body.light-theme .kpi-value,
+    body.light-theme .count,
+    body.light-theme .amount-cell {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+
+    /* Tables, row text, headers, and patient lists */
+    body.light-theme table,
+    body.light-theme .table,
+    body.light-theme .custom-table {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table thead th,
+    body.light-theme .custom-table th {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+    }
+
+    body.light-theme table tbody tr,
+    body.light-theme .custom-table tbody tr {
+      border-bottom: 1px solid #e2e8f0 !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table tbody td,
+    body.light-theme .custom-table td,
+    body.light-theme .patient-name,
+    body.light-theme .doctor-name,
+    body.light-theme .doctor-cell,
+    body.light-theme .invoice-id {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme table tbody td strong,
+    body.light-theme .custom-table td strong {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme table tbody td small,
+    body.light-theme .contact-info,
+    body.light-theme .text-muted {
+      color: #475569 !important; /* Readable dark grey */
+    }
+
+    /* Input Fields, Search Boxes, and Select Dropdowns */
+    body.light-theme input.form-control,
+    body.light-theme select.form-control,
+    body.light-theme textarea.form-control,
+    body.light-theme .search-box input,
+    body.light-theme .patient-search-input,
+    body.light-theme input,
+    body.light-theme select,
+    body.light-theme textarea {
+      background-color: #ffffff !important;
+      border: 1px solid #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme select option,
+    body.light-theme select.form-control option {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme input::placeholder,
+    body.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    body.light-theme .pill {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .pill.active {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #0284c7 !important;
+    }
+
+    /* Pharmacy Desk Prescription Cards & High-Contrast Light Mode Rules */
+    body.light-theme .rx-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-theme .rx-card:hover {
+      border-color: #93c5fd !important;
+    }
+    body.light-theme .patient-meta-name {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      text-decoration: underline !important;
+      text-decoration-color: rgba(37, 99, 235, 0.4) !important;
+    }
+    body.light-theme .patient-meta-name:hover {
+      color: #1d4ed8 !important;
+      text-decoration-color: #1d4ed8 !important;
+    }
+    body.light-theme .patient-meta-details,
+    body.light-theme .patient-meta-details span {
+      color: #475569 !important;
+    }
+    body.light-theme .rx-number-tag {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    body.light-theme .meds-table {
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+    }
+    body.light-theme .meds-table th {
+      background: #f8fafc !important;
+      color: #1e293b !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+      font-weight: 700 !important;
+    }
+    body.light-theme .meds-table td {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+    body.light-theme .meds-table tr:hover td {
+      background: #f8fafc !important;
+    }
+    body.light-theme .rx-totals,
+    body.light-theme .rx-totals span {
+      color: #1e293b !important;
+    }
+    body.light-theme .rx-total-val {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+    body.light-theme .rx-doctor-note {
+      color: #475569 !important;
+    }
+    body.light-theme .rx-doctor-note strong {
+      color: #0f172a !important;
+    }
+    body.light-theme .toast {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+    body.light-theme #toastMessage {
+      color: #0f172a !important;
+    }
+    body.light-theme .careplus-toast {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+    body.light-theme .careplus-toast-title {
+      color: #0f172a !important;
+    }
+    body.light-theme .careplus-toast-msg {
+      color: #334155 !important;
+    }
+    body.light-theme .careplus-modal-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+    body.light-theme .careplus-modal-title {
+      color: #0f172a !important;
+    }
+    body.light-theme .careplus-modal-desc {
+      color: #334155 !important;
+    }
+    body.light-theme .careplus-modal-subtext {
+      color: #64748b !important;
+    }
+    body.light-theme .careplus-btn-cancel {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .careplus-btn-cancel:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    /* THEME TOGGLE BUTTON */
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.08) rotate(12deg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    body.light-theme .theme-toggle-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+    }
+    body.light-theme .theme-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.16);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -613,12 +996,12 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--surface2);
-      border: 1px solid var(--emerald);
-      color: #fff;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a !important;
       padding: 16px 20px;
       border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       z-index: 300;
       display: none;
       align-items: center;
@@ -1002,12 +1385,12 @@
       pointer-events: auto;
       min-width: 300px;
       max-width: 420px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       border-radius: 14px;
       padding: 14px 18px;
-      color: #fff;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -1032,29 +1415,68 @@
     .careplus-toast-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #0f172a !important;
       margin-bottom: 2px;
     }
     .careplus-toast-msg {
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #334155 !important;
       line-height: 1.45;
     }
     .careplus-toast.success {
-      border-color: rgba(16, 185, 129, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
     }
-    .careplus-toast.success .careplus-toast-title { color: #34d399; }
+    .careplus-toast.success .careplus-toast-title { color: #059669 !important; }
     .careplus-toast.warning {
-      border-color: rgba(245, 158, 11, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
     }
-    .careplus-toast.warning .careplus-toast-title { color: #fbbf24; }
+    .careplus-toast.warning .careplus-toast-title { color: #d97706 !important; }
     .careplus-toast.error {
-      border-color: rgba(244, 63, 94, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(244, 63, 94, 0.2);
+      border-color: #f43f5e;
+      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.15);
     }
-    .careplus-toast.error .careplus-toast-title { color: #fda4af; }
+    .careplus-toast.error .careplus-toast-title { color: #e11d48 !important; }
+
+    /* Universal Modern Ultra-Thin Scrollbar */
+    * {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    /* Chrome, Edge, Safari WebKit Engine */
+    ::-webkit-scrollbar {
+      width: 4px !important;
+      height: 4px !important;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28) !important;
+      border-radius: 9999px !important;
+      transition: background 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55) !important;
+    }
+
+    /* Specific wrappers: tables, dropdowns, modals, and sidebars */
+    .table-responsive,
+    .dropdown-menu,
+    .autocomplete-dropdown,
+    .doctor-search-dropdown,
+    .doctor-search-results-dropdown,
+    .modal-body,
+    .sidebar,
+    .drawer-content {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
 
   </style>
 </head>
@@ -1078,6 +1500,7 @@
       <button type="button" class="btn-add-medicine" onclick="openAddMedicineModal()">
         <span>＋</span> Add Medicine
       </button>
+      <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Theme">🌙</button>
       <button class="nav-link-btn" onclick="logout()" style="color:var(--rose);">
         <span>⏻</span> Logout
       </button>
@@ -1475,10 +1898,13 @@
         if (isPending) {
           if (!hasItems) {
             actionArea = `
-              <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:12px; color:#f87171; font-weight:600; padding:6px 12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.25); border-radius:6px;">
                   ⚠️ No items to dispense
                 </span>
+                <button class="btn-action-sm btn-dismiss-order" style="background:rgba(239,68,68,0.15); color:#f87171; border:1px solid rgba(239,68,68,0.3); padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; font-size:12px; display:inline-flex; align-items:center; gap:4px; transition:all 0.2s;" onclick="dismissOrCancelOrder('${escapeHtml(rx.name)}')" title="Dismiss / Remove empty prescription from queue">
+                  🗑️ Dismiss / Cancel Order
+                </button>
                 <button class="btn-dispense" disabled style="opacity:0.45; cursor:not-allowed;" title="Cannot dispense: No medicines listed in this prescription">
                   ⚡ Dispense & Generate Bill
                 </button>
@@ -1586,6 +2012,55 @@
         (rx.items && rx.items.some(i => i.medicine_name && i.medicine_name.toLowerCase().includes(q)))
       );
       renderQueue(filtered);
+    }
+
+    async function dismissOrCancelOrder(rxId) {
+      if (!rxId) return;
+      let confirmed = false;
+      if (typeof showCarePlusConfirm === 'function') {
+        confirmed = await showCarePlusConfirm({
+          title: "Dismiss Empty Prescription",
+          message: `Dismiss and cancel empty prescription <strong>${escapeHtml(rxId)}</strong>?`,
+          subtext: "This prescription has no medications listed and will be cleared from Pending Orders.",
+          icon: "🗑️",
+          confirmText: "Dismiss & Cancel",
+          cancelText: "Keep Order",
+          type: "danger"
+        });
+      } else {
+        confirmed = confirm(`Dismiss and cancel empty prescription ${rxId}? It will be removed from Pending Orders.`);
+      }
+      if (!confirmed) return;
+
+      try {
+        const csrfToken = window.csrf_token || (typeof frappe !== 'undefined' && frappe.csrf_token) || '';
+        const res = await fetch('/api/method/hospital_management.api.cancel_empty_prescription', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Frappe-CSRF-Token': csrfToken
+          },
+          body: JSON.stringify({ prescription_id: rxId })
+        });
+        const data = await res.json();
+        const msg = data.message || {};
+        if (msg.status === 'success') {
+          showCarePlusToast(msg.message || `Order ${rxId} dismissed successfully.`, 'success', 'Order Dismissed');
+          const card = document.getElementById(`rx-card-${rxId}`);
+          if (card) {
+            card.style.transition = 'all 0.3s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => { if (card) card.remove(); }, 300);
+          }
+          await loadQueue();
+        } else {
+          showCarePlusToast(msg.message || 'Failed to dismiss order', 'error', 'Error');
+        }
+      } catch (err) {
+        console.error('Error dismissing order:', err);
+        showCarePlusToast(err.message || 'Network error while dismissing order', 'error', 'Network Error');
+      }
     }
 
     async function dispensePrescription(rxId) {
@@ -1778,7 +2253,7 @@
 
       showCarePlusToast("Logged out successfully. Redirecting...", "success", "Signed Out");
       try {
-        await fetch('/api/method/hospital_management.api.logout', { method: 'POST' });
+        await fetch('/api/method/logout', { method: 'POST' });
       } catch (err) {}
       window.history.replaceState(null, document.title, '/frontend');
       setTimeout(() => window.location.replace('/frontend'), 700);
@@ -1944,6 +2419,32 @@
 
     // Auto load on start
     loadQueue();
+
+    // CarePlus Theme Toggle & Persistence
+    function setupCarePlusThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      const currentTheme = localStorage.getItem('careplus_theme') || 'dark';
+      if (currentTheme === 'light') {
+        document.body.classList.add('light-theme');
+        btn.textContent = '☀️';
+      } else {
+        document.body.classList.remove('light-theme');
+        btn.textContent = '🌙';
+      }
+
+      btn.addEventListener('click', function () {
+        const isLight = document.body.classList.toggle('light-theme');
+        const newTheme = isLight ? 'light' : 'dark';
+        btn.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('careplus_theme', newTheme);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCarePlusThemeToggle);
+    } else {
+      setupCarePlusThemeToggle();
+    }
   </script>
 
 <!-- ADD MEDICINE MODAL (Dark Glassmorphic Popup) -->

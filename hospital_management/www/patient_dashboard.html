@@ -89,13 +89,27 @@
         }, true);
     })();
   </script>
+  <script>
+    (function initCarePlusThemeHead() {
+      try {
+        if (localStorage.getItem('careplus_theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <style>
         :root {
+            --bg-main: #0b1120;
+            --bg-card: #111827;
+            --border-color: #1f2937;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+
             --bg-base: #0b0f19;
             --bg-surface: #111827;
-            --bg-card: #1f293d;
             --border: #2e3a52;
             --primary: #3b82f6;
             --primary-hover: #2563eb;
@@ -103,6 +117,403 @@
             --text-muted: #94a3b8;
             --danger: #ef4444;
             --success: #10b981;
+        }
+
+        body.light-theme {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+
+            --bg-base: var(--bg-main);
+            --bg-surface: var(--bg-card);
+            --border: var(--border-color);
+            --text-main: var(--text-primary);
+            --text-muted: var(--text-secondary);
+            background-color: var(--bg-main) !important;
+            background-image: none !important;
+            color: var(--text-primary) !important;
+        }
+
+        body.light-theme .header,
+        body.light-theme .profile-card,
+        body.light-theme .card,
+        body.light-theme .stat-card,
+        body.light-theme .table-card,
+        body.light-theme .modal-content,
+        body.light-theme #patientReceiptModal > div {
+            background: var(--bg-card) !important;
+            border-color: var(--border-color) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+        }
+        body.light-theme table th {
+            background: #f8fafc !important;
+            color: var(--text-secondary) !important;
+            border-bottom-color: var(--border-color) !important;
+        }
+        body.light-theme table td {
+            border-bottom-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+        body.light-theme input,
+        body.light-theme select,
+        body.light-theme textarea {
+            background: #ffffff !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+        body.light-theme .patient-detail-box {
+            background: #f8fafc !important;
+            border-color: var(--border-color) !important;
+        }
+        body.light-theme #patientProfileBanner {
+            background: #ffffff !important;
+            border-color: var(--border-color) !important;
+        }
+        body.light-theme #profilePatientName {
+            color: var(--text-primary) !important;
+        }
+
+        /* High Contrast Light Theme Text Overrides */
+        body.light-theme {
+          background-color: #f1f5f9 !important;
+          background-image: none !important;
+          color: #0f172a !important;
+        }
+
+        body.light-theme h1,
+        body.light-theme h2,
+        body.light-theme h3,
+        body.light-theme h4,
+        body.light-theme h5,
+        body.light-theme h6,
+        body.light-theme .brand-title,
+        body.light-theme .brand-text h1,
+        body.light-theme .logo-text,
+        body.light-theme .navbar-brand,
+        body.light-theme .portal-title,
+        body.light-theme .header-info h2,
+        body.light-theme .page-title,
+        body.light-theme .section-title,
+        body.light-theme .greeting h2,
+        body.light-theme .hero-title,
+        body.light-theme .modal-title,
+        body.light-theme .card-title,
+        body.light-theme .panel-title {
+          color: #0f172a !important; /* Deep dark black */
+        }
+
+        body.light-theme p,
+        body.light-theme span:not(.badge):not(.status-tag):not(.badge-status):not(.badge-dot):not(.icon):not(.search-icon):not(.kpi-icon):not(.stat-icon):not(.brand-logo):not(.brand-icon):not(.pulse-dot),
+        body.light-theme label,
+        body.light-theme .sub-text,
+        body.light-theme .header-subtitle,
+        body.light-theme .hero-desc,
+        body.light-theme .header-info p,
+        body.light-theme .panel-subtitle,
+        body.light-theme .kpi-sub,
+        body.light-theme .patient-sub,
+        body.light-theme .stat-label,
+        body.light-theme .metric-label,
+        body.light-theme .metric-sub,
+        body.light-theme .date {
+          color: #334155 !important; /* Slate dark grey */
+        }
+
+        /* Card titles, metric values, and descriptions */
+        body.light-theme .stat-card,
+        body.light-theme .metric-card,
+        body.light-theme .dashboard-card,
+        body.light-theme .kpi-card,
+        body.light-theme .panel,
+        body.light-theme .panel-card,
+        body.light-theme .card,
+        body.light-theme .table-card,
+        body.light-theme .section,
+        body.light-theme .controls-card,
+        body.light-theme .modal-box,
+        body.light-theme .modal-card,
+        body.light-theme .modal-content,
+        body.light-theme .hero-banner {
+          background: #ffffff !important;
+          border-color: #cbd5e1 !important;
+          color: #0f172a !important;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        body.light-theme .stat-card .value,
+        body.light-theme .stat-card .stat-value,
+        body.light-theme .stat-value,
+        body.light-theme .metric-card .stat-number,
+        body.light-theme .metric-val,
+        body.light-theme .kpi-value,
+        body.light-theme .count,
+        body.light-theme .amount-cell {
+          color: #0f172a !important;
+          font-weight: 800 !important;
+        }
+
+        /* Tables, row text, headers, and patient lists */
+        body.light-theme table,
+        body.light-theme .table,
+        body.light-theme .custom-table {
+          color: #0f172a !important;
+          background-color: #ffffff !important;
+        }
+
+        body.light-theme table thead th,
+        body.light-theme .custom-table th {
+          background-color: #e2e8f0 !important;
+          color: #0f172a !important;
+          font-weight: 700 !important;
+          border-bottom: 2px solid #cbd5e1 !important;
+        }
+
+        body.light-theme table tbody tr,
+        body.light-theme .custom-table tbody tr {
+          border-bottom: 1px solid #e2e8f0 !important;
+          background-color: #ffffff !important;
+        }
+
+        body.light-theme table tbody td,
+        body.light-theme .custom-table td,
+        body.light-theme .patient-name,
+        body.light-theme .doctor-name,
+        body.light-theme .doctor-cell,
+        body.light-theme .invoice-id {
+          color: #0f172a !important;
+          font-weight: 600 !important;
+        }
+
+        body.light-theme table tbody td strong,
+        body.light-theme .custom-table td strong {
+          color: #0f172a !important;
+          font-weight: 700 !important;
+        }
+
+        body.light-theme table tbody td small,
+        body.light-theme .contact-info,
+        body.light-theme .text-muted {
+          color: #475569 !important; /* Readable dark grey */
+        }
+
+        /* Input Fields, Search Boxes, and Select Dropdowns */
+        body.light-theme input.form-control,
+        body.light-theme select.form-control,
+        body.light-theme textarea.form-control,
+        body.light-theme .search-box input,
+        body.light-theme .patient-search-input,
+        body.light-theme input,
+        body.light-theme select,
+        body.light-theme textarea {
+          background-color: #ffffff !important;
+          border: 1px solid #94a3b8 !important;
+          color: #0f172a !important;
+        }
+
+        body.light-theme select option,
+        body.light-theme select.form-control option {
+          background-color: #ffffff !important;
+          color: #0f172a !important;
+        }
+
+        body.light-theme input::placeholder,
+        body.light-theme textarea::placeholder {
+          color: #64748b !important;
+        }
+
+        body.light-theme .pill {
+          background: #ffffff !important;
+          border-color: #cbd5e1 !important;
+          color: #334155 !important;
+        }
+        body.light-theme .pill.active {
+          background: #e0f2fe !important;
+          border-color: #0284c7 !important;
+          color: #0284c7 !important;
+        }
+
+        body.light-theme .patient-switcher-label {
+          background: #f1f5f9 !important;
+          border: 1px solid #cbd5e1 !important;
+          color: #334155 !important;
+        }
+
+        body.light-theme .patient-search-input-box {
+          background: #ffffff !important;
+          border: 1px solid #cbd5e1 !important;
+        }
+
+        body.light-theme .patient-search-input {
+          background: transparent !important;
+          color: #0f172a !important;
+          border: none !important;
+        }
+
+        body.light-theme .patient-search-results {
+          background: #ffffff !important;
+          border: 1px solid #cbd5e1 !important;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        body.light-theme .patient-search-item {
+          border-bottom: 1px solid #f1f5f9 !important;
+          color: #0f172a !important;
+        }
+
+        body.light-theme .patient-search-item:hover,
+        body.light-theme .patient-search-item.highlighted {
+          background: #f8fafc !important;
+        }
+
+        body.light-theme .careplus-toast {
+          background: #ffffff !important;
+          color: #0f172a !important;
+          border: 1px solid #cbd5e1 !important;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        body.light-theme .careplus-toast-title {
+          color: #0f172a !important;
+        }
+
+        body.light-theme .careplus-toast-msg {
+          color: #334155 !important;
+        }
+
+        body.light-theme .careplus-modal-card {
+          background: #ffffff !important;
+          border-color: #cbd5e1 !important;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        body.light-theme .careplus-modal-title {
+          color: #0f172a !important;
+        }
+
+        body.light-theme .careplus-modal-desc {
+          color: #334155 !important;
+        }
+
+        body.light-theme .careplus-modal-subtext {
+          color: #64748b !important;
+        }
+
+        body.light-theme .careplus-btn-cancel {
+          background: #f1f5f9 !important;
+          border: 1px solid #cbd5e1 !important;
+          color: #334155 !important;
+        }
+
+        body.light-theme .careplus-btn-cancel:hover {
+          background: #e2e8f0 !important;
+          color: #0f172a !important;
+        }
+
+        body.light-theme .vitals-metric-card {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+        }
+        body.light-theme .vitals-val {
+            color: #0f172a !important;
+        }
+        body.light-theme .vitals-glucose-panel {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-left: 4px solid #ec4899 !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+        }
+        body.light-theme .glucose-title {
+            color: #0f172a !important;
+        }
+        body.light-theme .glucose-sub-card {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+        body.light-theme .glucose-val {
+            color: #0f172a !important;
+        }
+        body.light-theme .receipt-patient-doc-box {
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        body.light-theme .receipt-patient-doc-box div {
+            color: #0f172a !important;
+        }
+        body.light-theme .patient-dropdown-menu {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+        }
+        body.light-theme .patient-item-name {
+            color: #0f172a !important;
+        }
+        body.light-theme .patient-dropdown-item:hover,
+        body.light-theme .patient-dropdown-item.active {
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        .vitals-metric-card {
+            background: #0f172a;
+            border: 1px solid var(--border);
+        }
+        .vitals-val {
+            color: #f8fafc;
+        }
+        .vitals-glucose-panel {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-left: 4px solid #ec4899;
+        }
+        .glucose-title {
+            color: #f8fafc;
+        }
+        .glucose-sub-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .glucose-val {
+            color: #f8fafc;
+        }
+        .receipt-patient-doc-box {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* THEME TOGGLE BUTTON */
+        .theme-toggle-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 1px solid transparent;
+          background: rgba(255, 255, 255, 0.08);
+          color: #f8fafc;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          line-height: 1;
+          padding: 0;
+          transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          flex-shrink: 0;
+        }
+        .theme-toggle-btn:hover {
+          background: rgba(255, 255, 255, 0.16);
+          transform: scale(1.08) rotate(12deg);
+          border-color: rgba(255, 255, 255, 0.2);
+        }
+        body.light-theme .theme-toggle-btn {
+          background: rgba(0, 0, 0, 0.06);
+          border-color: rgba(0, 0, 0, 0.08);
+          color: #0f172a;
+        }
+        body.light-theme .theme-toggle-btn:hover {
+          background: rgba(0, 0, 0, 0.12);
+          border-color: rgba(0, 0, 0, 0.16);
         }
 
         * {
@@ -581,12 +992,12 @@
       pointer-events: auto;
       min-width: 300px;
       max-width: 420px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       border-radius: 14px;
       padding: 14px 18px;
-      color: #fff;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -611,29 +1022,442 @@
     .careplus-toast-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #0f172a !important;
       margin-bottom: 2px;
     }
     .careplus-toast-msg {
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #334155 !important;
       line-height: 1.45;
     }
     .careplus-toast.success {
-      border-color: rgba(16, 185, 129, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
     }
-    .careplus-toast.success .careplus-toast-title { color: #34d399; }
+    .careplus-toast.success .careplus-toast-title { color: #059669 !important; }
     .careplus-toast.warning {
-      border-color: rgba(245, 158, 11, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
     }
-    .careplus-toast.warning .careplus-toast-title { color: #fbbf24; }
+    .careplus-toast.warning .careplus-toast-title { color: #d97706 !important; }
     .careplus-toast.error {
-      border-color: rgba(244, 63, 94, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(244, 63, 94, 0.2);
+      border-color: #f43f5e;
+      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.15);
     }
-    .careplus-toast.error .careplus-toast-title { color: #fda4af; }
+    .careplus-toast.error .careplus-toast-title { color: #e11d48 !important; }
+
+        /* Searchable Patient Switcher */
+        .patient-switcher-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .patient-switcher-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 9px;
+            border-radius: 6px;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .patient-search-wrapper {
+            position: relative;
+            width: 310px;
+        }
+
+        .patient-search-input-box {
+            display: flex;
+            align-items: center;
+            background: #0f172a;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            padding: 0 10px;
+            transition: all 0.2s ease;
+        }
+
+        .patient-search-input-box:focus-within {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2), 0 4px 12px rgba(0, 0, 0, 0.4);
+            background: #0b1329;
+        }
+
+        .patient-search-icon {
+            font-size: 12px;
+            color: #64748b;
+            margin-right: 6px;
+            user-select: none;
+        }
+
+        .patient-search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 0;
+            width: 100%;
+        }
+
+        .patient-search-input::placeholder {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .patient-search-clear {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0 2px;
+            line-height: 1;
+            transition: color 0.15s;
+        }
+
+        .patient-search-clear:hover {
+            color: #f43f5e;
+        }
+
+        .patient-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            min-width: 360px;
+            max-height: 320px;
+            background: #0f172a;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(56, 189, 248, 0.15);
+            overflow-y: auto;
+            z-index: 10000;
+            padding: 6px;
+            backdrop-filter: blur(12px);
+        }
+
+        .patient-dropdown-menu::-webkit-scrollbar {
+            width: 6px;
+        }
+        .patient-dropdown-menu::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+
+        .patient-dropdown-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .patient-dropdown-item:hover,
+        .patient-dropdown-item.active {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .patient-item-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .patient-item-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .patient-item-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .patient-item-sub span.phone {
+            color: #38bdf8;
+            font-weight: 500;
+        }
+
+        .patient-item-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .patient-item-id-badge {
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 700;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .patient-dropdown-empty {
+            padding: 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .patient-dropdown-loading {
+            padding: 14px;
+            text-align: center;
+            color: #38bdf8;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Universal Modern Ultra-Thin Scrollbar */
+        * {
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+        }
+
+        /* Chrome, Edge, Safari WebKit Engine */
+        ::-webkit-scrollbar {
+            width: 4px !important;
+            height: 4px !important;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent !important;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.28) !important;
+            border-radius: 9999px !important;
+            transition: background 0.2s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55) !important;
+        }
+
+        /* Specific wrappers: tables, dropdowns, modals, and sidebars */
+        .table-responsive,
+        .dropdown-menu,
+        .autocomplete-dropdown,
+        .doctor-search-dropdown,
+        .doctor-search-results-dropdown,
+        .patient-dropdown-list,
+        .modal-body,
+        .sidebar,
+        .drawer-content {
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+        }
+
+        /* =========================================================
+           1. Patient Search Dropdown Light Mode Styling
+           ========================================================= */
+        body.light-theme .patient-search-dropdown,
+        body.light-theme .patient-dropdown-menu,
+        body.light-theme .autocomplete-dropdown,
+        body.light-theme #patient-search-results,
+        body.light-theme #patientDropdownResults,
+        body.light-theme [id*="patient-dropdown"],
+        body.light-theme .search-results-menu,
+        body.light-theme .search-dropdown-menu {
+          background: #ffffff !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 12px !important;
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+          padding: 6px 0 !important;
+          overflow: hidden !important;
+        }
+
+        body.light-theme .patient-search-dropdown li,
+        body.light-theme .autocomplete-dropdown .item,
+        body.light-theme #patient-search-results > div,
+        body.light-theme #patientDropdownResults > div,
+        body.light-theme .patient-dropdown-item,
+        body.light-theme .search-dropdown-item {
+          padding: 10px 16px !important;
+          background-color: transparent !important;
+          border-bottom: 1px solid #f1f5f9 !important;
+          cursor: pointer !important;
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          transition: background-color 0.15s ease !important;
+        }
+
+        body.light-theme .patient-search-dropdown strong,
+        body.light-theme .autocomplete-dropdown .patient-name,
+        body.light-theme #patient-search-results .patient-name,
+        body.light-theme #patientDropdownResults .patient-item-name,
+        body.light-theme .patient-item-name,
+        body.light-theme .search-dropdown-item .name {
+          color: #0f172a !important; /* Sharp dark text */
+          font-size: 14px !important;
+          font-weight: 700 !important;
+        }
+
+        body.light-theme .patient-search-dropdown small,
+        body.light-theme .autocomplete-dropdown .patient-phone,
+        body.light-theme #patient-search-results .patient-phone,
+        body.light-theme #patientDropdownResults .phone,
+        body.light-theme .patient-item-sub,
+        body.light-theme .patient-item-sub span.phone,
+        body.light-theme .search-dropdown-item .phone {
+          color: #475569 !important;
+          font-size: 12px !important;
+          font-weight: 500 !important;
+        }
+
+        body.light-theme .patient-search-dropdown .badge,
+        body.light-theme .autocomplete-dropdown .id-tag,
+        body.light-theme #patient-search-results .id-tag,
+        body.light-theme #patientDropdownResults .patient-item-id-badge,
+        body.light-theme .patient-item-id-badge,
+        body.light-theme .search-dropdown-item .badge {
+          background-color: #f1f5f9 !important;
+          color: #0284c7 !important;
+          border: 1px solid #e2e8f0 !important;
+          font-weight: 600 !important;
+          font-size: 11px !important;
+          padding: 3px 8px !important;
+          border-radius: 6px !important;
+        }
+
+        body.light-theme .patient-search-dropdown li:hover,
+        body.light-theme .autocomplete-dropdown .item:hover,
+        body.light-theme #patient-search-results > div:hover,
+        body.light-theme #patientDropdownResults > div:hover,
+        body.light-theme .patient-dropdown-item:hover,
+        body.light-theme .search-dropdown-item:hover {
+          background-color: #eff6ff !important;
+        }
+
+        body.light-theme .patient-dropdown-empty {
+          color: #64748b !important;
+        }
+
+        body.light-theme .patient-dropdown-loading {
+          color: #0284c7 !important;
+        }
+
+        /* =========================================================
+           2. Available Time Slots Container & Buttons Light Mode
+           ========================================================= */
+        body.light-theme .slots-container,
+        body.light-theme #slots-grid,
+        body.light-theme #slotsGrid,
+        body.light-theme #slotsContainer,
+        body.light-theme .time-slots-container,
+        body.light-theme [class*="slots-wrapper"],
+        body.light-theme .booking-slots-box {
+          background: #f8fafc !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 12px !important;
+          padding: 12px !important;
+        }
+
+        body.light-theme .slot-btn,
+        body.light-theme .slot-badge,
+        body.light-theme .time-slot-pill,
+        body.light-theme .time-slot-btn,
+        body.light-theme .slots-container button,
+        body.light-theme #slots-grid button,
+        body.light-theme #slotsGrid button {
+          background-color: #ffffff !important;
+          border: 1.5px solid #94a3b8 !important;
+          color: #0f172a !important;
+          font-weight: 700 !important;
+          font-size: 13px !important;
+          border-radius: 8px !important;
+          padding: 8px 10px !important;
+          transition: all 0.2s ease !important;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        body.light-theme .slot-btn:hover:not(:disabled),
+        body.light-theme .slot-badge.available:hover:not(:disabled),
+        body.light-theme .time-slot-pill:hover:not(:disabled),
+        body.light-theme .slots-container button:hover:not(:disabled),
+        body.light-theme #slotsGrid button:hover:not(:disabled) {
+          background-color: #eff6ff !important;
+          border-color: #3b82f6 !important;
+          color: #1d4ed8 !important;
+        }
+
+        body.light-theme .slot-btn.active,
+        body.light-theme .slot-btn.selected,
+        body.light-theme .slot-badge.selected,
+        body.light-theme .time-slot-pill.active,
+        body.light-theme .time-slot-btn.selected {
+          background: #2563eb !important;
+          border-color: #1d4ed8 !important;
+          color: #ffffff !important;
+          box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3) !important;
+        }
+
+        body.light-theme .slot-btn:disabled,
+        body.light-theme .slot-btn.booked,
+        body.light-theme .slot-badge.unavailable,
+        body.light-theme .slot-badge:disabled,
+        body.light-theme .time-slot-pill.disabled {
+          background-color: #e2e8f0 !important;
+          border-color: #cbd5e1 !important;
+          color: #94a3b8 !important;
+          cursor: not-allowed !important;
+          opacity: 0.6 !important;
+        }
+
+        /* =========================================================
+           3. Ultra-Thin Scrollbars for Dropdown and Slots Area
+           ========================================================= */
+        body.light-theme .patient-search-dropdown::-webkit-scrollbar,
+        body.light-theme .patient-dropdown-menu::-webkit-scrollbar,
+        body.light-theme #patient-search-results::-webkit-scrollbar,
+        body.light-theme #patientDropdownResults::-webkit-scrollbar,
+        body.light-theme .slots-container::-webkit-scrollbar,
+        body.light-theme #slots-grid::-webkit-scrollbar,
+        body.light-theme #slotsContainer::-webkit-scrollbar,
+        body.light-theme #slotsGrid::-webkit-scrollbar {
+          width: 4px !important;
+        }
+
+        body.light-theme .patient-search-dropdown::-webkit-scrollbar-thumb,
+        body.light-theme .patient-dropdown-menu::-webkit-scrollbar-thumb,
+        body.light-theme #patient-search-results::-webkit-scrollbar-thumb,
+        body.light-theme #patientDropdownResults::-webkit-scrollbar-thumb,
+        body.light-theme .slots-container::-webkit-scrollbar-thumb,
+        body.light-theme #slots-grid::-webkit-scrollbar-thumb,
+        body.light-theme #slotsContainer::-webkit-scrollbar-thumb,
+        body.light-theme #slotsGrid::-webkit-scrollbar-thumb {
+          background: rgba(148, 163, 184, 0.3) !important;
+          border-radius: 9999px !important;
+        }
 
     </style>
 </head>
@@ -642,16 +1466,38 @@
 
     <header class="header">
         <div class="brand-title">✚ CarePlus Patient Portal</div>
-                <div class="user-nav">
+        <div class="user-nav">
             {% if is_admin %}
-            <a href="/admin_dashboard" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; background:rgba(16,185,129,0.15); border:1px solid #10b981; border-radius:6px; color:#34d399; font-weight:700; font-size:12px; text-decoration:none; margin-right:8px; transition:0.2s;" title="Return to Admin Master Portal">
+            <a href="/admin_dashboard" class="btn-back-admin" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; background:rgba(16,185,129,0.15); border:1px solid #10b981; border-radius:6px; color:#34d399; font-weight:700; font-size:12px; text-decoration:none; margin-right:8px; transition:0.2s; white-space:nowrap;" title="Return to Admin Master Portal">
                 ← Back to Admin Dashboard
             </a>
-            <a href="/app" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:rgba(59,130,246,0.15); border:1px solid #3b82f6; border-radius:6px; color:#60a5fa; font-weight:600; font-size:12px; text-decoration:none; margin-right:8px;">
+            {% endif %}
+
+            <!-- Live Searchable Patient Switcher -->
+            <div class="patient-switcher-container" id="patientSwitcherContainer">
+                <span class="patient-switcher-label">VIEWING PATIENT:</span>
+                <div class="patient-search-wrapper">
+                    <div class="patient-search-input-box">
+                        <span class="patient-search-icon">🔍</span>
+                        <input type="text"
+                               id="patientSearchInput"
+                               class="patient-search-input"
+                               placeholder="Search patient by name, phone, or ID..."
+                               autocomplete="off"
+                               spellcheck="false" />
+                        <button type="button" id="patientSearchClearBtn" class="patient-search-clear" style="display:none;" title="Clear Search">&times;</button>
+                    </div>
+                    <div id="patientDropdownResults" class="patient-dropdown-menu patient-search-dropdown autocomplete-dropdown search-results-menu search-dropdown-menu" style="display:none;"></div>
+                </div>
+            </div>
+
+            {% if is_admin %}
+            <a href="/app" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:rgba(59,130,246,0.15); border:1px solid #3b82f6; border-radius:6px; color:#60a5fa; font-weight:600; font-size:12px; text-decoration:none; margin-right:8px; white-space:nowrap;">
                 ⚙️ Frappe Desk
             </a>
             {% endif %}
             <div class="patient-tag">Patient: <span id="loggedPatientName">Loading...</span></div>
+            <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Theme">🌙</button>
             <button class="btn-logout" onclick="confirmAndLogout()">Logout</button>
         </div>
     </header>
@@ -699,10 +1545,15 @@
                             <option value="">-- Choose Doctor --</option>
                             {% if doctors %}
                             {% for doc in doctors %}
-                            <option value="{{ doc.name }}" data-active="{{ 1 if doc.is_active else 0 }}">{{ doc.doctor_name or doc.name }}{% if doc.specialization or doc.department %} ({{ doc.specialization or doc.department }}){% endif %}{% if not doc.is_active %} - [On Leave / Not Available]{% endif %}</option>
+                            <option value="{{ doc.name }}" data-active="{{ 1 if doc.is_active else 0 }}" data-fee="{{ doc.consultation_fee or 0 }}" data-spec="{{ doc.specialization or doc.department or 'General Physician' }}">{{ doc.doctor_name or doc.name }}{% if doc.specialization or doc.department %} ({{ doc.specialization or doc.department }}){% endif %}{% if doc.consultation_fee %} - ₹{{ doc.consultation_fee }}{% endif %}{% if not doc.is_active %} - [On Leave / Not Available]{% endif %}</option>
                             {% endfor %}
                             {% endif %}
                         </select>
+                        <!-- Doctor Fee & Specialization Pill -->
+                        <div id="doctorFeeBadge" style="display:none; margin-top:8px; padding:6px 12px; background:rgba(2, 132, 199, 0.12); border:1px solid rgba(2, 132, 199, 0.3); border-radius:8px; font-size:12px; color:#38bdf8; display:flex; justify-content:space-between; align-items:center;">
+                            <span id="doctorSpecText">🩺 Specialization: General Physician</span>
+                            <span id="doctorFeeText" style="font-weight:700; color:#10b981;">Fee: ₹0</span>
+                        </div>
                         <!-- Inactive Doctor Warning Banner -->
                         <div id="doctorUnavailableWarning" style="display:none; margin-top:8px; padding:10px 14px; background:rgba(239, 68, 68, 0.15); border:1px solid rgba(239, 68, 68, 0.35); border-radius:8px; color:#fca5a5; font-size:12px; font-weight:600; align-items:center; gap:8px;">
                             <span style="font-size:16px;">⚠️</span>
@@ -726,7 +1577,7 @@
                         </div>
                         <input type="hidden" id="appointmentTime" name="appointment_time" value="" required>
 
-                        <div id="slotsContainer"
+                        <div id="slotsContainer" class="slots-container time-slots-container booking-slots-box"
                             style="min-height:92px; background:#0b1120; border:1px solid var(--border); border-radius:8px; padding:10px; transition:border-color 0.2s;">
                             <!-- Placeholder -->
                             <div id="slotsPlaceholder"
@@ -744,7 +1595,7 @@
                             </div>
 
                             <!-- Slots Grid -->
-                            <div id="slotsGrid" class="slot-grid" style="display:none;"></div>
+                            <div id="slotsGrid" class="slot-grid slots-container slots-wrapper" style="display:none;"></div>
 
                             <!-- Notice / Alert Box -->
                             <div id="slotsNotice"
@@ -1013,7 +1864,7 @@
 
         async function executeLogout() {
             try {
-                await fetch("/api/method/hospital_management.api.logout", { method: "POST" });
+                await fetch("/api/method/logout", { method: "POST" });
             } catch (err) {
                 console.error("Logout request error:", err);
             }
@@ -1028,27 +1879,28 @@
         // ─────────────────────────────────────────────
         async function loadDoctorsList() {
             const sel = document.getElementById("doctorSelect");
-            // ஏற்கனவே Jinja மூலம் டாக்டர்கள் லோட் ஆகிவிட்டால் API அழைக்க வேண்டியதில்லை
-            if (sel.options.length > 1) {
-                return;
-            }
-
             try {
                 const res = await fetch("/api/method/hospital_management.api.get_doctors_list");
                 const result = await res.json();
                 const doctors = result.message || [];
-
-                sel.innerHTML = '<option value="">-- Choose Doctor --</option>';
-                doctors.forEach(doc => {
-                    const opt = document.createElement("option");
-                    opt.value = doc.name;
-                    const info = (doc.specialization || doc.department) ? ` (${doc.specialization || doc.department})` : '';
-                    const isInactive = (doc.is_active === 0 || doc.is_active === false || doc.is_active === "0");
-                    const leaveTag = isInactive ? ' - [On Leave / Not Available]' : '';
-                    opt.textContent = (doc.doctor_name || doc.name) + info + leaveTag;
-                    opt.setAttribute("data-active", isInactive ? "0" : "1");
-                    sel.appendChild(opt);
-                });
+                if (doctors && doctors.length > 0) {
+                    const currentVal = sel.value;
+                    sel.innerHTML = '<option value="">-- Choose Doctor --</option>';
+                    doctors.forEach(doc => {
+                        const opt = document.createElement("option");
+                        opt.value = doc.name;
+                        const spec = doc.specialization || doc.department || 'General Physician';
+                        const fee = doc.consultation_fee ? ` - ₹${doc.consultation_fee}` : '';
+                        const isInactive = (doc.is_active === 0 || doc.is_active === false || doc.is_active === "0");
+                        const leaveTag = isInactive ? ' - [On Leave / Not Available]' : '';
+                        opt.textContent = `${doc.doctor_name || doc.name} (${spec})${fee}${leaveTag}`;
+                        opt.setAttribute("data-active", isInactive ? "0" : "1");
+                        opt.setAttribute("data-fee", doc.consultation_fee || 0);
+                        opt.setAttribute("data-spec", spec);
+                        sel.appendChild(opt);
+                    });
+                    if (currentVal) sel.value = currentVal;
+                }
             } catch (err) {
                 console.error("Failed to fetch doctors list via API", err);
             }
@@ -1060,10 +1912,10 @@
         async function loadPatientDashboard() {
             try {
                 const urlParams = new URLSearchParams(window.location.search);
-                const patientParam = urlParams.get("patient");
+                const targetPatientId = urlParams.get("patient_id") || urlParams.get("patient");
                 let apiUrl = "/api/method/hospital_management.api.get_patient_dashboard_data";
-                if (patientParam) {
-                    apiUrl += `?patient=${encodeURIComponent(patientParam)}`;
+                if (targetPatientId) {
+                    apiUrl += `?patient_id=${encodeURIComponent(targetPatientId)}`;
                 }
 
                 const res = await fetch(apiUrl);
@@ -1082,6 +1934,12 @@
                 }
 
                 const p = data.patient;
+                if (p) {
+                    const searchInput = document.getElementById("patientSearchInput");
+                    if (searchInput) {
+                        searchInput.value = p.patient_name || p.name || "";
+                    }
+                }
                 document.getElementById("loggedPatientName").textContent = p.patient_name || p.name;
                 const pNameEl = document.getElementById("profilePatientName");
                 if (pNameEl) pNameEl.textContent = p.patient_name || p.name;
@@ -1104,7 +1962,7 @@
                 }
 
                 const adminBadge = document.getElementById("adminViewingBadge");
-                if (adminBadge && patientParam) {
+                if (adminBadge && targetPatientId) {
                     adminBadge.style.display = "flex";
                 }
 
@@ -1221,22 +2079,22 @@
             container.innerHTML = `
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px; margin-bottom:20px;">
                     <!-- BP Card -->
-                    <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                    <div class="vitals-metric-card" style="border-radius:10px; padding:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:600;">Blood Pressure</span>
                             <span class="badge-status ${bpClass}">${bpStatus}</span>
                         </div>
-                        <div style="font-size:22px; font-weight:800; color:#f8fafc;">${v.bp_display || (v.bp_systolic ? v.bp_systolic + '/' + v.bp_diastolic + ' mmHg' : '—')}</div>
+                        <div class="vitals-val" style="font-size:22px; font-weight:800;">${v.bp_display || (v.bp_systolic ? v.bp_systolic + '/' + v.bp_diastolic + ' mmHg' : '—')}</div>
                         <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Ref: &lt; 120/80 mmHg (Optimal)</div>
                     </div>
 
                     <!-- Pulse & Oxygen Card -->
-                    <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                    <div class="vitals-metric-card" style="border-radius:10px; padding:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:600;">Pulse & Oxygen</span>
                             <span class="badge-status badge-paid">Stable</span>
                         </div>
-                        <div style="font-size:22px; font-weight:800; color:#f8fafc;">
+                        <div class="vitals-val" style="font-size:22px; font-weight:800;">
                             ${v.pulse_rate ? v.pulse_rate + ' <span style="font-size:13px; font-weight:500;">bpm</span>' : '—'}
                             ${v.spo2 ? '&nbsp;·&nbsp;' + v.spo2 + '<span style="font-size:13px; font-weight:500;">% SpO2</span>' : ''}
                         </div>
@@ -1244,12 +2102,12 @@
                     </div>
 
                     <!-- Temp & Weight -->
-                    <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                    <div class="vitals-metric-card" style="border-radius:10px; padding:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:600;">Body Temp & Weight</span>
                             ${v.temperature ? `<span class="badge-status badge-paid">${v.temperature} °F</span>` : ''}
                         </div>
-                        <div style="font-size:22px; font-weight:800; color:#f8fafc;">
+                        <div class="vitals-val" style="font-size:22px; font-weight:800;">
                             ${v.weight_kg ? v.weight_kg + ' <span style="font-size:13px; font-weight:500;">kg</span>' : '—'}
                             ${v.height_cm ? '<span style="font-size:14px; font-weight:500; color:var(--text-muted);"> (' + v.height_cm + ' cm)</span>' : ''}
                         </div>
@@ -1257,45 +2115,45 @@
                     </div>
 
                     <!-- BMI Card -->
-                    <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                    <div class="vitals-metric-card" style="border-radius:10px; padding:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:600;">Body Mass Index</span>
                             ${v.bmi_status ? `<span class="badge-status ${bmiClass}">${v.bmi_status}</span>` : ''}
                         </div>
-                        <div style="font-size:22px; font-weight:800; color:#f8fafc;">${v.bmi ? v.bmi : '—'} <span style="font-size:13px; font-weight:500; color:var(--text-muted);">kg/m²</span></div>
+                        <div class="vitals-val" style="font-size:22px; font-weight:800;">${v.bmi ? v.bmi : '—'} <span style="font-size:13px; font-weight:500; color:var(--text-muted);">kg/m²</span></div>
                         <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Healthy Range: 18.5 - 24.9</div>
                     </div>
                 </div>
 
                 <!-- Blood Glucose Panel -->
-                <div style="background:#0f172a; border:1px solid var(--border); border-left:4px solid #ec4899; border-radius:10px; padding:16px;">
+                <div class="vitals-glucose-panel" style="border-radius:10px; padding:16px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-                        <div style="font-weight:700; font-size:14px; color:#f8fafc; display:flex; align-items:center; gap:8px;">
+                        <div class="glucose-title" style="font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px;">
                             <span>🩸</span> Blood Glucose Monitoring (mg/dL)
                         </div>
                         ${v.sugar_remarks ? `<span class="badge-status ${sugarClass}">${v.sugar_remarks}</span>` : ''}
                     </div>
 
                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:12px;">
-                        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:10px 14px;">
+                        <div class="glucose-sub-card" style="border-radius:8px; padding:10px 14px;">
                             <div style="font-size:11px; color:var(--text-muted);">Fasting Blood Sugar (FBS)</div>
-                            <div style="font-size:18px; font-weight:700; color:#f8fafc; margin-top:2px;">
+                            <div class="glucose-val" style="font-size:18px; font-weight:700; margin-top:2px;">
                                 ${v.blood_sugar_fasting ? v.blood_sugar_fasting + ' <span style="font-size:11px; color:var(--text-muted);">mg/dL</span>' : '—'}
                             </div>
                             <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Ref: 70 - 99 mg/dL</div>
                         </div>
 
-                        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:10px 14px;">
+                        <div class="glucose-sub-card" style="border-radius:8px; padding:10px 14px;">
                             <div style="font-size:11px; color:var(--text-muted);">Postprandial (PPBS)</div>
-                            <div style="font-size:18px; font-weight:700; color:#f8fafc; margin-top:2px;">
+                            <div class="glucose-val" style="font-size:18px; font-weight:700; margin-top:2px;">
                                 ${v.blood_sugar_postprandial ? v.blood_sugar_postprandial + ' <span style="font-size:11px; color:var(--text-muted);">mg/dL</span>' : '—'}
                             </div>
                             <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Ref: &lt; 140 mg/dL</div>
                         </div>
 
-                        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:10px 14px;">
+                        <div class="glucose-sub-card" style="border-radius:8px; padding:10px 14px;">
                             <div style="font-size:11px; color:var(--text-muted);">Random Blood Sugar (RBS)</div>
-                            <div style="font-size:18px; font-weight:700; color:#f8fafc; margin-top:2px;">
+                            <div class="glucose-val" style="font-size:18px; font-weight:700; margin-top:2px;">
                                 ${v.blood_sugar_random ? v.blood_sugar_random + ' <span style="font-size:11px; color:var(--text-muted);">mg/dL</span>' : '—'}
                             </div>
                             <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Ref: 70 - 139 mg/dL</div>
@@ -1409,7 +2267,7 @@
                             </div>
                         </div>
 
-                        <div style="background:#0f172a; border-radius:8px; padding:12px 16px; margin-bottom:16px; font-size:13px;">
+                        <div class="receipt-patient-doc-box" style="border-radius:8px; padding:12px 16px; margin-bottom:16px; font-size:13px;">
                             <div style="display:flex; justify-content:space-between;">
                                 <div>
                                     <span style="color:#94a3b8; font-size:11px; text-transform:uppercase;">Patient</span>
@@ -1531,6 +2389,22 @@
             document.getElementById("appointmentTime").value = "";
             const statusEl = document.getElementById("slotHelperStatus");
 
+            // Update Doctor Fee & Specialization badge
+            const feeBadge = document.getElementById("doctorFeeBadge");
+            if (selectedOpt && selectedOpt.value) {
+                const spec = selectedOpt.getAttribute("data-spec") || "";
+                const fee = selectedOpt.getAttribute("data-fee") || "0";
+                if (feeBadge) {
+                    feeBadge.style.display = "flex";
+                    const specEl = document.getElementById("doctorSpecText");
+                    const feeEl = document.getElementById("doctorFeeText");
+                    if (specEl) specEl.textContent = `🩺 Specialization: ${spec}`;
+                    if (feeEl) feeEl.textContent = `Consultation Fee: ₹${fee}`;
+                }
+            } else {
+                if (feeBadge) feeBadge.style.display = "none";
+            }
+
             if (isInactive) {
                 if (warningEl) warningEl.style.display = "flex";
                 if (submitBtn) submitBtn.disabled = true;
@@ -1617,21 +2491,41 @@
                     return;
                 }
 
+                // Custom Availability / Shift Exception banner handling
+                const hasCustom = !!result.has_custom_schedule;
+                const customNoticeMsg = result.notice || (result.custom_schedule && result.custom_schedule.notice) || "";
+
+                if (hasCustom && customNoticeMsg) {
+                    notice.style.display = "block";
+                    notice.style.background = "linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.15))";
+                    notice.style.border = "1px solid rgba(56, 189, 248, 0.4)";
+                    notice.style.color = "#38bdf8";
+                    notice.style.fontWeight = "600";
+                    notice.innerHTML = `<span style="font-size:14px; margin-right:6px;">⏰</span>${escapeHtml(customNoticeMsg)}`;
+                }
+
+                // If doctor configured custom limited hours, render only the active slots within that custom window
+                const slotsToRender = hasCustom
+                    ? slots.filter(s => s.in_custom_window !== false)
+                    : slots;
+
                 grid.innerHTML = "";
                 let availableCount = 0;
 
-                slots.forEach(slot => {
+                slotsToRender.forEach(slot => {
                     const btn = document.createElement("button");
                     btn.type = "button";
                     btn.textContent = slot.time;
-                    btn.className = "slot-badge " + (slot.available ? "available" : "unavailable");
+                    btn.setAttribute("data-time-24", slot.time_24 || "");
+                    btn.setAttribute("data-time-12", slot.time || "");
+                    btn.className = "slot-badge slot-btn time-slot-pill time-slot-btn " + (slot.available ? "available" : "unavailable");
 
                     if (slot.available) {
                         availableCount++;
                         btn.onclick = () => selectSlot(slot.time_24 || slot.time, slot.time, btn);
                     } else {
                         btn.disabled = true;
-                        btn.title = slot.reason || "Slot unavailable";
+                        btn.title = slot.reason || "Booked / Past";
                     }
                     grid.appendChild(btn);
                 });
@@ -1642,13 +2536,16 @@
                 if (availableCount === 0) {
                     statusEl.textContent = "Fully Booked";
                     statusEl.style.color = "#f87171";
-                    notice.style.display = "block";
-                    notice.style.background = "rgba(239, 68, 68, 0.12)";
-                    notice.style.border = "1px solid rgba(239, 68, 68, 0.35)";
-                    notice.style.color = "#f87171";
-                    notice.textContent = "⚠️ All slots for this date are fully booked or have passed. Please select another date.";
+                    if (!hasCustom) {
+                        notice.style.display = "block";
+                        notice.style.background = "rgba(239, 68, 68, 0.12)";
+                        notice.style.border = "1px solid rgba(239, 68, 68, 0.35)";
+                        notice.style.color = "#f87171";
+                        notice.textContent = "⚠️ All slots for this date are fully booked or have passed. Please select another date.";
+                    }
                 } else {
-                    statusEl.textContent = `${availableCount} slots open`;
+                    const hoursDesc = hasCustom && result.custom_schedule && result.custom_schedule.status_label ? ` (${result.custom_schedule.status_label})` : '';
+                    statusEl.textContent = `${availableCount} slots open${hoursDesc}`;
                     statusEl.style.color = "#34d399";
                 }
 
@@ -1723,15 +2620,22 @@
             }
 
             const submitBtn = document.getElementById("bookSubmitBtn");
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Booking...";
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Booking...";
+            }
+
+            const reasonEl = document.getElementById("reasonVisit");
+            const reasonVal = reasonEl ? reasonEl.value.trim() : "";
+            const phoneEl = document.getElementById("contactPhone");
+            const phoneVal = phoneEl ? phoneEl.value.trim() : "";
 
             const payload = {
                 doctor: doctorVal,
                 appointment_date: dateVal,
                 appointment_time: timeVal,
-                reason_for_visit: document.getElementById("reasonVisit").value,
-                phone_number: document.getElementById("contactPhone").value,
+                reason_for_visit: reasonVal,
+                phone_number: phoneVal,
                 patient: (window.currentPatient && window.currentPatient.name) || undefined
             };
 
@@ -1746,44 +2650,271 @@
                 });
 
                 const res = await response.json();
-                if (res.message && res.message.status === "success") {
-                    showCarePlusToast("Appointment booked successfully! ID: " + res.message.appointment + " (" + (res.message.time || timeVal) + ")", "success", "Booking Confirmed");
-                    document.getElementById("reasonVisit").value = "";
-                    document.getElementById("appointmentTime").value = "";
+                if (res.message && (res.message.status === "success" || res.message.status === "Scheduled")) {
+                    const dataMsg = res.message;
 
-                    // Refresh slots and patient dashboard
-                    await fetchAvailableSlots(doctorVal, dateVal);
-                    await loadPatientDashboard();
-                    setTimeout(handleDoctorOrDateChange, 300);
+                    // 1. Immediately re-enable button and restore text to "Confirm Booking"
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Confirm Booking";
+                    }
+
+                    // 2. Clear/reset form inputs (Reason for visit, selected time slot)
+                    if (reasonEl) reasonEl.value = "";
+                    const timeInput = document.getElementById("appointmentTime");
+                    if (timeInput) timeInput.value = "";
+                    selectedSlotTime = "";
+
+                    const statusEl = document.getElementById("slotHelperStatus");
+                    if (statusEl) {
+                        statusEl.textContent = "Select a slot";
+                        statusEl.style.color = "var(--text-muted)";
+                    }
+                    const slotsContainer = document.getElementById("slotsContainer");
+                    if (slotsContainer) slotsContainer.style.borderColor = "var(--border)";
+
+                    // 3. Time Slot Sync: Turn booked slot grey/disabled ("Booked / Past") instantly
+                    const bookedTime12 = dataMsg.time || "";
+                    const bookedTime24 = dataMsg.time_24 || timeVal;
+
+                    document.querySelectorAll("#slotsGrid .slot-badge").forEach(b => {
+                        const t24 = b.getAttribute("data-time-24") || "";
+                        const t12 = b.getAttribute("data-time-12") || b.textContent.trim();
+                        const bText = b.textContent.trim();
+
+                        const isMatch = (
+                            b.classList.contains("selected") ||
+                            (bookedTime12 && (t12 === bookedTime12 || bText === bookedTime12)) ||
+                            (bookedTime24 && (t24 === bookedTime24 || t24.slice(0, 5) === bookedTime24.slice(0, 5))) ||
+                            (t24 === timeVal || t12 === timeVal || bText === timeVal)
+                        );
+
+                        if (isMatch) {
+                            b.classList.remove("available", "selected");
+                            b.classList.add("unavailable");
+                            b.disabled = true;
+                            b.title = "Booked / Past";
+                        } else {
+                            b.classList.remove("selected");
+                        }
+                    });
+
+                    // 4. Table Sync: Automatically append/prepend new booking row to appointments table
+                    const rawDocName = dataMsg.doctor_name || dataMsg.doctor || (selectedOpt ? selectedOpt.textContent.split(" (")[0].split(" - [")[0].trim() : doctorVal);
+                    const cleanDocName = rawDocName.replace(/^Dr\.?\s+/i, "");
+                    const formattedDocName = `Dr. ${cleanDocName}`;
+                    const timeDisplay = dataMsg.time || (timeVal.length >= 8 ? timeVal.slice(0, 5) : timeVal);
+
+                    const apptBody = document.getElementById("appointmentsTableBody");
+                    if (apptBody) {
+                        const emptyRow = apptBody.querySelector(".empty-placeholder");
+                        if (emptyRow && emptyRow.parentElement) {
+                            emptyRow.parentElement.remove();
+                        }
+
+                        const newRow = document.createElement("tr");
+                        newRow.innerHTML = `
+                            <td><strong>${escapeHtml(formattedDocName)}</strong></td>
+                            <td>${escapeHtml(dateVal)} &nbsp;|&nbsp; ${escapeHtml(timeDisplay)}</td>
+                            <td><span class="badge-status">Scheduled</span></td>
+                            <td>${escapeHtml(reasonVal || "—")}</td>
+                        `;
+                        apptBody.prepend(newRow);
+                    }
+
+                    // 5. Display clean success alert
+                    showCarePlusToast(`Appointment booked successfully with ${formattedDocName}!`, "success", "Booking Confirmed");
+
+                    // 6. Instantly refresh appointments table and time slots in background without hanging UI
+                    fetchAvailableSlots(doctorVal, dateVal).catch(err => console.error("Slots refresh error:", err));
+                    loadPatientDashboard().catch(err => console.error("Dashboard refresh error:", err));
                 } else {
-                    let errMsg = res.message || "";
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Confirm Booking";
+                    }
+                    let errMsg = "";
+                    if (res.message && typeof res.message === "object" && res.message.message) {
+                        errMsg = res.message.message;
+                    } else if (typeof res.message === "string") {
+                        errMsg = res.message;
+                    }
                     if (res._server_messages) {
                         try {
                             const parsed = JSON.parse(res._server_messages);
-                            errMsg = parsed.map(m => JSON.parse(m).message).join("\n");
+                            const extracted = parsed.map(m => {
+                                try { return JSON.parse(m).message; } catch(e) { return m; }
+                            }).join("\n");
+                            if (extracted) errMsg = extracted;
                         } catch (e) { }
                     }
                     showCarePlusToast(errMsg || "This time slot has just been booked by another patient. Please choose another slot.", "error", "Booking Conflict");
-                    // Refresh slots immediately to reflect conflict
-                    await fetchAvailableSlots(doctorVal, dateVal);
+                    fetchAvailableSlots(doctorVal, dateVal).catch(console.error);
                 }
             } catch (err) {
                 console.error("Booking error:", err);
-                showCarePlusToast("Server error occurred while booking. Please try again.", "error");
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Confirm Booking";
+                }
+                const msg = err && err.message ? err.message : "Server error occurred while booking. Please try again.";
+                showCarePlusToast(msg, "error", "Booking Error");
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Confirm Booking";
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Confirm Booking";
+                }
             }
         }
+
+        // ─────────────────────────────────────────────
+        // Searchable Patient Switcher Logic
+        // ─────────────────────────────────────────────
+        let patientSearchDebounceTimer = null;
+
+        function initPatientSwitcher() {
+            const input = document.getElementById("patientSearchInput");
+            const dropdown = document.getElementById("patientDropdownResults");
+            const clearBtn = document.getElementById("patientSearchClearBtn");
+            if (!input || !dropdown) return;
+
+            // Handle user typing (Instant Search Filter)
+            input.addEventListener("input", function () {
+                const query = this.value.trim();
+                if (clearBtn) {
+                    clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+                }
+                clearTimeout(patientSearchDebounceTimer);
+                patientSearchDebounceTimer = setTimeout(() => {
+                    fetchAndRenderPatients(query);
+                }, 180);
+            });
+
+            // Focus: select existing text and show matching list
+            input.addEventListener("focus", function () {
+                this.select();
+                fetchAndRenderPatients(this.value.trim());
+            });
+
+            // Clear button click
+            if (clearBtn) {
+                clearBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    input.value = "";
+                    clearBtn.style.display = "none";
+                    input.focus();
+                    fetchAndRenderPatients("");
+                });
+            }
+
+            // Keyboard navigation
+            input.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    dropdown.style.display = "none";
+                } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    const firstItem = dropdown.querySelector(".patient-dropdown-item");
+                    if (firstItem) {
+                        firstItem.click();
+                    }
+                }
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener("click", function (e) {
+                const container = document.getElementById("patientSwitcherContainer");
+                if (container && !container.contains(e.target)) {
+                    dropdown.style.display = "none";
+                }
+            });
+        }
+
+        async function fetchAndRenderPatients(query) {
+            const dropdown = document.getElementById("patientDropdownResults");
+            if (!dropdown) return;
+
+            dropdown.style.display = "block";
+            dropdown.innerHTML = '<div class="patient-dropdown-loading"><span>⏳</span> Searching patients...</div>';
+
+            try {
+                const apiUrl = `/api/method/hospital_management.api.search_patients_for_dropdown?query=${encodeURIComponent(query || "")}`;
+                const res = await fetch(apiUrl);
+                const json = await res.json();
+                const patients = Array.isArray(json.message) ? json.message : (json.patients || []);
+
+                if (!patients || patients.length === 0) {
+                    dropdown.innerHTML = '<div class="patient-dropdown-empty">No matching patients found.</div>';
+                    return;
+                }
+
+                dropdown.innerHTML = patients.map(p => {
+                    const patId = p.name || "";
+                    const patName = p.patient_name || patId;
+                    const patPhone = p.phone || p.mobile_no || "No phone";
+                    return `
+                        <div class="patient-dropdown-item search-dropdown-item item" onclick="onSelectPatient('${escapeHtml(patId)}')" title="Switch to ${escapeHtml(patName)}">
+                            <div class="patient-item-left">
+                                <div class="patient-item-name name patient-name"><strong>${escapeHtml(patName)}</strong></div>
+                                <div class="patient-item-sub">
+                                    <span class="phone patient-phone"><small>📞 ${escapeHtml(patPhone)}</small></span>
+                                </div>
+                            </div>
+                            <div class="patient-item-right">
+                                <span class="patient-item-id-badge badge id-tag">${escapeHtml(patId)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            } catch (err) {
+                console.error("Failed to search patients:", err);
+                dropdown.innerHTML = '<div class="patient-dropdown-empty">Error searching patients.</div>';
+            }
+        }
+
+        function onSelectPatient(selectedPatientId) {
+            if (!selectedPatientId) return;
+            const dropdown = document.getElementById("patientDropdownResults");
+            if (dropdown) dropdown.style.display = "none";
+            // Update browser URL and immediately reload and render that specific patient's profile
+            window.location.href = '/patient_dashboard?patient_id=' + encodeURIComponent(selectedPatientId);
+        }
+        window.onSelectPatient = onSelectPatient;
 
         function getCsrfToken() {
             return window.csrf_token || (typeof frappe !== "undefined" && frappe.csrf_token) || "";
         }
 
+        initPatientSwitcher();
         initDatePicker();
         loadDoctorsList();
         loadPatientDashboard();
         setTimeout(handleDoctorOrDateChange, 300);
+
+        // CarePlus Theme Toggle & Persistence
+        function setupCarePlusThemeToggle() {
+          const btn = document.getElementById('theme-toggle-btn');
+          if (!btn) return;
+          const currentTheme = localStorage.getItem('careplus_theme') || 'dark';
+          if (currentTheme === 'light') {
+            document.body.classList.add('light-theme');
+            btn.textContent = '☀️';
+          } else {
+            document.body.classList.remove('light-theme');
+            btn.textContent = '🌙';
+          }
+
+          btn.addEventListener('click', function () {
+            const isLight = document.body.classList.toggle('light-theme');
+            const newTheme = isLight ? 'light' : 'dark';
+            btn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('careplus_theme', newTheme);
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', setupCarePlusThemeToggle);
+        } else {
+          setupCarePlusThemeToggle();
+        }
     </script>
     <!-- Patient Receipt Modal -->
     <div class="modal-backdrop" id="patientReceiptModal"

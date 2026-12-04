@@ -5,7 +5,7 @@ def get_context(context):
     apply_no_cache_headers(context)
     user = frappe.session.user
     if not user or user == "Guest":
-        frappe.local.flags.redirect_location = "/frontend"
+        frappe.local.flags.redirect_location = "/frontend?redirect-to=/pharmacy_dashboard"
         raise frappe.Redirect
 
     roles = [r.lower() for r in frappe.get_roles(user)]

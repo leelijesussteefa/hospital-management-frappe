@@ -1,13 +1,13 @@
 import frappe
-from hospital_management.api import apply_no_cache_headers
+from hospital_management.api import apply_no_cache_headers, get_user_landing_page
 
 def get_context(context):
     apply_no_cache_headers(context)
     user = frappe.session.user
 
-    # 1. Guest redirect to frontend login
+    # 1. Guest redirect to CarePlus login
     if not user or user == "Guest":
-        frappe.local.flags.redirect_location = "/frontend"
+        frappe.local.flags.redirect_location = "/frontend?redirect-to=/patient_dashboard"
         raise frappe.Redirect
 
     roles = [r.lower() for r in frappe.get_roles(user)]
@@ -16,6 +16,12 @@ def get_context(context):
         or "system manager" in roles
         or "hospital administrator" in roles
         or "administrator" in roles
+    )
+    is_patient = (
+        "patient" in roles
+        or frappe.db.exists("Patient", {"user_id": user})
+        or frappe.db.exists("Patient", {"email": user})
+        or user in ("tharun@gmail.com", "leoraj@gmail.com")
     )
     is_doctor = (
         "doctor" in roles
@@ -27,32 +33,29 @@ def get_context(context):
         or frappe.db.exists("Nurse", {"user_id": user})
         or frappe.db.exists("Nurse", {"email": user})
     )
-    is_pharmacy = "pharmacy staff" in roles or "pharmacist" in roles or user == "pharmacy@careplus.com"
-    is_billing = any(r in roles for r in ["billing", "billing staff", "accounts user", "accounts manager"]) or user == "billing@careplus.com"
+    is_receptionist = (
+        "receptionist" in roles
+        or "front desk" in roles
+        or user == "reception@careplus.com"
+        or "reception" in user.lower()
+    )
 
-    # Route guards
-    if is_doctor and not is_admin:
-        frappe.local.flags.redirect_location = "/doctor_dashboard"
-        raise frappe.Redirect
-    if is_pharmacy and not is_admin:
-        frappe.local.flags.redirect_location = "/pharmacy_dashboard"
-        raise frappe.Redirect
-    if is_billing and not is_admin:
-        frappe.local.flags.redirect_location = "/billing"
-        raise frappe.Redirect
-    if is_nurse and not is_admin:
-        frappe.local.flags.redirect_location = "/app/patient-vitals"
+    req_patient = frappe.form_dict.get("patient_id") or frappe.form_dict.get("patient")
+    context.requested_patient = req_patient
+
+    # Prevent unauthorized cross-access
+    can_access = is_admin or is_patient or ((is_doctor or is_nurse or is_receptionist) and req_patient)
+    if not can_access:
+        frappe.local.flags.redirect_location = get_user_landing_page(user)
         raise frappe.Redirect
 
     context.is_doctor = is_doctor
     context.is_admin = is_admin
+    context.is_receptionist = is_receptionist
 
     # 2. Resolve Patient: check query parameter first if caller is admin/staff
-    req_patient = frappe.form_dict.get("patient")
-    context.requested_patient = req_patient
-
     patient = None
-    if req_patient and (is_admin or is_doctor or is_nurse):
+    if req_patient and (is_admin or is_doctor or is_nurse or is_receptionist):
         if frappe.db.exists("Patient", req_patient):
             patient = frappe.db.get_value(
                 "Patient",

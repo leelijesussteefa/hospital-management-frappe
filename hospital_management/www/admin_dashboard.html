@@ -94,8 +94,23 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
+  <script>
+    (function initCarePlusThemeHead() {
+      try {
+        if (localStorage.getItem('careplus_theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --border-color: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+
       --bg: #090d16;
       --surface: #0f172a;
       --surface2: #1e293b;
@@ -116,6 +131,488 @@
       --text: #f8fafc;
       --text-dim: #94a3b8;
       --text-dark: #64748b;
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+
+      --bg: var(--bg-main);
+      --surface: var(--bg-card);
+      --surface2: #f8fafc;
+      --surface3: #e2e8f0;
+      --border: var(--border-color);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text: var(--text-primary);
+      --text-dim: var(--text-secondary);
+      --text-dark: #64748b;
+      background: var(--bg-main) !important;
+      background-image: none !important;
+      color: var(--text-primary) !important;
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .panel-card,
+    body.light-theme .kpi-card,
+    body.light-theme .hero-banner,
+    body.light-theme .modal-container {
+      background: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-theme .custom-table th {
+      background: #f8fafc !important;
+      color: var(--text-secondary) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .custom-table td {
+      border-bottom-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+    body.light-theme .form-control,
+    body.light-theme .search-input {
+      background: #ffffff !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .tab-pill {
+      color: var(--text-secondary) !important;
+    }
+    body.light-theme .tab-pill.active {
+      background: var(--primary) !important;
+      color: #ffffff !important;
+    }
+    body.light-theme .nav-link-btn {
+      background: rgba(0, 0, 0, 0.05) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .user-pill {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+
+    /* High Contrast Light Theme Text Overrides */
+    body.light-theme {
+      background-color: #f1f5f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme h1,
+    body.light-theme h2,
+    body.light-theme h3,
+    body.light-theme h4,
+    body.light-theme h5,
+    body.light-theme h6,
+    body.light-theme .brand-title,
+    body.light-theme .brand-text h1,
+    body.light-theme .logo-text,
+    body.light-theme .navbar-brand,
+    body.light-theme .portal-title,
+    body.light-theme .header-info h2,
+    body.light-theme .page-title,
+    body.light-theme .section-title,
+    body.light-theme .greeting h2,
+    body.light-theme .hero-title,
+    body.light-theme .modal-title,
+    body.light-theme .card-title,
+    body.light-theme .panel-title {
+      color: #0f172a !important; /* Deep dark black */
+    }
+
+    body.light-theme p,
+    body.light-theme span:not(.badge):not(.status-tag):not(.badge-status):not(.badge-dot):not(.icon):not(.search-icon):not(.kpi-icon):not(.stat-icon):not(.brand-logo):not(.brand-icon):not(.pulse-dot),
+    body.light-theme label,
+    body.light-theme .sub-text,
+    body.light-theme .header-subtitle,
+    body.light-theme .hero-desc,
+    body.light-theme .header-info p,
+    body.light-theme .panel-subtitle,
+    body.light-theme .kpi-sub,
+    body.light-theme .patient-sub,
+    body.light-theme .stat-label,
+    body.light-theme .metric-label,
+    body.light-theme .metric-sub,
+    body.light-theme .date {
+      color: #334155 !important; /* Slate dark grey */
+    }
+
+    /* Card titles, metric values, and descriptions */
+    body.light-theme .stat-card,
+    body.light-theme .metric-card,
+    body.light-theme .dashboard-card,
+    body.light-theme .kpi-card,
+    body.light-theme .panel,
+    body.light-theme .panel-card,
+    body.light-theme .card,
+    body.light-theme .table-card,
+    body.light-theme .section,
+    body.light-theme .controls-card,
+    body.light-theme .modal-box,
+    body.light-theme .modal-card,
+    body.light-theme .modal-content,
+    body.light-theme .hero-banner {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .stat-card .value,
+    body.light-theme .stat-card .stat-value,
+    body.light-theme .stat-value,
+    body.light-theme .metric-card .stat-number,
+    body.light-theme .metric-val,
+    body.light-theme .kpi-value,
+    body.light-theme .count,
+    body.light-theme .amount-cell {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+
+    /* Tables, row text, headers, and patient lists */
+    body.light-theme table,
+    body.light-theme .table,
+    body.light-theme .custom-table {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table thead th,
+    body.light-theme .custom-table th {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+    }
+
+    body.light-theme table tbody tr,
+    body.light-theme .custom-table tbody tr {
+      border-bottom: 1px solid #e2e8f0 !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table tbody td,
+    body.light-theme .custom-table td,
+    body.light-theme .patient-name,
+    body.light-theme .doctor-name,
+    body.light-theme .doctor-cell,
+    body.light-theme .invoice-id {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme table tbody td strong,
+    body.light-theme .custom-table td strong {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme table tbody td small,
+    body.light-theme .contact-info,
+    body.light-theme .text-muted {
+      color: #475569 !important; /* Readable dark grey */
+    }
+
+    /* Input Fields, Search Boxes, and Select Dropdowns */
+    body.light-theme input.form-control,
+    body.light-theme select.form-control,
+    body.light-theme textarea.form-control,
+    body.light-theme .search-box input,
+    body.light-theme .patient-search-input,
+    body.light-theme input,
+    body.light-theme select,
+    body.light-theme textarea {
+      background-color: #ffffff !important;
+      border: 1px solid #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme select option,
+    body.light-theme select.form-control option {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme input::placeholder,
+    body.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    body.light-theme .pill {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .pill.active {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #0284c7 !important;
+    }
+
+    /* Ensure all Quick Desk Action buttons stand out crisply in Light Mode */
+    body.light-theme a[href*="doctor_dashboard"],
+    body.light-theme a[href*="pharmacy_dashboard"],
+    body.light-theme a[href*="billing_dashboard"],
+    body.light-theme a[href*="billing"],
+    body.light-theme .btn-launch-portal,
+    body.light-theme .btn-open-desk,
+    body.light-theme #open-doctor-desk,
+    body.light-theme #open-pharmacy-desk,
+    body.light-theme #open-billing-desk,
+    body.light-theme .secondary-action-btn,
+    body.light-theme .open-desk-btn {
+      background-color: #ffffff !important;
+      color: #1e40af !important; /* Deep Royal Blue */
+      border: 1.5px solid #93c5fd !important;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.08) !important;
+      font-weight: 700 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+
+    body.light-theme a[href*="doctor_dashboard"]:hover,
+    body.light-theme a[href*="pharmacy_dashboard"]:hover,
+    body.light-theme a[href*="billing_dashboard"]:hover,
+    body.light-theme a[href*="billing"]:hover,
+    body.light-theme .btn-launch-portal:hover,
+    body.light-theme .btn-open-desk:hover {
+      background-color: #eff6ff !important;
+      border-color: #3b82f6 !important;
+      color: #1d4ed8 !important;
+    }
+
+    /* Make icons & arrows inside these buttons dark and visible */
+    body.light-theme a[href*="doctor_dashboard"] *,
+    body.light-theme a[href*="pharmacy_dashboard"] *,
+    body.light-theme a[href*="billing_dashboard"] *,
+    body.light-theme a[href*="billing"] *,
+    body.light-theme .btn-launch-portal *,
+    body.light-theme .btn-open-desk * {
+      color: inherit !important;
+    }
+
+    /* Admin Portal Header Quick-Action Buttons */
+    body.light-theme .portal-quick-links .portal-chip {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    body.light-theme .portal-chip.doctor {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+      border: 1px solid #bfdbfe !important;
+    }
+    body.light-theme .portal-chip.doctor:hover {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+    }
+    body.light-theme .portal-chip.patient {
+      background: #eef2ff !important;
+      color: #3730a3 !important;
+      border: 1px solid #c7d2fe !important;
+    }
+    body.light-theme .portal-chip.patient:hover {
+      background: #e0e7ff !important;
+      color: #312e81 !important;
+    }
+    body.light-theme .portal-chip.pharmacy {
+      background: #ecfdf5 !important;
+      color: #065f46 !important;
+      border: 1px solid #a7f3d0 !important;
+    }
+    body.light-theme .portal-chip.pharmacy:hover {
+      background: #d1fae5 !important;
+      color: #064e3b !important;
+    }
+    body.light-theme .portal-chip.billing,
+    body.light-theme .hero-banner-btn,
+    body.light-theme .banner-pill {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    body.light-theme .portal-chip.billing:hover,
+    body.light-theme .hero-banner-btn:hover,
+    body.light-theme .banner-pill:hover {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    body.light-theme .portal-chip.doctor * { color: #1d4ed8 !important; }
+    body.light-theme .portal-chip.patient * { color: #3730a3 !important; }
+    body.light-theme .portal-chip.pharmacy * { color: #065f46 !important; }
+    body.light-theme .portal-chip.billing *,
+    body.light-theme .hero-banner-btn *,
+    body.light-theme .banner-pill * { color: #0f172a !important; }
+
+    /* Ensure filter chips in admin dashboard are readable in light mode */
+    body.light-theme .filter-chip {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .filter-chip:hover {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    body.light-theme .filter-chip.active {
+      background: #e0f2fe !important;
+      color: #0284c7 !important;
+      border-color: #0284c7 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Patient Management Table Light Mode Text Fix */
+    body.light-theme #patient-table-body td,
+    body.light-theme #patientsTableBody td,
+    body.light-theme .patients-table td,
+    body.light-theme #patientsTable td,
+    body.light-theme table tbody tr td:nth-child(1),
+    body.light-theme table tbody tr td:nth-child(2) {
+      color: #0f172a !important; /* Deep dark slate */
+      font-weight: 600 !important;
+    }
+
+    /* Specifically target Patient ID and Full Name elements */
+    body.light-theme .patient-id-badge,
+    body.light-theme .patient-id,
+    body.light-theme .patient-name,
+    body.light-theme .patient-name-link,
+    body.light-theme td a.patient-name-link,
+    body.light-theme td[data-col="name"],
+    body.light-theme td[data-col="id"],
+    body.light-theme td span.name-text,
+    body.light-theme td a.patient-link,
+    body.light-theme td a.id-tag,
+    body.light-theme .id-tag,
+    body.light-theme .id-tag.patient-link {
+      color: #0f172a !important;
+      background-color: #f1f5f9 !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme td a.patient-name-link,
+    body.light-theme .patient-name-link {
+      background-color: transparent !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme td a.patient-name-link:hover,
+    body.light-theme .patient-name-link:hover {
+      color: #0284c7 !important;
+      text-decoration: underline !important;
+    }
+
+    body.light-theme td a.patient-link,
+    body.light-theme td a.id-tag,
+    body.light-theme .id-tag,
+    body.light-theme .id-tag.patient-link {
+      color: #0f172a !important;
+      background-color: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme td a.patient-link:hover,
+    body.light-theme td a.id-tag:hover,
+    body.light-theme .id-tag.patient-link:hover {
+      background-color: #e2e8f0 !important;
+      border-color: #94a3b8 !important;
+      color: #0284c7 !important;
+    }
+
+    /* Ensure hovered/active table row text remains sharp dark */
+    body.light-theme table tbody tr:hover td,
+    body.light-theme table tbody tr.selected td {
+      color: #0f172a !important;
+    }
+
+    body.light-theme table tbody tr:hover {
+      background-color: #f8fafc !important;
+    }
+
+    body.light-theme .top-toast-banner {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    body.light-theme .top-toast-text {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .toast {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    body.light-theme .toast span {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .logout-modal-text {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .logout-modal-subtext {
+      color: #475569 !important;
+    }
+
+    body.light-theme .btn-modal-cancel {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    body.light-theme .btn-modal-cancel:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    /* THEME TOGGLE BUTTON */
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.08) rotate(12deg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    body.light-theme .theme-toggle-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+    }
+    body.light-theme .theme-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.16);
     }
 
     * {
@@ -1413,36 +1910,40 @@
 
     .toast {
       pointer-events: auto;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #ffffff;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
       border-radius: 12px;
       padding: 12px 18px;
-      color: #fff;
       font-size: 13px;
       font-weight: 600;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       backdrop-filter: blur(12px);
       animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       transition: all 0.3s ease;
     }
 
+    .toast span {
+      color: #0f172a !important;
+    }
+
     .toast.success {
-      border-color: rgba(16, 185, 129, 0.5);
+      border-color: #10b981;
     }
 
     .toast.success .t-icon {
-      color: #34d399;
+      color: #059669;
     }
 
     .toast.error {
-      border-color: rgba(244, 63, 94, 0.5);
+      border-color: #f43f5e;
     }
 
     .toast.error .t-icon {
-      color: #fb7185;
+      color: #e11d48;
     }
 
     @keyframes toastIn {
@@ -1534,14 +2035,15 @@
       top: -100px;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #ffffff;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
       border-radius: 9999px;
       padding: 12px 28px;
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.85), 0 0 25px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       z-index: 3000;
@@ -1565,15 +2067,15 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #059669;
       font-size: 13px;
       font-weight: 700;
     }
 
     .top-toast-text {
-      color: #f8fafc;
+      color: #0f172a !important;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.2px;
@@ -1582,8 +2084,8 @@
     .toast-spinner {
       width: 16px;
       height: 16px;
-      border: 2px solid rgba(56, 189, 248, 0.25);
-      border-top-color: #38bdf8;
+      border: 2px solid #cbd5e1;
+      border-top-color: #0284c7;
       border-radius: 50%;
       animation: toastSpin 0.75s linear infinite;
     }
@@ -1592,6 +2094,45 @@
       to {
         transform: rotate(360deg);
       }
+    }
+
+    /* Universal Modern Ultra-Thin Scrollbar */
+    * {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    /* Chrome, Edge, Safari WebKit Engine */
+    ::-webkit-scrollbar {
+      width: 4px !important;
+      height: 4px !important;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28) !important;
+      border-radius: 9999px !important;
+      transition: background 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55) !important;
+    }
+
+    /* Specific wrappers: tables, dropdowns, modals, and sidebars */
+    .table-responsive,
+    .dropdown-menu,
+    .autocomplete-dropdown,
+    .doctor-search-dropdown,
+    .doctor-search-results-dropdown,
+    .modal-body,
+    .sidebar,
+    .drawer-content {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
     }
   </style>
 </head>
@@ -1631,6 +2172,7 @@
       <a href="/app" class="nav-link-btn" title="Frappe ERPNext Desk">
         <span>⚙️</span> Desk
       </a>
+      <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Theme">🌙</button>
       <button class="nav-link-btn btn-logout" onclick="openLogoutModal(event)" title="Sign out of portal">
         <span>⏻</span> Logout
       </button>
@@ -1653,7 +2195,7 @@
         <a href="/doctor_dashboard" class="portal-chip doctor">🩺 Doctor Desk</a>
         <a href="/patient_dashboard" class="portal-chip patient">🧑 Patient Portal</a>
         <a href="/pharmacy_dashboard" class="portal-chip pharmacy">💊 Pharmacy Queue</a>
-        <a href="/billing" class="portal-chip billing">💳 Invoices & POS</a>
+        <a href="/billing" class="portal-chip billing hero-banner-btn banner-pill">💳 Invoices & POS</a>
       </div>
     </section>
 
@@ -1749,7 +2291,7 @@
             <span style="font-size:15px; font-weight:800;">＋</span> Add New Doctor
           </button>
           <a href="/doctor_dashboard{% if doctors %}?doctor={{ doctors[0].name|urlencode }}{% endif %}"
-            class="btn-launch-portal doc-btn" title="Open doctor clinical desk">
+            class="btn-launch-portal doc-btn btn-open-desk open-desk-btn" id="open-doctor-desk" title="Open doctor clinical desk">
             <span>🩺</span> Open Doctor Clinical Desk &rarr;
           </a>
         </div>
@@ -1785,9 +2327,17 @@
               <td>{{ doc.phone or '—' }}</td>
               <td class="fee-text">₹{{ "{:,.2f}".format(doc.consultation_fee or 0) }}</td>
               <td>
-                {% if doc.shift_start_time and doc.shift_end_time %}
-                <span style="font-size:12px; color:var(--text-dim);">{{ doc.shift_start_time }} - {{ doc.shift_end_time
-                  }}</span>
+                {% if doc.custom_schedule %}
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <span class="custom-shift-badge" style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700; width:fit-content; display:inline-flex; align-items:center; gap:4px;">
+                    <span>⏰</span> {{ doc.custom_schedule.badge_text or doc.custom_schedule.status_label or 'Custom Shift' }}
+                  </span>
+                  <span style="font-size:12px; font-weight:600; color:#f1f5f9;">
+                    {{ doc.custom_schedule.schedule_display }}
+                  </span>
+                </div>
+                {% elif doc.shift_start_time and doc.shift_end_time %}
+                <span style="font-size:12px; color:var(--text-dim);">{{ doc.shift_start_time }} - {{ doc.shift_end_time }}</span>
                 {% else %}
                 <span style="font-size:12px; color:var(--text-dark);">Standard Shift</span>
                 {% endif %}
@@ -1868,11 +2418,11 @@
               data-phone="{{ (p.phone or '')|lower }}" data-email="{{ (p.email or '')|lower }}"
               data-type="{{ 'inpatient' if p.is_inpatient or p.patient_type == 'Inpatient' else 'outpatient' }}">
               <td>
-                <a href="/patient_dashboard?patient={{ p.name|urlencode }}" class="id-tag patient-link"
+                <a href="/patient_dashboard?patient_id={{ p.name|urlencode }}" class="id-tag patient-link"
                   title="Open {{ p.patient_name }}'s portal">{{ p.name }}</a>
               </td>
               <td>
-                <a href="/patient_dashboard?patient={{ p.name|urlencode }}" class="patient-name-link"
+                <a href="/patient_dashboard?patient_id={{ p.name|urlencode }}" class="patient-name-link"
                   title="Open {{ p.patient_name }}'s portal">
                   {{ p.patient_name }}
                 </a>
@@ -1930,17 +2480,14 @@
                     🚪 Discharge
                   </button>
                   {% elif (p.is_inpatient or p.patient_type == 'Inpatient') and p.status == 'Discharged' %}
-                  <button type="button" class="btn-action-admit"
-                    onclick="openAdmitModal('{{ p.name }}', '{{ p.patient_name|escape }}')">
-                    🏥 Re-Admit
-                  </button>
+                  {# Discharged patients: Show only the badge "Discharged" and "Portal →" #}
                   {% else %}
                   <button type="button" class="btn-action-admit"
                     onclick="openAdmitModal('{{ p.name }}', '{{ p.patient_name|escape }}')">
                     🏥 Admit
                   </button>
                   {% endif %}
-                  <a href="/patient_dashboard?patient={{ p.name|urlencode }}" class="btn-action-portal"
+                  <a href="/patient_dashboard?patient_id={{ p.name|urlencode }}" class="btn-action-portal"
                     title="Open {{ p.patient_name }}'s portal">
                     <span>🧑</span> Portal &rarr;
                   </a>
@@ -1973,7 +2520,7 @@
           <button type="button" class="filter-chip" onclick="filterRxStatus('dispensed', this)">Dispensed ({{
             metrics.dispensed_prescriptions }})</button>
         </div>
-        <a href="/pharmacy_dashboard" class="btn-launch-portal rx-btn">
+        <a href="/pharmacy_dashboard" class="btn-launch-portal rx-btn btn-open-desk open-desk-btn" id="open-pharmacy-desk">
           <span>💊</span> Open Pharmacy Dispense Desk &rarr;
         </a>
       </div>
@@ -2046,7 +2593,7 @@
           <button type="button" class="filter-chip"
             onclick="filterInvoiceStatus('partially paid', this)">Partial</button>
         </div>
-        <a href="/billing" class="btn-launch-portal bill-btn">
+        <a href="/billing" class="btn-launch-portal bill-btn btn-open-desk open-desk-btn" id="open-billing-desk">
           <span>💳</span> Open Billing & Cashier Desk &rarr;
         </a>
       </div>
@@ -2226,13 +2773,23 @@
     function filterInvoices() {
       const q = (document.getElementById('searchInvoices')?.value || '').toLowerCase().trim();
       document.querySelectorAll('.invoice-row').forEach(row => {
-        const id = row.getAttribute('data-id') || '';
-        const patient = row.getAttribute('data-patient') || '';
-        const doctor = row.getAttribute('data-doctor') || '';
-        const status = row.getAttribute('data-status') || '';
+        const id = (row.getAttribute('data-id') || '').toLowerCase();
+        const patient = (row.getAttribute('data-patient') || '').toLowerCase();
+        const doctor = (row.getAttribute('data-doctor') || '').toLowerCase();
+        const status = (row.getAttribute('data-status') || '').toLowerCase().trim();
 
         const matchQuery = !q || id.includes(q) || patient.includes(q) || doctor.includes(q);
-        const matchStatus = currentInvoiceStatus === 'all' || status.includes(currentInvoiceStatus);
+        
+        let matchStatus = true;
+        if (currentInvoiceStatus === 'paid') {
+          matchStatus = (status === 'paid');
+        } else if (currentInvoiceStatus === 'unpaid') {
+          matchStatus = (status === 'unpaid');
+        } else if (currentInvoiceStatus === 'partially paid' || currentInvoiceStatus === 'partial') {
+          matchStatus = status.includes('part');
+        } else if (currentInvoiceStatus !== 'all') {
+          matchStatus = (status === currentInvoiceStatus);
+        }
 
         row.style.display = (matchQuery && matchStatus) ? '' : 'none';
       });
@@ -2565,9 +3122,24 @@
         const displayName = formatDoctorDisplayName(doc.formatted_name || doc.doctor_name);
         const isActive = doc.is_active == 1;
         const feeFormatted = (doc.consultation_fee || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const shiftDisplay = (doc.shift_start_time && doc.shift_end_time)
-          ? `<span style="font-size:12px; color:var(--text-dim);">${doc.shift_start_time} - ${doc.shift_end_time}</span>`
-          : `<span style="font-size:12px; color:var(--text-dark);">Standard Shift</span>`;
+        let shiftDisplay = '';
+        if (doc.custom_schedule) {
+          const cs = doc.custom_schedule;
+          shiftDisplay = `
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span class="custom-shift-badge" style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700; width:fit-content; display:inline-flex; align-items:center; gap:4px;">
+                <span>⏰</span> ${escapeHtml(cs.badge_text || cs.status_label || 'Custom Shift')}
+              </span>
+              <span style="font-size:12px; font-weight:600; color:#f1f5f9;">
+                ${escapeHtml(cs.schedule_display || (displayName + ': ' + cs.date_label + ' ' + cs.duty_window + ' (' + cs.status_label + ')'))}
+              </span>
+            </div>
+          `;
+        } else if (doc.shift_start_time && doc.shift_end_time) {
+          shiftDisplay = `<span style="font-size:12px; color:var(--text-dim);">${escapeHtml(doc.shift_start_time)} - ${escapeHtml(doc.shift_end_time)}</span>`;
+        } else {
+          shiftDisplay = `<span style="font-size:12px; color:var(--text-dark);">Standard Shift</span>`;
+        }
         const isHighlight = highlightDocName && (doc.name === highlightDocName || doc.doctor_name === highlightDocName);
 
         return `
@@ -2861,7 +3433,8 @@
         if (isInpatient && !isDischarged && p.room_number) {
           actionButtonsHtml = `<button type="button" class="btn-action-discharge" onclick="openDischargeModal('${escapeHtml(p.name)}', '${escapeHtml(p.patient_name || p.name)}', '${escapeHtml(p.room_number)}', '${escapeHtml(p.admission_date || '')}', '${escapeHtml(p.ward_type || '')}', ${p.room_rate || 1000})">🚪 Discharge</button>`;
         } else if (isInpatient && isDischarged) {
-          actionButtonsHtml = `<button type="button" class="btn-action-admit" onclick="openAdmitModal('${escapeHtml(p.name)}', '${escapeHtml(p.patient_name || p.name)}')">🏥 Re-Admit</button>`;
+          // Discharged patients: Show only the badge "Discharged" and "Portal →"
+          actionButtonsHtml = '';
         } else {
           actionButtonsHtml = `<button type="button" class="btn-action-admit" onclick="openAdmitModal('${escapeHtml(p.name)}', '${escapeHtml(p.patient_name || p.name)}')">🏥 Admit</button>`;
         }
@@ -2876,12 +3449,12 @@
               data-email="${escapeHtml((p.email || '').toLowerCase())}"
               data-type="${typeDataAttr}">
             <td>
-              <a href="/patient_dashboard?patient=${encodeURIComponent(p.name)}" class="id-tag patient-link" title="Open ${escapeHtml(p.patient_name)}'s portal">
+              <a href="/patient_dashboard?patient_id=${encodeURIComponent(p.name)}" class="id-tag patient-link" title="Open ${escapeHtml(p.patient_name)}'s portal">
                 ${escapeHtml(p.name)}
               </a>
             </td>
             <td>
-              <a href="/patient_dashboard?patient=${encodeURIComponent(p.name)}" class="patient-name-link" title="Open ${escapeHtml(p.patient_name)}'s portal">
+              <a href="/patient_dashboard?patient_id=${encodeURIComponent(p.name)}" class="patient-name-link" title="Open ${escapeHtml(p.patient_name)}'s portal">
                 ${escapeHtml(p.patient_name)}
               </a>
             </td>
@@ -2895,7 +3468,7 @@
             <td style="text-align:center;">
               <div style="display:inline-flex; align-items:center; gap:6px; justify-content:center; flex-wrap:wrap;">
                 ${actionButtonsHtml}
-                <a href="/patient_dashboard?patient=${encodeURIComponent(p.name)}" class="btn-action-portal" title="Open ${escapeHtml(p.patient_name)}'s portal">
+                <a href="/patient_dashboard?patient_id=${encodeURIComponent(p.name)}" class="btn-action-portal" title="Open ${escapeHtml(p.patient_name)}'s portal">
                   <span>🧑</span> Portal &rarr;
                 </a>
               </div>
@@ -3126,9 +3699,13 @@
         }
 
         closeDischargeModal();
-        const summary = res.discharge_summary || {};
-        const chargesFormatted = parseFloat(summary.estimated_room_charges || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 });
-        showToast(`Patient ${dischargeContext.patientName} discharged! Room ${dischargeContext.roomNumber} released. Stay Charges: ₹${chargesFormatted}. Ready for billing!`);
+        const bill = res.bill_details || {};
+        const roomCost = Math.round(parseFloat(bill.room_charges !== undefined ? bill.room_charges : (res.discharge_summary?.estimated_room_charges || 0)));
+        const medCost = Math.round(parseFloat(bill.medicines_cost !== undefined ? bill.medicines_cost : 0));
+        const docFee = Math.round(parseFloat(bill.doctor_fee !== undefined ? bill.doctor_fee : 0));
+        const totalCost = Math.round(parseFloat(res.total !== undefined ? res.total : (bill.grand_total || (roomCost + medCost + docFee))));
+
+        showToast(`Patient discharged! Final bill generated: Room (₹${roomCost}) + Medicines (₹${medCost}) + Doctor (₹${docFee}) = Total ₹${totalCost} in Billing Portal.`);
 
         await refreshPatientsTable(patientId);
 
@@ -3147,6 +3724,32 @@
         submitBtn.disabled = false;
         submitBtn.innerHTML = `<span class="btn-icon">✓</span> <span class="btn-label">Confirm Discharge &amp; Release Bed</span>`;
       }
+    }
+
+    // CarePlus Theme Toggle & Persistence
+    function setupCarePlusThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      const currentTheme = localStorage.getItem('careplus_theme') || 'dark';
+      if (currentTheme === 'light') {
+        document.body.classList.add('light-theme');
+        btn.textContent = '☀️';
+      } else {
+        document.body.classList.remove('light-theme');
+        btn.textContent = '🌙';
+      }
+
+      btn.addEventListener('click', function () {
+        const isLight = document.body.classList.toggle('light-theme');
+        const newTheme = isLight ? 'light' : 'dark';
+        btn.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('careplus_theme', newTheme);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCarePlusThemeToggle);
+    } else {
+      setupCarePlusThemeToggle();
     }
 
   </script>

@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-10-27T10:33:08.075079",
+  "timestamp": "2026-11-03T05:54:22.252608",
   "total": 35,
-  "passed": 34,
-  "failed": 1,
+  "passed": 35,
+  "failed": 0,
   "tests": [
     {
       "id": 1,
@@ -10,7 +10,7 @@
       "name": "Administrator can access authorized administrative functions",
       "status": "PASS",
       "expected": "Admin authenticated and accessed settings",
-      "actual": "is_admin=True, hospital=CarePlus Multispeciality Hospital",
+      "actual": "is_admin=True, hospital=Kaviya Hospital",
       "diagnostics": ""
     },
     {
@@ -46,7 +46,7 @@
       "name": "Pharmacy Staff can access authorized pharmacy functions",
       "status": "PASS",
       "expected": "Pharmacy staff authorized and queried stock",
-      "actual": "Stock: 186.0 units",
+      "actual": "Stock: 57.0 units",
       "diagnostics": ""
     },
     {
@@ -100,7 +100,7 @@
       "name": "Consultation creation works",
       "status": "PASS",
       "expected": "Consultation created and finalized",
-      "actual": "Record ID: MR-00039",
+      "actual": "Record ID: MR-00051",
       "diagnostics": ""
     },
     {
@@ -109,7 +109,7 @@
       "name": "Authorized prescription creation works",
       "status": "PASS",
       "expected": "E-Prescription authorized with child items",
-      "actual": "Prescription ID: PRE-00208",
+      "actual": "Prescription ID: PRE-00285",
       "diagnostics": ""
     },
     {
@@ -118,7 +118,7 @@
       "name": "Nurse vital-sign recording works",
       "status": "PASS",
       "expected": "Vitals logged with BMI 24.5 and Hypertension Alert",
-      "actual": "ID: VIT-00068, Alert: Routine morning nursing check [CLINICAL ALERTS: Hypertension Warning (BP: 145/95 mmHg)]",
+      "actual": "ID: VIT-00092, Alert: Routine morning nursing check [CLINICAL ALERTS: Hypertension Warning (BP: 145/95 mmHg)]",
       "diagnostics": ""
     },
     {
@@ -136,17 +136,17 @@
       "name": "Clinical audit information is maintained",
       "status": "PASS",
       "expected": "Clinical audit trail verified",
-      "actual": "Record VIT-00068 created by nurse@careplus.hospital at 2026-10-27 16:01:54.331161",
+      "actual": "Record VIT-00092 created by nurse@careplus.hospital at 2026-11-03 11:24:11.069602",
       "diagnostics": ""
     },
     {
       "id": 16,
       "category": "Patient Isolation",
       "name": "Patient A cannot access Patient B's appointments",
-      "status": "FAIL",
-      "expected": "",
-      "actual": "Exception: Invalid Outgoing Mail Server or Port: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
-      "diagnostics": "Traceback (most recent call last):\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/email/smtp.py\", line 83, in session\n    self.secure_session(_session)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/email/smtp.py\", line 62, in secure_session\n    conn.starttls()\n    ~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/smtplib.py\", line 791, in starttls\n    self.sock = context.wrap_socket(self.sock,\n                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n                                    server_hostname=self._host)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ssl.py\", line 455, in wrap_socket\n    return self.sslsocket_class._create(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sock=sock,\n        ^^^^^^^^^^\n    ...<5 lines>...\n        session=session\n        ^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.14/ssl.py\", line 1076, in _create\n    self.do_handshake()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/ssl.py\", line 1372, in do_handshake\n    self._sslobj.do_handshake()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\nssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/leeli/frappe-bench-v16/apps/hospital_management/run_production_tests.py\", line 42, in run_test\n    expected, actual = test_func()\n                       ~~~~~~~~~^^\n  File \"/home/leeli/frappe-bench-v16/apps/hospital_management/run_production_tests.py\", line 288, in test_16\n    frappe.db.commit()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/database/database.py\", line 1194, in commit\n    self.after_commit.run()\n    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/utils/__init__.py\", line 1139, in run\n    _func()\n    ~~~~~^^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/email/doctype/email_queue/email_queue.py\", line 255, in send\n    msg_bytes = validate_and_prepare_message(message)\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/email/doctype/email_queue/email_queue.py\", line 203, in validate_and_prepare_message\n    if ctx.smtp_server.session.has_extn(\"SIZE\"):\n       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/email/smtp.py\", line 108, in session\n    frappe.throw(\n    ~~~~~~~~~~~~^\n    \t_(\"Invalid Outgoing Mail Server or Port: {0}\").format(str(e)),\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    \ttitle=_(\"Incorrect Configuration\"),\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/utils/messages.py\", line 159, in throw\n    msgprint(\n    ~~~~~~~~^\n    \tmsg,\n     ^^^^\n    ...<7 lines>...\n    \tallow_dangerous_html=allow_dangerous_html,\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/utils/messages.py\", line 118, in msgprint\n    _raise_exception()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/home/leeli/frappe-bench-v16/apps/frappe/frappe/utils/messages.py\", line 59, in _raise_exception\n    raise exc\nfrappe.exceptions.ValidationError: Invalid Outgoing Mail Server or Port: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)\n"
+      "status": "PASS",
+      "expected": "Patient A appointments list strictly isolated",
+      "actual": "Patient Beta appointment 9gvjq7s95g excluded",
+      "diagnostics": ""
     },
     {
       "id": 17,
@@ -154,7 +154,7 @@
       "name": "Patient A cannot access Patient B's prescriptions",
       "status": "PASS",
       "expected": "Patient A prescriptions strictly isolated",
-      "actual": "Patient Beta prescription PRE-00209 excluded",
+      "actual": "Patient Beta prescription PRE-00286 excluded",
       "diagnostics": ""
     },
     {
@@ -163,7 +163,7 @@
       "name": "Patient A cannot access Patient B's reports",
       "status": "PASS",
       "expected": "Patient A vitals strictly isolated",
-      "actual": "Patient Beta vitals VIT-00069 excluded",
+      "actual": "Patient Beta vitals VIT-00093 excluded",
       "diagnostics": ""
     },
     {
@@ -199,7 +199,7 @@
       "name": "Conflicting appointments are rejected",
       "status": "PASS",
       "expected": "Overlapping appointment booking rejected",
-      "actual": "First Appt: qjckd044uv, Second rejected",
+      "actual": "First Appt: 9i5bhg2fc2, Second rejected",
       "diagnostics": ""
     },
     {
@@ -217,7 +217,7 @@
       "name": "Authorized dispensing works",
       "status": "PASS",
       "expected": "Prescription dispensed via ERPNext Stock Entry",
-      "actual": "Prescription PRE-00210 -> Stock Entry MAT-STE-2026-00076",
+      "actual": "Prescription PRE-00287 -> Stock Entry MAT-STE-2026-00109",
       "diagnostics": ""
     },
     {
@@ -226,7 +226,7 @@
       "name": "Cancelled prescriptions cannot be dispensed",
       "status": "PASS",
       "expected": "Dispensing cancelled prescription rejected",
-      "actual": "Cannot dispense cancelled prescription PRE-00211.",
+      "actual": "Cannot dispense cancelled prescription PRE-00288.",
       "diagnostics": ""
     },
     {
@@ -235,7 +235,7 @@
       "name": "Duplicate dispensing is prevented",
       "status": "PASS",
       "expected": "Duplicate dispensing prevented",
-      "actual": "Prescription PRE-00212 has already been dispensed.",
+      "actual": "Prescription PRE-00289 has already been dispensed.",
       "diagnostics": ""
     },
     {
@@ -244,7 +244,7 @@
       "name": "Dispensed quantities respect authorization limits",
       "status": "PASS",
       "expected": "Over-dispensing beyond stock rejected",
-      "actual": "Insufficient stock for 'Paracetamol 500mg'. Available: 184.0, Required: 999999.0",
+      "actual": "Insufficient stock for 'Paracetamol 500mg'. Available: 55.0, Required: 999999.0",
       "diagnostics": ""
     },
     {
@@ -253,7 +253,7 @@
       "name": "Inventory transactions update stock correctly",
       "status": "PASS",
       "expected": "ERPNext Stock Entry deducted exactly 5 units",
-      "actual": "Initial: 184.0, New: 179.0",
+      "actual": "Initial: 55.0, New: 50.0",
       "diagnostics": ""
     },
     {
@@ -298,7 +298,7 @@
       "name": "Migrations preserve existing application data",
       "status": "PASS",
       "expected": "Database migration preserved all existing records",
-      "actual": "Patients: 20, Doctors: 26",
+      "actual": "Patients: 25, Doctors: 29",
       "diagnostics": ""
     },
     {

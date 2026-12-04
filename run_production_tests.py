@@ -10,6 +10,7 @@ from erpnext.stock.utils import get_stock_balance
 
 frappe.init(site="mysite.local")
 frappe.connect()
+frappe.flags.mute_emails = True
 
 from hospital_management.services import (
     security_service, appointment_service, inventory_service, billing_service, clinical_service,

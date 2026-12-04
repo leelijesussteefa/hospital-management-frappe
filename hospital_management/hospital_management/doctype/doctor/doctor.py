@@ -59,3 +59,17 @@ class Doctor(Document):
             user.append("roles", {"role": role_to_add})
             user.save(ignore_permissions=True)
             frappe.db.commit()
+
+
+@frappe.whitelist(allow_guest=True)
+def save_prescription(*args, **kwargs):
+    """Whitelisted endpoint to save/create prescription with auto-resolving patient."""
+    from hospital_management.api import save_prescription as _save_rx
+    return _save_rx(*args, **kwargs)
+
+
+@frappe.whitelist(allow_guest=True)
+def create_prescription(*args, **kwargs):
+    """Whitelisted endpoint to create prescription with auto-resolving patient."""
+    from hospital_management.api import create_prescription as _create_rx
+    return _create_rx(*args, **kwargs)

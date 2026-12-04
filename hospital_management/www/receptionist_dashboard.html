@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePlus | Front Desk & Reception Portal</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <script>
+    (function initSessionGuard() {
+      const sessionUser = "{{ frappe.session.user }}";
+      if (!sessionUser || sessionUser === "Guest") {
+        window.history.replaceState(null, document.title, '/frontend');
+        window.location.replace('/frontend');
+        return;
+      }
+      window.history.replaceState(null, document.title, window.location.href);
+
+      async function checkAuthSession() {
+        try {
+          const res = await fetch('/api/method/hospital_management.api.check_session', {
+            method: 'GET',
+            headers: {
+              'Cache-Control': 'no-cache, no-store, must-revalidate',
+              'Pragma': 'no-cache'
+            },
+            cache: 'no-store'
+          });
+          if (!res.ok) {
+            window.history.replaceState(null, document.title, '/frontend');
+            window.location.replace('/frontend');
+            return;
+          }
+          const data = await res.json();
+          const info = (data && data.message) ? data.message : data;
+          if (!info || info.status === 'unauthenticated' || !info.user || info.user === 'Guest') {
+            window.history.replaceState(null, document.title, '/frontend');
+            window.location.replace('/frontend');
+          }
+        } catch (err) {
+          console.warn('Session verification error:', err);
+        }
+      }
+      window.checkAuthSession = checkAuthSession;
+      checkAuthSession();
+
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+          checkAuthSession();
+        }
+      });
+      function lockNavigation() {
+        window.history.pushState(null, document.title, window.location.href);
+      }
+      lockNavigation();
+      window.addEventListener('popstate', function () {
+        checkAuthSession();
+        lockNavigation();
+      });
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    (function initCarePlusThemeHead() {
+      try {
+        if (localStorage.getItem('careplus_theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --border-color: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+
+      --bg: #090d16;
+      --surface: #0f172a;
+      --surface2: #1e293b;
+      --surface3: #334155;
+      --border: #334155;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --teal: #14b8a6;
+      --teal-dark: #0d9488;
+      --teal-glow: rgba(20, 184, 166, 0.25);
+      --primary: #38bdf8;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --purple: #a855f7;
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+      --text-dark: #64748b;
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+
+      --bg: var(--bg-main);
+      --surface: var(--bg-card);
+      --surface2: #f8fafc;
+      --surface3: #e2e8f0;
+      --border: var(--border-color);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text: var(--text-primary);
+      --text-dim: var(--text-secondary);
+      --text-dark: #64748b;
+      background: var(--bg-main) !important;
+      background-image: none !important;
+      color: var(--text-primary) !important;
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .panel-card,
+    body.light-theme .stat-card {
+      background: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-theme .custom-table th {
+      background: #f8fafc !important;
+      color: var(--text-secondary) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .custom-table td {
+      border-bottom-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+    body.light-theme .form-control,
+    body.light-theme .search-input {
+      background: #ffffff !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .tab-btn {
+      color: var(--text-secondary);
+    }
+    body.light-theme .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+    body.light-theme .user-pill {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .user-pill > div > div:first-child {
+      color: var(--text-primary) !important;
+    }
+
+    /* High Contrast Light Theme Text Overrides */
+    body.light-theme {
+      background-color: #f1f5f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme h1,
+    body.light-theme h2,
+    body.light-theme h3,
+    body.light-theme h4,
+    body.light-theme h5,
+    body.light-theme h6,
+    body.light-theme .brand-title,
+    body.light-theme .brand-text h1,
+    body.light-theme .logo-text,
+    body.light-theme .navbar-brand,
+    body.light-theme .portal-title,
+    body.light-theme .header-info h2,
+    body.light-theme .page-title,
+    body.light-theme .section-title,
+    body.light-theme .greeting h2,
+    body.light-theme .hero-title,
+    body.light-theme .modal-title,
+    body.light-theme .card-title,
+    body.light-theme .panel-title {
+      color: #0f172a !important; /* Deep dark black */
+    }
+
+    body.light-theme p,
+    body.light-theme span:not(.badge):not(.status-tag):not(.badge-status):not(.badge-dot):not(.icon):not(.search-icon):not(.kpi-icon):not(.stat-icon):not(.brand-logo):not(.brand-icon):not(.pulse-dot),
+    body.light-theme label,
+    body.light-theme .sub-text,
+    body.light-theme .header-subtitle,
+    body.light-theme .hero-desc,
+    body.light-theme .header-info p,
+    body.light-theme .panel-subtitle,
+    body.light-theme .kpi-sub,
+    body.light-theme .patient-sub,
+    body.light-theme .stat-label,
+    body.light-theme .metric-label,
+    body.light-theme .metric-sub,
+    body.light-theme .date {
+      color: #334155 !important; /* Slate dark grey */
+    }
+
+    /* Card titles, metric values, and descriptions */
+    body.light-theme .stat-card,
+    body.light-theme .metric-card,
+    body.light-theme .dashboard-card,
+    body.light-theme .kpi-card,
+    body.light-theme .panel,
+    body.light-theme .panel-card,
+    body.light-theme .card,
+    body.light-theme .table-card,
+    body.light-theme .section,
+    body.light-theme .controls-card,
+    body.light-theme .modal-box,
+    body.light-theme .modal-card,
+    body.light-theme .modal-content,
+    body.light-theme .hero-banner {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .stat-card .value,
+    body.light-theme .stat-card .stat-value,
+    body.light-theme .stat-value,
+    body.light-theme .metric-card .stat-number,
+    body.light-theme .metric-val,
+    body.light-theme .kpi-value,
+    body.light-theme .count,
+    body.light-theme .amount-cell {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+
+    /* Tables, row text, headers, and patient lists */
+    body.light-theme table,
+    body.light-theme .table,
+    body.light-theme .custom-table {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table thead th,
+    body.light-theme .custom-table th {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+    }
+
+    body.light-theme table tbody tr,
+    body.light-theme .custom-table tbody tr {
+      border-bottom: 1px solid #e2e8f0 !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table tbody td,
+    body.light-theme .custom-table td,
+    body.light-theme .patient-name,
+    body.light-theme .doctor-name,
+    body.light-theme .doctor-cell,
+    body.light-theme .invoice-id {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme table tbody td strong,
+    body.light-theme .custom-table td strong {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme table tbody td small,
+    body.light-theme .contact-info,
+    body.light-theme .text-muted {
+      color: #475569 !important; /* Readable dark grey */
+    }
+
+    /* Input Fields, Search Boxes, and Select Dropdowns */
+    body.light-theme input.form-control,
+    body.light-theme select.form-control,
+    body.light-theme textarea.form-control,
+    body.light-theme .search-box input,
+    body.light-theme .patient-search-input,
+    body.light-theme input,
+    body.light-theme select,
+    body.light-theme textarea {
+      background-color: #ffffff !important;
+      border: 1px solid #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme select option,
+    body.light-theme select.form-control option {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme input::placeholder,
+    body.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    body.light-theme .pill {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .pill.active {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #0284c7 !important;
+    }
+
+    /* THEME TOGGLE BUTTON */
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      padding: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.08) rotate(12deg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    body.light-theme .theme-toggle-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+    }
+    body.light-theme .theme-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.16);
+    }
+
+    /* Receptionist Header Light Theme High Contrast Fix */
+    body.light-theme .brand-title,
+    body.light-theme .navbar-brand h1,
+    body.light-theme .navbar-brand span,
+    body.light-theme .header-left h1,
+    body.light-theme .header-title,
+    body.light-theme .logo-text,
+    body.light-theme header h1,
+    body.light-theme .brand-group .brand-title {
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      -webkit-text-fill-color: #0f172a !important;
+      color: #0f172a !important; /* Deep dark black */
+      font-weight: 800 !important;
+    }
+
+    body.light-theme .header-subtitle,
+    body.light-theme .brand-subtitle,
+    body.light-theme .header-left p,
+    body.light-theme .header-left small,
+    body.light-theme header p,
+    body.light-theme .brand-group div > div:nth-child(2) {
+      color: #334155 !important; /* Sharp slate grey */
+      font-weight: 600 !important;
+    }
+
+    /* Reception Role Badge */
+    body.light-theme .badge-reception,
+    body.light-theme .brand-badge,
+    body.light-theme .role-pill,
+    body.light-theme span:contains("RECEPTION") {
+      background-color: #e0f2fe !important;
+      color: #0369a1 !important; /* High contrast cyan/blue */
+      border: 1px solid #7dd3fc !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme .btn-signout {
+      background: #fff1f2 !important;
+      border-color: #fca5a5 !important;
+      color: #e11d48 !important;
+    }
+    body.light-theme .btn-signout:hover {
+      background: #ffe4e6 !important;
+      border-color: #f87171 !important;
+      color: #be123c !important;
+    }
+
+    body.light-theme .btn-action-sm {
+      background: #e0f2fe !important;
+      border: 1px solid #7dd3fc !important;
+      color: #0369a1 !important;
+      font-weight: 700 !important;
+    }
+    body.light-theme .btn-action-sm:hover {
+      background: #bae6fd !important;
+      color: #0284c7 !important;
+    }
+
+    body.light-theme .toast {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+    body.light-theme .toast span {
+      color: #0f172a !important;
+    }
+    body.light-theme .toast.success {
+      background: #f0fdf4 !important;
+      border-color: #86efac !important;
+      color: #166534 !important;
+    }
+    body.light-theme .toast.success span {
+      color: #166534 !important;
+    }
+    body.light-theme .toast.error {
+      background: #fff1f2 !important;
+      border-color: #fecdd3 !important;
+      color: #9f1239 !important;
+    }
+    body.light-theme .toast.error span {
+      color: #9f1239 !important;
+    }
+    body.light-theme .careplus-modal-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+    body.light-theme .careplus-modal-title {
+      color: #0f172a !important;
+    }
+    body.light-theme .careplus-modal-desc {
+      color: #334155 !important;
+    }
+    body.light-theme .careplus-modal-subtext {
+      color: #64748b !important;
+    }
+    body.light-theme .careplus-btn-cancel {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .careplus-btn-cancel:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(13, 148, 136, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.95) 0%, #060a12 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      height: 64px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px var(--teal-glow);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #f8fafc 40%, #14b8a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(20, 184, 166, 0.15);
+      color: var(--teal);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 12.5px;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #042f2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .btn-signout {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      color: #fda4af;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-signout:hover {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fff;
+    }
+
+    /* MAIN CONTAINER */
+    .dashboard-container {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--teal);
+    }
+
+    .stat-info h3 {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .stat-info .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-icon {
+      font-size: 28px;
+      opacity: 0.85;
+    }
+
+    /* MAIN TWO-COLUMN WORKSPACE */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* CARDS */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* FORM STYLES */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+
+    .form-group label span.req {
+      color: var(--rose);
+      margin-left: 2px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    /* PASSWORD ROW WITH GENERATE BUTTON */
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 40px;
+    }
+
+    .btn-eye {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+    }
+
+    .password-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .btn-auto-gen {
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      color: var(--teal);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-auto-gen:hover {
+      background: rgba(20, 184, 166, 0.22);
+    }
+
+    .pass-hint {
+      font-size: 10.5px;
+      color: var(--text-dark);
+    }
+
+    /* SUBMIT BUTTON */
+    .btn-submit-reg {
+      width: 100%;
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 18px rgba(13, 148, 136, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 1.25rem;
+    }
+
+    .btn-submit-reg:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(13, 148, 136, 0.45);
+    }
+
+    .btn-submit-reg:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* RIGHT COLUMN TABS & TABLES */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface2);
+      color: var(--teal);
+      border: 1px solid var(--border);
+    }
+
+    .search-box-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+    }
+
+    /* TABLE */
+    .table-container {
+      overflow-x: auto;
+      max-height: 480px;
+    }
+
+    .custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .custom-table th {
+      background: var(--surface2);
+      color: var(--text-dim);
+      font-weight: 600;
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .custom-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .custom-table tr:hover td {
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-active {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .badge-scheduled {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+
+    .btn-action-sm {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-action-sm:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    /* SUCCESS REGISTRATION MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      box-shadow: 0 25px 60px -15px rgba(20, 184, 166, 0.25);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      animation: modalSlide 0.25s ease-out;
+    }
+
+    @keyframes modalSlide {
+      from {
+        transform: translateY(20px) scale(0.97);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-badge-success {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 1rem auto;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 12.5px;
+      text-align: center;
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+    }
+
+    .cred-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cred-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12.5px;
+    }
+
+    .cred-row:last-child {
+      border-bottom: none;
+    }
+
+    .cred-label {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .cred-val {
+      color: #fff;
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-copy-cred {
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      color: var(--teal);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy-cred:hover {
+      background: rgba(20, 184, 166, 0.25);
+    }
+
+    .btn-open-portal {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-open-portal:hover {
+      opacity: 0.95;
+    }
+
+    .btn-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 18px;
+      color: #0f172a !important;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.2s ease-out;
+    }
+
+    .toast span {
+      color: #0f172a !important;
+    }
+
+    .toast.success {
+      border-color: #10b981;
+      background: #f0fdf4;
+      color: #166534 !important;
+    }
+
+    .toast.success span {
+      color: #166534 !important;
+    }
+
+    .toast.error {
+      border-color: #f43f5e;
+      background: #fff1f2;
+      color: #9f1239 !important;
+    }
+
+    .toast.error span {
+      color: #9f1239 !important;
+    }
+
+    @keyframes toastIn {
+      from {
+        transform: translateX(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        padding: 0 1rem;
+      }
+
+      .dashboard-container {
+        padding: 1rem;
+      }
+    }
+
+    /* CAREPLUS REUSABLE NOTIFICATION / CONFIRMATION MODAL */
+    .careplus-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 14, 26, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: cpFadeIn 0.25s ease-out;
+    }
+    @keyframes cpFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .careplus-modal-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(20, 27, 45, 0.95), rgba(13, 19, 33, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 35px rgba(99, 102, 241, 0.18);
+      border-radius: 20px;
+      width: min(440px, 94vw);
+      padding: 32px 28px 24px;
+      text-align: center;
+      overflow: hidden;
+      animation: cpScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes cpScaleUp {
+      from { transform: scale(0.92) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .careplus-modal-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 60px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .careplus-modal-header-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(225, 29, 72, 0.3));
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #fb7185;
+    }
+    .careplus-modal-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 8px;
+      letter-spacing: -0.3px;
+    }
+    .careplus-modal-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin: 0 0 24px;
+    }
+    .careplus-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .careplus-btn-cancel {
+      flex: 1;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .careplus-btn-cancel:hover {
+      background: rgba(51, 65, 85, 0.9);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .careplus-btn-confirm {
+      flex: 1;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(244, 63, 94, 0.4);
+      transition: all 0.2s ease;
+    }
+    .careplus-btn-confirm:hover {
+      background: linear-gradient(135deg, #fb7185, #f43f5e);
+      box-shadow: 0 6px 22px rgba(244, 63, 94, 0.6);
+      transform: translateY(-1px);
+    }
+
+    /* Universal Modern Ultra-Thin Scrollbar */
+    * {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    /* Chrome, Edge, Safari WebKit Engine */
+    ::-webkit-scrollbar {
+      width: 4px !important;
+      height: 4px !important;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28) !important;
+      border-radius: 9999px !important;
+      transition: background 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55) !important;
+    }
+
+    /* Specific wrappers: tables, dropdowns, modals, and sidebars */
+    .table-responsive,
+    .dropdown-menu,
+    .autocomplete-dropdown,
+    .doctor-search-dropdown,
+    .doctor-search-results-dropdown,
+    .modal-body,
+    .sidebar,
+    .drawer-content {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="brand-group">
+      <div class="brand-icon">📋</div>
+      <div>
+        <div class="brand-title">CarePlus Hospital</div>
+        <div class="brand-subtitle header-subtitle" style="font-size: 11px;">Front Desk Reception &amp; Registration Desk</div>
+      </div>
+      <span class="brand-badge badge-reception">RECEPTION</span>
+    </div>
+
+    <div class="nav-actions">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Theme">🌙</button>
+      <div class="user-pill">
+        <div class="user-avatar">FD</div>
+        <div>
+          <div style="font-weight: 700; color: #fff;">{{ user_fullname }}</div>
+          <div style="font-size: 10.5px; color: var(--text-dim); font-family: monospace;">{{ user }}</div>
+        </div>
+      </div>
+      <button class="btn-signout" onclick="openSignOutModal()">
+        <span>Sign Out</span> ➔
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="dashboard-container">
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Total Patients</h3>
+          <div class="stat-value" id="statTotalPatients">{{ total_patients_count }}</div>
+        </div>
+        <div class="stat-icon">👥</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Today's Appointments</h3>
+          <div class="stat-value">{{ today_appointments_count }}</div>
+        </div>
+        <div class="stat-icon">📅</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Active Duty Doctors</h3>
+          <div class="stat-value">{{ active_doctors_count }}</div>
+        </div>
+        <div class="stat-icon">🩺</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Front Desk Status</h3>
+          <div class="stat-value" style="font-size: 18px; color: var(--emerald);">● Online & Ready</div>
+        </div>
+        <div class="stat-icon">⚡</div>
+      </div>
+    </div>
+
+    <!-- TWO-COLUMN WORKSPACE GRID -->
+    <div class="workspace-grid">
+
+      <!-- LEFT COLUMN: PATIENT REGISTRATION DESK FORM -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">
+              <span>📝</span> Patient Registration Desk
+            </div>
+            <div class="panel-subtitle">Register new patient & instantly generate portal credentials</div>
+          </div>
+          <span class="badge-status badge-active">Front Desk Mode</span>
+        </div>
+
+        <form id="patientRegistrationForm" onsubmit="handlePatientRegistration(event)">
+          <!-- Full Name: First & Last -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" id="regFirstName" class="form-control" placeholder="e.g. Rahul" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" id="regLastName" class="form-control" placeholder="e.g. Sharma" required />
+            </div>
+          </div>
+
+          <!-- Email ID -->
+          <div class="form-group">
+            <label>Email ID (Portal Username) <span class="req">*</span></label>
+            <input type="email" id="regEmail" class="form-control" placeholder="patient@example.com" required />
+            <div style="font-size: 10.5px; color: var(--text-dark); margin-top: 3px;">
+              Used by patient to sign in to CarePlus Patient Portal.
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label>Phone Number <span class="req">*</span></label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="e.g. 9876543210" required />
+          </div>
+
+          <!-- Gender & Blood Group -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Gender <span class="req">*</span></label>
+              <select id="regGender" class="form-control" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Blood Group</label>
+              <select id="regBloodGroup" class="form-control">
+                <option value="">-- Select --</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="regDob" class="form-control" />
+          </div>
+
+          <!-- Portal Password with Generator -->
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <label style="margin-bottom:0;">Portal Password <span class="req">*</span></label>
+              <button type="button" class="btn-auto-gen" onclick="generateAutoPassword()">
+                ⚡ Auto-Generate Password
+              </button>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" class="form-control" placeholder="Default or custom password"
+                required />
+              <button type="button" class="btn-eye" id="toggleRegPasswordBtn" onclick="togglePasswordVisibility()">
+                👁️
+              </button>
+            </div>
+            <div class="password-tools">
+              <span class="pass-hint">Minimum 6 characters. Patient will use this to sign in.</span>
+            </div>
+          </div>
+
+          <!-- Optional Address & Emergency Contact -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Address (Optional)</label>
+              <input type="text" id="regAddress" class="form-control" placeholder="City, State" />
+            </div>
+            <div class="form-group">
+              <label>Emergency Contact (Optional)</label>
+              <input type="tel" id="regEmergency" class="form-control" placeholder="Contact phone" />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="regSubmitBtn" class="btn-submit-reg">
+            <span id="regBtnSpinner" style="display:none;">⏳</span>
+            <span id="regBtnText">Register Patient & Generate Portal Access ➔</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: RECENT PATIENTS & QUEUE -->
+      <section class="panel-card">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tabRecentBtn" onclick="switchRightTab('patients')">
+            👥 Registered Patients ({{ total_patients_count }})
+          </button>
+          <button class="tab-btn" id="tabQueueBtn" onclick="switchRightTab('queue')">
+            📅 Today's Appointments ({{ today_appointments_count }})
+          </button>
+        </div>
+
+        <!-- SEARCH INPUT -->
+        <div class="search-box-wrap" id="patientSearchWrap">
+          <input type="text" id="patientSearchInput" class="search-input"
+            placeholder="🔍 Search patient by Name, Email, or Phone..." oninput="handlePatientSearch(event)" />
+        </div>
+
+        <!-- VIEW 1: REGISTERED PATIENTS TABLE -->
+        <div id="viewPatients" class="table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Patient Name</th>
+                <th>Contact Email & Phone</th>
+                <th>Gender / Blood</th>
+                <th>Registered</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody">
+              {% if recent_patients %}
+              {% for p in recent_patients %}
+              <tr data-patient-id="{{ p.name }}" data-email="{{ p.email }}" data-phone="{{ p.phone or '' }}"
+                data-name="{{ p.patient_name }}">
+                <td>
+                  <strong>{{ p.patient_name }}</strong>
+                  <div style="font-size:10px; color:var(--text-dark); font-family:monospace;">ID: {{ p.name }}</div>
+                </td>
+                <td>
+                  <div style="color:var(--text-dim);">{{ p.email }}</div>
+                  <div style="font-size:11px; color:var(--text-dark);">{{ p.phone or '—' }}</div>
+                </td>
+                <td>
+                  <span style="color:var(--teal);">{{ p.gender or '—' }}</span>
+                  {% if p.blood_group %}
+                  <span style="font-size:11px; color:#f59e0b; margin-left:4px;">({{ p.blood_group }})</span>
+                  {% endif %}
+                </td>
+                <td style="font-size:11px; color:var(--text-dark);">
+                  {{ (p.creation|string)[:16] }}
+                </td>
+                <td>
+                  <a href="/patient_dashboard?patient={{ p.name }}" onclick="openPatientPortal(event, '{{ p.name }}')" class="btn-action-sm"
+                    title="Open patient portal">
+                    Portal ↗
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+              {% else %}
+              <tr>
+                <td colspan="5" style="text-align:center; color:var(--text-dark); padding:2rem;">
+                  No patient records found. Register a new patient using the form.
+                </td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- VIEW 2: TODAY'S APPOINTMENTS QUEUE -->
+        <div id="viewQueue" class="table-container" style="display:none;">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Status</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="queueTableBody">
+              {% if today_appointments %}
+              {% for a in today_appointments %}
+              <tr>
+                <td><strong>{{ (a.appointment_time|string)[:5] }}</strong></td>
+                <td>{{ a.patient }}</td>
+                <td>{{ a.doctor }}</td>
+                <td><span class="badge-status badge-scheduled">{{ a.status or 'Scheduled' }}</span></td>
+                <td>{{ a.reason_for_visit or '—' }}</td>
+              </tr>
+              {% endfor %}
+              {% else %}
+              <tr>
+                <td colspan="5" style="text-align:center; color:var(--text-dark); padding:2rem;">
+                  No appointments scheduled for today yet.
+                </td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- SUCCESS CREDENTIALS MODAL -->
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="btn-modal-close" onclick="closeSuccessModal()">✕</button>
+      <div class="modal-badge-success">✓</div>
+      <h2 class="modal-title">Patient Registered Successfully!</h2>
+      <p class="modal-subtitle">Portal login access credentials have been generated and activated.</p>
+
+      <div class="cred-box">
+        <div class="cred-row">
+          <span class="cred-label">Patient Name:</span>
+          <span class="cred-val" id="modalPatientName">—</span>
+        </div>
+        <div class="cred-row">
+          <span class="cred-label">Patient ID:</span>
+          <span class="cred-val" id="modalPatientId">—</span>
+        </div>
+        <div class="cred-row">
+          <span class="cred-label">Login Work Email:</span>
+          <span class="cred-val" id="modalEmail" style="color:var(--teal);">—</span>
+        </div>
+        <div class="cred-row">
+          <span class="cred-label">Default Password:</span>
+          <span class="cred-val" id="modalPassword" style="color:#f59e0b;">—</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-copy-cred" id="copyCredBtn" onclick="copyCredentials()">
+          <span id="copyIcon">📋</span>
+          <span id="copyText">Copy Credentials</span>
+        </button>
+        <a id="modalOpenPortalLink" href="/patient_dashboard" target="_blank" class="btn-open-portal">
+          Open Patient Portal ➔
+        </a>
+      </div>
+
+      <button type="button" onclick="closeSuccessModal()"
+        style="width:100%; margin-top:12px; background:none; border:1px solid var(--border); color:var(--text-dim); padding:8px; border-radius:10px; font-size:12px; cursor:pointer;">
+        + Register Another Patient
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- FRONT DESK JAVASCRIPT LOGIC -->
+  <script>
+    let currentRegisteredCreds = null;
+
+    // 1. Password Generator
+    function generateAutoPassword() {
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+      let rand = "";
+      for (let i = 0; i < 4; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const generated = "Care@" + (new Date().getFullYear()) + "!" + rand;
+      const pwdField = document.getElementById("regPassword");
+      pwdField.value = generated;
+      pwdField.type = "text";
+      document.getElementById("toggleRegPasswordBtn").textContent = "🙈";
+      showToast("Generated secure password for patient!", "success");
+    }
+
+    function togglePasswordVisibility() {
+      const pwd = document.getElementById("regPassword");
+      const btn = document.getElementById("toggleRegPasswordBtn");
+      if (pwd.type === "password") {
+        pwd.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        pwd.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    // 2. Tab Switcher
+    function switchRightTab(tab) {
+      const btnP = document.getElementById("tabRecentBtn");
+      const btnQ = document.getElementById("tabQueueBtn");
+      const viewP = document.getElementById("viewPatients");
+      const viewQ = document.getElementById("viewQueue");
+      const searchWrap = document.getElementById("patientSearchWrap");
+
+      if (tab === "patients") {
+        btnP.classList.add("active");
+        btnQ.classList.remove("active");
+        viewP.style.display = "block";
+        viewQ.style.display = "none";
+        searchWrap.style.display = "flex";
+      } else {
+        btnQ.classList.add("active");
+        btnP.classList.remove("active");
+        viewP.style.display = "none";
+        viewQ.style.display = "block";
+        searchWrap.style.display = "none";
+      }
+    }
+
+    // 3. Search Patient Logic
+    let searchDebounceTimer = null;
+    function handlePatientSearch(e) {
+      const query = (e.target.value || "").trim().toLowerCase();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        const rows = document.querySelectorAll("#patientsTableBody tr");
+        rows.forEach(r => {
+          const name = (r.getAttribute("data-name") || "").toLowerCase();
+          const email = (r.getAttribute("data-email") || "").toLowerCase();
+          const phone = (r.getAttribute("data-phone") || "").toLowerCase();
+          const id = (r.getAttribute("data-patient-id") || "").toLowerCase();
+
+          if (!query || name.includes(query) || email.includes(query) || phone.includes(query) || id.includes(query)) {
+            r.style.display = "";
+          } else {
+            r.style.display = "none";
+          }
+        });
+      }, 150);
+    }
+
+    // 4. Form Submit Handler: Call register_patient_with_credentials
+    async function handlePatientRegistration(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById("regFirstName").value.trim();
+      const lastName = document.getElementById("regLastName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const gender = document.getElementById("regGender").value;
+      const bloodGroup = document.getElementById("regBloodGroup").value;
+      const dob = document.getElementById("regDob").value;
+      const password = document.getElementById("regPassword").value;
+      const address = document.getElementById("regAddress").value.trim();
+      const emergency = document.getElementById("regEmergency").value.trim();
+
+      if (!email || !phone) {
+        showToast("Email ID and Mobile Phone Number are mandatory.", "error");
+        return;
+      }
+      if (!password) {
+        showToast("Please provide or auto-generate a Portal Password.", "error");
+        return;
+      }
+
+      setSubmitLoading(true);
+
+      const payload = {
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
+        phone: phone,
+        gender: gender,
+        blood_group: bloodGroup,
+        date_of_birth: dob,
+        password: password,
+        address: address,
+        emergency_contact: emergency
+      };
+
+      try {
+        const res = await fetch("/api/method/hospital_management.api.register_patient_with_credentials", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const r = await res.json();
+        const data = r.message || r;
+
+        if (res.ok && (data.success === true || data.status === "success")) {
+          setSubmitLoading(false);
+
+          currentRegisteredCreds = {
+            name: data.name || data.patient_name || (firstName + " " + lastName).trim(),
+            id: data.patient_id || data.patient || (firstName + " " + lastName).trim(),
+            email: data.email || email,
+            password: data.password || password
+          };
+
+          // Show modal
+          document.getElementById("modalPatientName").textContent = currentRegisteredCreds.name;
+          document.getElementById("modalPatientId").textContent = currentRegisteredCreds.id;
+          document.getElementById("modalEmail").textContent = currentRegisteredCreds.email;
+          document.getElementById("modalPassword").textContent = currentRegisteredCreds.password;
+          document.getElementById("modalOpenPortalLink").href = `/patient_dashboard?patient=${encodeURIComponent(currentRegisteredCreds.id)}`;
+
+          document.getElementById("successModal").classList.add("active");
+
+          // Prepend newly registered patient to table
+          appendPatientToTable(currentRegisteredCreds, phone, gender, bloodGroup);
+
+          // Update count
+          const countEl = document.getElementById("statTotalPatients");
+          if (countEl) {
+            const cur = parseInt(countEl.textContent, 10) || 0;
+            countEl.textContent = cur + 1;
+          }
+
+          showToast("Patient registered successfully!", "success");
+
+          // Reset Form
+          document.getElementById("patientRegistrationForm").reset();
+        } else {
+          setSubmitLoading(false);
+          const errorMsg = (data && data.message) || (r && r._server_messages) || "Failed to register patient.";
+          showToast(errorMsg, "error");
+        }
+      } catch (err) {
+        console.error("Patient registration error:", err);
+        setSubmitLoading(false);
+        showToast("Network error while connecting to server. Please try again.", "error");
+      }
+    }
+
+    function appendPatientToTable(creds, phone, gender, bloodGroup) {
+      const tbody = document.getElementById("patientsTableBody");
+      if (!tbody) return;
+
+      const newRow = document.createElement("tr");
+      newRow.setAttribute("data-patient-id", creds.id);
+      newRow.setAttribute("data-email", creds.email);
+      newRow.setAttribute("data-phone", phone);
+      newRow.setAttribute("data-name", creds.name);
+
+      newRow.innerHTML = `
+        <td>
+          <strong>${escapeHtml(creds.name)}</strong>
+          <div style="font-size:10px; color:var(--text-dark); font-family:monospace;">ID: ${escapeHtml(creds.id)}</div>
+        </td>
+        <td>
+          <div style="color:var(--text-dim);">${escapeHtml(creds.email)}</div>
+          <div style="font-size:11px; color:var(--text-dark);">${escapeHtml(phone || '—')}</div>
+        </td>
+        <td>
+          <span style="color:var(--teal);">${escapeHtml(gender || 'Other')}</span>
+          ${bloodGroup ? `<span style="font-size:11px; color:#f59e0b; margin-left:4px;">(${escapeHtml(bloodGroup)})</span>` : ''}
+        </td>
+        <td style="font-size:11px; color:var(--text-dark);">Just now</td>
+        <td>
+          <a href="/patient_dashboard?patient=${encodeURIComponent(creds.id || creds.name)}" onclick="openPatientPortal(event, '${escapeHtml(creds.id || creds.name)}')" class="btn-action-sm" title="Open patient dashboard preview">
+            Portal ↗
+          </a>
+        </td>
+      `;
+      tbody.prepend(newRow);
+    }
+
+    function setSubmitLoading(isLoading) {
+      const btn = document.getElementById("regSubmitBtn");
+      const spinner = document.getElementById("regBtnSpinner");
+      const text = document.getElementById("regBtnText");
+      btn.disabled = isLoading;
+      if (isLoading) {
+        spinner.style.display = "inline";
+        text.textContent = "Registering & Provisioning Access…";
+      } else {
+        spinner.style.display = "none";
+        text.textContent = "Register Patient & Generate Portal Access ➔";
+      }
+    }
+
+    // 5. Copy Credentials Helper
+    function copyCredentials() {
+      if (!currentRegisteredCreds) return;
+      const text = `CarePlus Patient Portal Credentials:\nPortal URL: ${window.location.origin}/frontend\nLogin Email: ${currentRegisteredCreds.email}\nPassword: ${currentRegisteredCreds.password}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const copyText = document.getElementById("copyText");
+        const copyIcon = document.getElementById("copyIcon");
+        copyText.textContent = "Copied to Clipboard!";
+        copyIcon.textContent = "✓";
+        setTimeout(() => {
+          copyText.textContent = "Copy Credentials";
+          copyIcon.textContent = "📋";
+        }, 2000);
+        showToast("Credentials copied to clipboard!", "success");
+      }).catch(err => {
+        showToast("Failed to copy automatically. Please copy manually.", "error");
+      });
+    }
+
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.remove("active");
+    }
+
+    // 6. Sign Out Modal & Handlers
+    function openSignOutModal() {
+      const modal = document.getElementById("careplusConfirmModalBackdrop");
+      if (modal) modal.style.display = "flex";
+    }
+    window.openSignOutModal = openSignOutModal;
+
+    function closeSignOutModal() {
+      const modal = document.getElementById("careplusConfirmModalBackdrop");
+      if (modal) modal.style.display = "none";
+    }
+    window.closeSignOutModal = closeSignOutModal;
+
+    function handleCareplusModalBackdrop(e) {
+      if (e.target && e.target.id === "careplusConfirmModalBackdrop") {
+        closeSignOutModal();
+      }
+    }
+    window.handleCareplusModalBackdrop = handleCareplusModalBackdrop;
+
+    async function doSignOut() {
+      try {
+        await fetch("/api/method/logout", { method: "POST" });
+      } catch (e) {
+        console.error("Logout error:", e);
+      }
+      window.history.replaceState(null, document.title, "/frontend");
+      window.location.replace("/frontend");
+    }
+    window.doSignOut = doSignOut;
+
+    function handleLogout() {
+      openSignOutModal();
+    }
+    window.handleLogout = handleLogout;
+
+    // 7. Patient Portal Navigation Helper
+    function openPatientPortal(e, patientId) {
+      if (e && e.preventDefault) e.preventDefault();
+      const pid = patientId || (e && e.currentTarget && (e.currentTarget.getAttribute('data-patient-id') || e.currentTarget.getAttribute('href')?.split('=')[1]));
+      if (!pid || pid === 'undefined' || pid === 'null') {
+        showToast("Invalid or missing patient ID.", "error");
+        return;
+      }
+      window.location.href = `/patient_dashboard?patient=${encodeURIComponent(pid)}`;
+    }
+    window.openPatientPortal = openPatientPortal;
+
+    // 8. Toast Helper
+    function showToast(message, type) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type || 'info'}`;
+      toast.innerHTML = `<span>${type === 'success' ? '✓' : '⚠️'}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 250);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/[&<>"']/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+
+    // CarePlus Theme Toggle & Persistence
+    function setupCarePlusThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      const currentTheme = localStorage.getItem('careplus_theme') || 'dark';
+      if (currentTheme === 'light') {
+        document.body.classList.add('light-theme');
+        btn.textContent = '☀️';
+      } else {
+        document.body.classList.remove('light-theme');
+        btn.textContent = '🌙';
+      }
+
+      btn.addEventListener('click', function () {
+        const isLight = document.body.classList.toggle('light-theme');
+        const newTheme = isLight ? 'light' : 'dark';
+        btn.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('careplus_theme', newTheme);
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCarePlusThemeToggle);
+    } else {
+      setupCarePlusThemeToggle();
+    }
+  </script>
+
+  <!-- CAREPLUS CONFIRM SIGN OUT MODAL -->
+  <div class="careplus-modal-backdrop" id="careplusConfirmModalBackdrop" style="display:none;" onclick="handleCareplusModalBackdrop(event)">
+    <div class="careplus-modal-card" id="careplusConfirmModalCard" role="dialog" aria-modal="true">
+      <div class="careplus-modal-glow"></div>
+      <div class="careplus-modal-header-icon" id="careplusModalIcon">⏻</div>
+      <h3 class="careplus-modal-title" id="careplusModalTitle">Confirm Sign Out</h3>
+      <p class="careplus-modal-desc" id="careplusModalDesc">Are you sure you want to end your active front desk session?</p>
+      <div class="careplus-modal-actions">
+        <button type="button" class="careplus-btn-cancel" id="careplusModalCancelBtn" onclick="closeSignOutModal()">Cancel</button>
+        <button type="button" class="careplus-btn-confirm" id="careplusModalConfirmBtn" onclick="doSignOut()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -5,7 +5,7 @@ def get_context(context):
     apply_no_cache_headers(context)
     user = frappe.session.user
     if not user or user == "Guest":
-        frappe.local.flags.redirect_location = "/frontend"
+        frappe.local.flags.redirect_location = "/frontend?redirect-to=/billing"
         raise frappe.Redirect
 
     roles = [r.lower() for r in frappe.get_roles(user)]
@@ -15,14 +15,19 @@ def get_context(context):
         or "hospital administrator" in roles
         or "administrator" in roles
     )
-    is_staff = any(r in roles for r in ["system manager", "administrator", "receptionist", "doctor", "billing", "billing staff", "accounts user", "accounts manager"]) or user == "billing@careplus.com" or "billing" in user.lower()
+    is_billing = (
+        any(r in roles for r in ["billing", "billing user", "billing staff", "accounts user", "accounts manager"])
+        or user == "billing@careplus.com"
+        or "billing" in user.lower()
+    )
 
-    if not is_staff and not is_admin:
+    if not is_billing and not is_admin:
         frappe.local.flags.redirect_location = get_user_landing_page(user)
         raise frappe.Redirect
 
     context.user = user
-    context.is_staff = is_staff
+    context.is_billing = is_billing
+    context.is_staff = is_billing or is_admin
     context.roles = roles
     context.title = "CarePlus | Billing & Invoicing Management"
     context.no_cache = 1

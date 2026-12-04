@@ -51,7 +51,7 @@
   },
   {
    "fieldname": "phone",
-   "fieldtype": "Phone",
+   "fieldtype": "Data",
    "label": "Phone",
    "reqd": 1
   },
@@ -124,7 +124,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-27 09:58:13.597877",
+ "modified": "2026-11-03 17:38:38.612163",
  "modified_by": "Administrator",
  "module": "Hospital Management",
  "name": "Doctor",
@@ -168,6 +168,10 @@
   {
    "read": 1,
    "role": "Pharmacy Staff"
+  },
+  {
+   "read": 1,
+   "role": "Receptionist"
   }
  ],
  "row_format": "Dynamic",

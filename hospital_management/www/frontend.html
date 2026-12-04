@@ -33,15 +33,22 @@
       padding: 0;
     }
 
+    body,
+    html {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden !important;
+    }
+
     body {
       font-family: var(--font-main);
       background: var(--bg-page);
       color: var(--text-dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden !important;
       position: relative;
     }
 
@@ -112,125 +119,40 @@
       font-size: 20px;
     }
 
-    /* TOP HEADER BAR */
-    .top-navbar {
+
+
+    /* MAIN CONTAINER / LOGIN WRAPPER */
+    .main-wrap,
+    .login-wrapper,
+    #loginWrapper {
       position: relative;
       z-index: 10;
-      padding: 16px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       width: 100%;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand-icon-box {
-      width: 38px;
-      height: 38px;
-      border: 2px solid var(--primary-blue);
-      border-radius: 11px;
-      background: #ffffff;
+      min-height: 100vh;
+      height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--primary-blue);
-      font-size: 22px;
-      font-weight: 800;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.15);
-      line-height: 1;
-    }
-
-    .brand-name {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text-dark);
-      letter-spacing: -0.4px;
-    }
-
-    .badge-healthos {
-      background: #e0f2fe;
-      color: var(--primary-blue);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 9999px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    .status-pills {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .status-pill {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 9999px;
-      padding: 7px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-      white-space: nowrap;
-    }
-
-    .status-dot-green {
-      width: 7px;
-      height: 7px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
-    }
-
-    .val-green {
-      color: #16a34a;
-      font-weight: 700;
-      font-family: monospace;
-    }
-
-    .val-blue {
-      color: var(--primary-blue);
-      font-weight: 700;
-    }
-
-    .val-fips {
-      color: var(--text-dark);
-      font-weight: 700;
-    }
-
-    /* MAIN CONTAINER */
-    .main-wrap {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 20px;
-      flex: 1;
+      overflow: hidden;
+      padding: 1rem 1.5rem 3rem 1.5rem;
+      box-sizing: border-box;
     }
 
     /* LOGIN CARD */
     .login-card {
       background: var(--card-bg);
       border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 28px;
-      box-shadow: var(--shadow-card);
-      width: min(520px, 94vw);
-      padding: 40px 42px;
+      border-radius: 24px;
+      box-shadow: 0 25px 60px -15px rgba(2, 132, 199, 0.16), 0 16px 36px -12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      width: 90%;
+      max-width: 520px;
+      padding: 2.5rem 2.75rem;
       position: relative;
       text-align: center;
       animation: cardEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
     }
 
     @keyframes cardEntrance {
@@ -247,19 +169,19 @@
 
     /* Card Logo Badge */
     .card-logo-badge {
-      width: 60px;
-      height: 60px;
-      border: 2.5px solid var(--primary-blue);
-      border-radius: 17px;
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--primary-blue);
+      border-radius: 16px;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--primary-blue);
-      font-size: 32px;
+      font-size: 2.2rem;
       font-weight: 700;
-      margin: 0 auto 16px auto;
-      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.12);
+      margin: 0 auto 10px auto;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.14);
       line-height: 1;
     }
 
@@ -268,47 +190,47 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .card-brand-name {
-      font-size: 21px;
-      font-weight: 800;
+      font-size: 1.6rem;
+      font-weight: 700;
       color: var(--text-dark);
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
 
     .badge-enterprise {
       background: #e0f2fe;
       color: var(--primary-blue);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       letter-spacing: 0.5px;
     }
 
     .badge-enterprise::before {
       content: "●";
-      font-size: 7px;
+      font-size: 6px;
     }
 
     .card-title {
-      font-size: 23px;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 600;
       color: var(--text-dark);
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+      margin: 6px 0 4px 0;
     }
 
     .card-subtitle {
-      font-size: 13.5px;
+      font-size: 0.9rem;
       color: var(--text-light);
       line-height: 1.45;
-      margin-bottom: 24px;
+      margin-bottom: 1.25rem;
       font-weight: 500;
     }
 
@@ -316,13 +238,13 @@
     .alert-banner {
       display: none;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
       font-weight: 600;
       text-align: left;
-      margin-bottom: 18px;
+      margin-bottom: 8px;
       animation: alertIn 0.2s ease;
     }
 
@@ -360,14 +282,14 @@
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 1rem;
     }
 
     .form-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .form-label {
@@ -376,6 +298,7 @@
       color: var(--text-muted);
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
     .forgot-link {
@@ -401,7 +324,7 @@
       position: absolute;
       left: 14px;
       color: var(--text-dim);
-      font-size: 15px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -410,12 +333,12 @@
 
     .input-control {
       width: 100%;
-      height: 48px;
+      height: 50px;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      padding: 0 42px 0 42px;
-      font-size: 14px;
+      padding: 0.75rem 1rem 0.75rem 2.85rem;
+      font-size: 1rem;
       font-family: inherit;
       color: var(--text-dark);
       font-weight: 500;
@@ -452,14 +375,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 16px 0 22px 0;
+      margin: 8px 0 14px 0;
     }
 
     .checkbox-label {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 13px;
+      gap: 7px;
+      font-size: 11.5px;
       color: #334155;
       font-weight: 600;
       cursor: pointer;
@@ -467,9 +390,9 @@
     }
 
     .custom-checkbox {
-      width: 17px;
-      height: 17px;
-      border-radius: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       appearance: none;
@@ -498,48 +421,48 @@
       background: #dcfce7;
       color: #15803d;
       border: 1px solid rgba(22, 163, 74, 0.2);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 2px 7px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .badge-2fa::before {
       content: "●";
-      font-size: 7px;
+      font-size: 6px;
       color: #16a34a;
     }
 
     /* SUBMIT BUTTON */
     .btn-submit {
       width: 100%;
-      height: 48px;
+      height: 50px;
       background: var(--primary-gradient);
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       box-shadow: var(--shadow-btn);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn-submit:hover {
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
-      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
+      transform: scale(1.015) translateY(-1px);
     }
 
     .btn-submit:active {
-      transform: translateY(0);
+      transform: scale(0.99) translateY(0);
     }
 
     .btn-submit:disabled {
@@ -555,7 +478,9 @@
       border-top-color: #ffffff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
-      display: none;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
     }
 
     @keyframes spin {
@@ -564,15 +489,39 @@
       }
     }
 
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
     /* CONSOLE LINK */
     .console-link-wrap {
       text-align: center;
-      margin: 16px 0 20px 0;
+      margin: 10px 0 10px 0;
     }
 
     .console-link {
       color: var(--text-light);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
@@ -586,24 +535,25 @@
     }
 
     /* QUICK DEMO LOGINS SECTION */
+    #quickDemoLogins,
     .demo-section {
       border-top: 1px solid #f1f5f9;
-      padding-top: 18px;
-      margin-top: 4px;
+      padding-top: 14px;
+      margin-top: 6px;
     }
 
     .demo-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .demo-title-group {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #334155;
       letter-spacing: 0.6px;
@@ -618,7 +568,7 @@
     }
 
     .demo-hint {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-dim);
       font-style: italic;
     }
@@ -626,12 +576,12 @@
     .demo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
 
     .demo-card {
       background: #ffffff;
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       border-radius: 12px;
       padding: 10px 12px;
       text-align: left;
@@ -642,22 +592,22 @@
 
     .demo-card:hover {
       border-color: var(--primary-blue);
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
-      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14);
+      transform: translateY(-2px);
     }
 
     .demo-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .demo-role-badge {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
+      padding: 2px 6px;
+      border-radius: 4px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
@@ -687,13 +637,19 @@
       color: #7e22ce;
     }
 
+    .badge-role-reception {
+      background: #ccfbf1;
+      color: #0f766e;
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+
     .demo-icon-sm {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-dim);
     }
 
     .demo-persona-name {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-dark);
       white-space: nowrap;
@@ -703,7 +659,7 @@
     }
 
     .demo-persona-email {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-light);
       font-family: monospace;
       white-space: nowrap;
@@ -713,7 +669,7 @@
 
     /* MORE ROLES EXPANDER */
     .more-roles-toggle {
-      margin-top: 10px;
+      margin-top: 8px;
       text-align: center;
     }
 
@@ -721,38 +677,61 @@
       background: none;
       border: none;
       color: var(--primary-blue);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 3px 6px;
     }
 
     .extra-roles-grid {
       display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-top: 8px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    @media (max-width: 500px) {
+      .extra-roles-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .extra-roles-grid.open {
       display: grid;
     }
 
+    .extra-roles-grid.hidden {
+      display: none;
+    }
+
+    .demo-card.selected-card,
+    .demo-card.active-card {
+      border-color: #0284c7 !important;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), 0 8px 24px rgba(2, 132, 199, 0.15) !important;
+      transform: translateY(-2px) scale(1.02);
+      background: #f0f9ff !important;
+    }
+
     /* BOTTOM FOOTER BAR */
     .bottom-footer {
-      position: relative;
-      z-index: 10;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
       border-top: 1px solid var(--border-color);
       background: rgba(255, 255, 255, 0.75);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      padding: 14px 40px;
+      padding: 8px 36px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
+      justify-content: flex-end;
+      font-size: 11.5px;
       color: var(--text-light);
       width: 100%;
+      box-sizing: border-box;
     }
 
     .cert-items {
@@ -787,13 +766,7 @@
         display: none;
       }
 
-      .status-pills {
-        display: none;
-      }
 
-      .top-navbar {
-        padding: 14px 20px;
-      }
 
       .bottom-footer {
         padding: 14px 20px;
@@ -805,16 +778,43 @@
 
     @media (max-width: 540px) {
       .login-card {
-        padding: 30px 22px;
-        border-radius: 22px;
+        padding: 1.75rem 1.5rem;
+        border-radius: 18px;
       }
 
       .demo-grid {
         grid-template-columns: 1fr;
+        gap: 8px;
       }
 
       .extra-roles-grid {
         grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    @media (max-height: 720px) {
+
+      .main-wrap,
+      .login-wrapper,
+      #loginWrapper {
+        padding: 0.5rem 1rem 2.5rem 1rem;
+      }
+
+      .login-card {
+        padding: 1.75rem 2rem;
+      }
+
+      .card-logo-badge {
+        width: 44px;
+        height: 44px;
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+      }
+
+      .input-control,
+      .btn-submit {
+        height: 44px;
       }
     }
   </style>
@@ -850,47 +850,10 @@
     </div>
   </div>
 
-  <!-- TOP NAVBAR -->
-  <header class="top-navbar">
-    <a href="/frontend" class="brand-group" title="CarePlus Health OS">
-      <div class="brand-icon-box">✚</div>
-      <span class="brand-name">CarePlus</span>
-      <span class="badge-healthos">HEALTH OS</span>
-    </a>
 
-    <div class="status-pills">
-      <div class="status-pill">
-        <span class="status-dot-green"></span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
-        <span>Clinical & Diagnostics:</span>
-        <span class="val-green">99.98% Active</span>
-      </div>
-
-      <div class="status-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 2v7.31L4.69 17.5A2 2 0 0 0 6.38 20h11.24a2 2 0 0 0 1.69-2.5L14 9.31V2" />
-        </svg>
-        <span>Lab & EHR Cluster:</span>
-        <span class="val-blue">Synchronized</span>
-      </div>
-
-      <div class="status-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span class="val-fips">TLS 1.3 FIPS</span>
-      </div>
-    </div>
-  </header>
 
   <!-- MAIN LOGIN AREA -->
-  <main class="main-wrap">
+  <main class="main-wrap login-wrapper" id="loginWrapper">
     <div class="login-card">
 
       <!-- LOGO BADGE -->
@@ -928,14 +891,20 @@
       </div>
 
       <!-- LOGIN FORM -->
-      <form id="unifiedLoginForm" class="login-form" autocomplete="on" novalidate>
+      <form id="login-form" class="login-form" autocomplete="on" novalidate>
+
+        <!-- INVALID CREDENTIALS ALERT BOX -->
+        <div id="login-error-alert" class="alert alert-danger"
+          style="display:none; background:#fee2e2; color:#dc2626; border:1px solid #f87171; padding:10px 14px; border-radius:8px; font-size:13px; margin-bottom:14px; text-align:center; font-weight:500;">
+          Invalid Email or Password. Please try again.
+        </div>
 
         <!-- EMAIL / WORK ID -->
         <div class="form-group">
           <label for="email" class="form-label">WORK EMAIL OR HEALTHCARE ID</label>
           <div class="input-wrapper">
             <span class="input-icon-prefix">@</span>
-            <input type="text" id="email" name="email" class="input-control" placeholder="admin@careplus.com"
+            <input type="email" id="email" name="usr" class="input-control" placeholder="admin@careplus.com"
               value="admin@careplus.com" required autocomplete="username" />
           </div>
         </div>
@@ -944,7 +913,8 @@
         <div class="form-group">
           <div class="form-label-row">
             <label for="password" class="form-label">PASSWORD</label>
-            <a href="javascript:void(0)" class="forgot-link" onclick="handleForgotPassword()">Forgot Password?</a>
+            <a href="javascript:void(0)" class="forgot-link" id="forgot-password-link"
+              onclick="handleForgotPassword()">Forgot Password?</a>
           </div>
           <div class="input-wrapper">
             <span class="input-icon-prefix">
@@ -954,7 +924,7 @@
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </span>
-            <input type="password" id="password" name="password" class="input-control" placeholder="••••••••••••"
+            <input type="password" id="password" name="pwd" class="input-control" placeholder="••••••••••••"
               value="Admin@123" required autocomplete="current-password" />
             <button type="button" class="btn-toggle-eye" id="togglePasswordBtn" title="Toggle password visibility"
               aria-label="Toggle password visibility">
@@ -979,12 +949,11 @@
             <input type="checkbox" id="rememberMe" class="custom-checkbox" checked />
             <span>Remember this workstation (30d)</span>
           </label>
-          <div class="badge-2fa">2FA Enforced</div>
         </div>
 
         <!-- SIGN IN BUTTON -->
-        <button type="submit" class="btn-submit" id="submitBtn">
-          <span class="spinner" id="btnSpinner"></span>
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <span class="spinner" id="btnSpinner" style="display:none;"></span>
           <span id="btnText">Sign In to Portal</span>
           <span id="btnArrow">→</span>
         </button>
@@ -993,146 +962,94 @@
 
       <!-- STANDARD FRAPPE CONSOLE LINK -->
       <div class="console-link-wrap">
-        <a href="/app" class="console-link">
+        <a href="/login" class="console-link">
           <span>⚙</span> Standard Frappe / Admin Console
         </a>
       </div>
-
-      <!-- QUICK DEMO LOGINS SECTION -->
-      <section class="demo-section">
-        <div class="demo-header">
-          <div class="demo-title-group">
-            <span class="demo-dot-green"></span>
-            <span>QUICK DEMO LOGINS</span>
-          </div>
-          <span class="demo-hint">Click persona to autofill</span>
-        </div>
-
-        <div class="demo-grid">
-
-          <!-- PERSONA 1: ADMIN -->
-          <div class="demo-card demo-item" data-email="admin@careplus.com" data-password="Admin@123"
-            data-role="Hospital Admin" onclick="fillCredentials('admin@careplus.com', 'Admin@123', 'Hospital Admin')">
-            <div class="demo-card-top">
-              <span class="demo-role-badge badge-role-admin">Admin</span>
-              <span class="demo-icon-sm">🏛️</span>
-            </div>
-            <div class="demo-persona-name">Hospital Admin</div>
-            <div class="demo-persona-email">admin@careplus.com</div>
-          </div>
-
-          <!-- PERSONA 2: CLINICAL / DOCTOR -->
-          <div class="demo-card demo-item" data-email="amali@gmail.com" data-password="Doctor@123" data-role="Doctor"
-            onclick="fillCredentials('amali@gmail.com', 'Doctor@123', 'Doctor')">
-            <div class="demo-card-top">
-              <span class="demo-role-badge badge-role-clinical">Clinical</span>
-              <span class="demo-icon-sm">🩺</span>
-            </div>
-            <div class="demo-persona-name">Dr. Amali</div>
-            <div class="demo-persona-email">amali@gmail.com</div>
-          </div>
-
-          <!-- PERSONA 3: PATIENT -->
-          <div class="demo-card demo-item" data-email="tharun@gmail.com" data-password="Patient@123" data-role="Patient"
-            onclick="fillCredentials('tharun@gmail.com', 'Patient@123', 'Patient')">
-            <div class="demo-card-top">
-              <span class="demo-role-badge badge-role-patient">Patient</span>
-              <span class="demo-icon-sm">🤍</span>
-            </div>
-            <div class="demo-persona-name">Tharun K.</div>
-            <div class="demo-persona-email">tharun@gmail.com</div>
-          </div>
-
-        </div>
-
-        <!-- ADDITIONAL DESKS (PHARMACY & BILLING) -->
-        <div class="more-roles-toggle">
-          <button type="button" class="btn-more-roles" onclick="toggleExtraRoles(this)">
-            + More Staff Personas (Pharmacy & Billing)
-          </button>
-        </div>
-
-        <div id="extraRolesGrid" class="extra-roles-grid">
-          <div class="demo-card demo-item" data-email="pharmacy@careplus.com" data-password="Pharmacy@123"
-            data-role="Pharmacist" onclick="fillCredentials('pharmacy@careplus.com', 'Pharmacy@123', 'Pharmacist')">
-            <div class="demo-card-top">
-              <span class="demo-role-badge badge-role-pharmacy">Pharmacy</span>
-              <span class="demo-icon-sm">💊</span>
-            </div>
-            <div class="demo-persona-name">Pharmacy Desk</div>
-            <div class="demo-persona-email">pharmacy@careplus.com</div>
-          </div>
-
-          <div class="demo-card demo-item" data-email="billing@careplus.com" data-password="Billing@123"
-            data-role="Billing Staff" onclick="fillCredentials('billing@careplus.com', 'Billing@123', 'Billing Staff')">
-            <div class="demo-card-top">
-              <span class="demo-role-badge badge-role-billing">Billing</span>
-              <span class="demo-icon-sm">💳</span>
-            </div>
-            <div class="demo-persona-name">Billing & Cashier</div>
-            <div class="demo-persona-email">billing@careplus.com</div>
-          </div>
-        </div>
-
-      </section>
 
     </div>
   </main>
 
   <!-- BOTTOM FOOTER -->
   <footer class="bottom-footer">
-    <div class="cert-items">
-      <div class="cert-item">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
-        <span>HIPAA & HITECH Compliant</span>
-      </div>
-      <span class="cert-divider">•</span>
-      <div class="cert-item">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span>256-bit AES Encryption</span>
-      </div>
-      <span class="cert-divider">•</span>
-      <div class="cert-item">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-        <span>SOC2 Type II Certified</span>
-      </div>
-    </div>
-
     <div class="copyright-text">
       © 2025 CarePlus Health Systems Inc. All rights reserved.
     </div>
   </footer>
 
-  <!-- AUTHENTICATION SCRIPT -->
+  <!-- SAFE SCRIPT INCLUSION -->
   <script>
-    // 1. Password Visibility Toggle
-    const passwordInput = document.getElementById('password');
-    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-    const eyeIcon = document.getElementById('eyeIcon');
-    const eyeOffIcon = document.getElementById('eyeOffIcon');
+    window.frappe = window.frappe || {};
+    frappe.ready_events = [];
+    frappe.ready = function (fn) { frappe.ready_events.push(fn); };
+    frappe.csrf_token = "{{ frappe.session.csrf_token }}";
+    window.csrf_token = "{{ frappe.session.csrf_token }}";
+  </script>
+  {{ include_script('frappe-web.bundle.js') }}
 
-    togglePasswordBtn.addEventListener('click', function () {
-      const isPassword = passwordInput.type === 'password';
-      passwordInput.type = isPassword ? 'text' : 'password';
-      eyeIcon.style.display = isPassword ? 'none' : 'block';
-      eyeOffIcon.style.display = isPassword ? 'block' : 'none';
-      passwordInput.focus();
-    });
+  <!-- SAFE FRAPPE CALL POLYFILL & FALLBACK -->
+  <script>
+    if (!window.frappe) window.frappe = {};
+    if (!window.frappe.app) {
+      window.frappe.app = {
+        session_expired_dialog: null,
+        handle_session_expired: function () { },
+        redirect_to_login: function () { }
+      };
+    }
+    if (!window.frappe.call) {
+      window.frappe.call = function (opts) {
+        const method = opts.method || "";
+        const url = method.startsWith('/') ? method : '/api/method/' + method;
+        fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-Frappe-CSRF-Token': window.csrf_token || (window.frappe && window.frappe.csrf_token) || ''
+          },
+          body: JSON.stringify(opts.args || {})
+        })
+          .then(function (res) {
+            if (!res.ok) {
+              return res.json().catch(function () { return {}; }).then(function (err) {
+                if (opts.error) opts.error(err);
+                if (opts.always) opts.always();
+              });
+            }
+            return res.json().then(function (data) {
+              if (opts.callback) opts.callback(data);
+              if (opts.always) opts.always();
+            });
+          })
+          .catch(function (err) {
+            if (opts.error) opts.error(err);
+            else console.error('frappe.call fallback error:', err);
+            if (opts.always) opts.always();
+          });
+      };
+    }
+  </script>
 
-    // 2. Demo Credentials Autofill Helper
-    function fillCredentials(email, pwd, role) {
-      const emailField = document.getElementById('email');
-      const pwdField = document.getElementById('password');
+  <!-- AUTHENTICATION & PERSONA INTERACTION SCRIPT -->
+  <script>
+    // Global helper definitions exposed on window
+    function highlightCard(card) {
+      document.querySelectorAll('.demo-card').forEach(function (c) {
+        c.classList.remove('selected-card', 'active-card');
+      });
+      if (card) {
+        card.classList.add('selected-card');
+        setTimeout(function () {
+          card.classList.remove('selected-card');
+        }, 1200);
+      }
+    }
+
+    function fillCredentials(email, pwd, role, cardEl) {
+      const emailField = document.getElementById('email') || document.querySelector('input[name="usr"]') || document.querySelector('input[type="email"]');
+      const pwdField = document.getElementById('password') || document.querySelector('input[name="pwd"]') || document.querySelector('input[type="password"]');
+
       if (emailField) {
         emailField.value = email;
         emailField.dispatchEvent(new Event('input', { bubbles: true }));
@@ -1145,42 +1062,92 @@
       }
 
       hideError();
+
+      if (cardEl) {
+        highlightCard(cardEl);
+      } else {
+        const matching = document.querySelector(`.demo-card[data-email="${email}"]`);
+        if (matching) highlightCard(matching);
+      }
+
       const submitBtn = document.getElementById('submitBtn');
       if (submitBtn) {
         submitBtn.style.transform = 'scale(0.98)';
-        setTimeout(() => submitBtn.style.transform = '', 150);
+        setTimeout(function () { submitBtn.style.transform = ''; }, 150);
       }
       if (emailField) emailField.focus();
     }
 
+    let lastToggleTime = 0;
     function toggleExtraRoles(btn) {
-      const grid = document.getElementById('extraRolesGrid');
-      if (grid) {
-        grid.classList.toggle('open');
-        btn.textContent = grid.classList.contains('open')
-          ? '− Hide Additional Personas'
-          : '+ More Staff Personas (Pharmacy & Billing)';
+      const now = Date.now();
+      if (now - lastToggleTime < 120) return;
+      lastToggleTime = now;
+
+      if (!btn || !(btn instanceof Element)) {
+        btn = document.getElementById('toggle-more-personas') || document.getElementById('btnToggleExtraRoles') || document.querySelector('.btn-more-roles');
+      }
+      const grid = document.getElementById('extraRolesGrid') || document.querySelector('.extra-roles-grid');
+      if (!grid) return;
+      const isHidden = (grid.style.display === 'none' || window.getComputedStyle(grid).display === 'none' || !grid.classList.contains('open'));
+
+      if (isHidden) {
+        grid.style.display = 'grid';
+        grid.classList.add('open');
+        grid.classList.remove('hidden');
+        if (btn) btn.textContent = '- Hide Additional Personas';
+      } else {
+        grid.style.display = 'none';
+        grid.classList.remove('open');
+        grid.classList.add('hidden');
+        if (btn) btn.textContent = '+ More Staff Personas (Pharmacy, Billing & Reception)';
       }
     }
 
     function handleForgotPassword() {
-      alert('To reset your password, please contact the CarePlus Hospital IT Administrator or use your internal Active Directory portal.');
+      const modal = document.getElementById("forgot-password-modal");
+      if (modal) modal.style.display = "flex";
     }
 
-    // 3. UI Helpers
+    function closeForgotPasswordModal() {
+      const modal = document.getElementById("forgot-password-modal");
+      if (modal) modal.style.display = "none";
+    }
+
     function showError(msg) {
+      const errorMsg = msg || "Invalid Email or Password. Please try again.";
+      let errorBox = document.getElementById("login-error-alert");
+      if (!errorBox) {
+        errorBox = document.createElement("div");
+        errorBox.id = "login-error-alert";
+        errorBox.className = "alert alert-danger";
+        const form = document.getElementById("login-form") || document.querySelector("form");
+        if (form) form.prepend(errorBox);
+      }
+      errorBox.style.cssText = "background: #fee2e2; color: #dc2626; border: 1px solid #f87171; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; text-align: center; font-weight: 500; display: block;";
+      errorBox.textContent = errorMsg;
+      errorBox.style.display = "block";
+
       const banner = document.getElementById('errorBanner');
-      const text = document.getElementById('errorMsgText');
-      text.textContent = msg || 'Invalid email or password.';
-      banner.classList.add('active');
+      if (banner) banner.classList.remove('active');
 
       const successBanner = document.getElementById('successBanner');
-      successBanner.classList.remove('active');
+      if (successBanner) successBanner.classList.remove('active');
     }
 
     function hideError() {
+      const errorBox = document.getElementById("login-error-alert");
+      if (errorBox) errorBox.style.display = "none";
       const banner = document.getElementById('errorBanner');
-      banner.classList.remove('active');
+      if (banner) banner.classList.remove('active');
+    }
+
+    function resetBtn() {
+      const submitBtn = document.getElementById("submit-btn") || document.getElementById("submitBtn") || document.querySelector("button[type='submit']");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Sign In to Portal &rarr;';
+      }
     }
 
     function showSuccess(role, redirectUrl) {
@@ -1194,92 +1161,220 @@
         successBanner.classList.add('active');
       }
 
-      const btnText = document.getElementById('btnText');
-      if (btnText) btnText.textContent = 'Verified! Entering Portal…';
-
-      let dest = redirectUrl;
-      if (!dest) {
-        const email = document.getElementById('email').value.trim();
-        if (email.toLowerCase() === 'administrator' || email.toLowerCase().includes('admin') || role === 'Hospital Admin') dest = '/admin_dashboard';
-        else if (email.includes('pharmacy') || role === 'Pharmacist') dest = '/pharmacy_dashboard';
-        else if (email.includes('billing') || role === 'Billing Staff') dest = '/billing';
-        else if (email.includes('amali') || email.includes('doctor') || role === 'Doctor') dest = '/doctor_dashboard';
-        else dest = '/patient_dashboard';
+      const submitBtn = document.getElementById("submit-btn") || document.getElementById("submitBtn") || document.querySelector("button[type='submit']");
+      if (submitBtn) {
+        submitBtn.innerHTML = 'Verified! Entering Portal…';
       }
-      setTimeout(() => {
-        window.location.replace(dest);
-      }, 300);
     }
 
     function setLoading(isLoading) {
-      const btn = document.getElementById('submitBtn');
-      const spinner = document.getElementById('btnSpinner');
-      const text = document.getElementById('btnText');
-      const arrow = document.getElementById('btnArrow');
-
-      btn.disabled = isLoading;
+      const submitBtn = document.getElementById("submit-btn") || document.getElementById("submitBtn") || document.querySelector("button[type='submit']");
       if (isLoading) {
-        spinner.style.display = 'inline-block';
-        arrow.style.display = 'none';
-        text.textContent = 'Signing In…';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner"></span> Signing In...';
+        }
       } else {
-        spinner.style.display = 'none';
-        arrow.style.display = 'inline';
-        text.textContent = 'Sign In to Portal';
+        resetBtn();
       }
     }
 
-    // 4. Form Submission & Unified Login Handling
-    document.getElementById('unifiedLoginForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      hideError();
+    // Expose helpers globally
+    window.highlightCard = highlightCard;
+    window.fillCredentials = fillCredentials;
+    window.toggleExtraRoles = toggleExtraRoles;
+    window.handleForgotPassword = handleForgotPassword;
+    window.closeForgotPasswordModal = closeForgotPasswordModal;
+    window.showError = showError;
+    window.hideError = hideError;
+    window.resetBtn = resetBtn;
+    window.showSuccess = showSuccess;
+    window.setLoading = setLoading;
 
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-
-      if (!email || !password) {
-        showError('Please enter both your work email and password.');
-        return;
+    // Execute when DOM is ready
+    document.addEventListener("DOMContentLoaded", function () {
+      // Auto-run seed demo users setup to guarantee credentials are valid
+      if (typeof frappe !== "undefined" && frappe.call) {
+        frappe.call({
+          method: "hospital_management.api.seed_demo_users",
+          callback: function () { }
+        });
       }
 
-      setLoading(true);
+      // 1. Password Visibility Toggle
+      const passwordInput = document.getElementById('password');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const eyeIcon = document.getElementById('eyeIcon');
+      const eyeOffIcon = document.getElementById('eyeOffIcon');
 
-      try {
-        const response = await fetch('/api/method/hospital_management.api.unified_login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({ usr: email, pwd: password })
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          if (eyeIcon) eyeIcon.style.display = isPassword ? 'none' : 'block';
+          if (eyeOffIcon) eyeOffIcon.style.display = isPassword ? 'block' : 'none';
+          passwordInput.focus();
         });
+      }
 
-        const r = await response.json();
-        const resp = r.message || r;
+      // Password Assistance Modal Listeners
+      const forgotLink = document.getElementById("forgot-password-link") || document.querySelector(".forgot-link");
+      if (forgotLink) {
+        forgotLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          handleForgotPassword();
+        });
+      }
 
-        if (response.ok && (resp.success === true || resp.status === 'success' || resp.redirect_to || (resp.message && resp.message.redirect_to))) {
-          const target = resp.redirect_to || (resp.message && resp.message.redirect_to) || (function () {
-            const email = document.getElementById('email').value.trim();
-            if (email.toLowerCase() === 'administrator' || email.toLowerCase().includes('admin')) return '/admin_dashboard';
-            if (email.includes('pharmacy')) return '/pharmacy_dashboard';
-            else if (email.includes('billing')) return '/billing';
-            else if (email.includes('amali') || email.includes('doctor')) return '/doctor_dashboard';
-            else return '/patient_dashboard';
-          })();
+      const closeForgotBtn = document.getElementById("close-forgot-modal");
+      if (closeForgotBtn) {
+        closeForgotBtn.addEventListener("click", function () {
+          closeForgotPasswordModal();
+        });
+      }
 
-          showSuccess(resp.role, target);
-        } else {
-          setLoading(false);
-          const errorMsg = (resp && typeof resp.message === 'string' && resp.message) || (resp && resp.message && resp.message.message) || (r && r.message && r.message.message) || 'Invalid email or password.';
-          showError(errorMsg);
+      const forgotModal = document.getElementById("forgot-password-modal");
+      if (forgotModal) {
+        forgotModal.addEventListener("click", function (e) {
+          if (e.target === forgotModal) {
+            closeForgotPasswordModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeForgotPasswordModal();
         }
-      } catch (err) {
-        console.error('Unified login error:', err);
-        setLoading(false);
-        showError('A network or server communication error occurred. Please try again.');
+      });
+
+      // 2. Login Form Submission Handler
+      const loginForm = document.getElementById("login-form") || document.getElementById("unifiedLoginForm") || document.querySelector("form");
+      if (loginForm) {
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          hideError();
+
+          const submitBtn = document.getElementById("submit-btn") || document.querySelector("button[type='submit']");
+
+          function resetBtn() {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = 'Sign In to Portal &rarr;';
+            }
+          }
+
+          function showError(msg) {
+            let errorBox = document.getElementById("login-error-alert");
+            if (!errorBox) {
+              errorBox = document.createElement("div");
+              errorBox.id = "login-error-alert";
+              errorBox.className = "alert alert-danger";
+              const form = document.getElementById("login-form") || document.querySelector("form");
+              if (form) form.prepend(errorBox);
+            }
+            errorBox.style.cssText = "background: #fee2e2; color: #dc2626; border: 1px solid #f87171; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; text-align: center; font-weight: 500; display: block;";
+            errorBox.textContent = msg || "Invalid Email or Password. Please try again.";
+            errorBox.style.display = "block";
+
+            const banner = document.getElementById('errorBanner');
+            if (banner) banner.classList.remove('active');
+
+            const successBanner = document.getElementById('successBanner');
+            if (successBanner) successBanner.classList.remove('active');
+          }
+
+          const usrInput = document.querySelector('input[type="email"], input[name="usr"], input[name="email"], #email');
+          const pwdInput = document.querySelector('input[type="password"], input[name="pwd"], input[name="password"], #password');
+
+          const usr = usrInput ? usrInput.value.trim() : "";
+          const pwd = pwdInput ? pwdInput.value : "";
+
+          if (!usr || !pwd) {
+            resetBtn();
+            showError("Please enter email and password");
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Signing In...';
+          }
+
+          frappe.call({
+            method: "login",
+            args: { usr: usr, pwd: pwd },
+            callback: function (r) {
+              if (r && (r.message === "Logged In" || r.message === "No App" || r.home_page)) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirectTo = urlParams.get('redirect-to');
+
+                if (redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')) {
+                  showSuccess("Authenticated", redirectTo);
+                  setTimeout(function () {
+                    window.location.href = redirectTo;
+                  }, 250);
+                  return;
+                }
+
+                frappe.call({
+                  method: "hospital_management.api.get_user_landing_page",
+                  callback: function (res) {
+                    let dest = res.message || "/admin_dashboard";
+                    if (dest === "/desk") {
+                      dest = "/admin_dashboard";
+                    }
+                    showSuccess("Authenticated", dest);
+                    setTimeout(function () {
+                      window.location.href = dest;
+                    }, 250);
+                  },
+                  error: function () {
+                    window.location.href = "/admin_dashboard";
+                  }
+                });
+              } else {
+                resetBtn();
+                showError("Invalid Email or Password. Please try again.");
+              }
+            },
+            error: function (err) {
+              resetBtn();
+              showError("Invalid Email or Password. Please try again.");
+            },
+            always: function () {
+              // Fallback safety to ensure button is never stuck
+              setTimeout(resetBtn, 5000);
+            }
+          });
+        });
       }
     });
   </script>
+  <!-- Forgot Password Modal -->
+  <div id="forgot-password-modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+    <div
+      style="background: #ffffff; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); overflow: hidden; animation: fadeInScale 0.2s ease-out;">
+      <div style="padding: 24px; text-align: center;">
+        <div
+          style="width: 48px; height: 48px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 22px;">
+          🔒
+        </div>
+        <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Reset Password Assistance
+        </h3>
+        <p style="font-size: 15px; color: #0f172a; font-weight: 600; line-height: 1.5; margin-bottom: 20px;">
+          To reset your portal password, please reach out to the <strong
+            style="color: #0284c7; font-weight: 800;">CarePlus Hospital IT Administrator</strong> or contact the front
+          desk support team.
+        </p>
+        <button id="close-forgot-modal" type="button" onclick="closeForgotPasswordModal()"
+          style="width: 100%; background: #2563eb; color: #ffffff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s ease;">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>

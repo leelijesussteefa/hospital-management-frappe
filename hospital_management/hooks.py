@@ -4,6 +4,7 @@ app_publisher = "leeli"
 app_description = "Hospital Management System for managing patients"
 app_email = "leelip642@gmail.com"
 app_license = "mit"
+app_logo_url = "/assets/frappe/images/frappe-framework-logo.svg"
 
 # Apps
 # ------------------
@@ -11,15 +12,14 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "hospital_management",
-# 		"logo": "/assets/hospital_management/logo.png",
-# 		"title": "Hospital Management",
-# 		"route": "/hospital_management",
-# 		"has_permission": "hospital_management.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "hospital_management",
+		"logo": "/assets/frappe/images/frappe-framework-logo.svg",
+		"title": "Hospital Management",
+		"route": "/desk",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -60,10 +60,8 @@ app_license = "mit"
 # home_page = "login"
 # website_user_home_page = "desk"
 
-# website user home page (by Role)
-# Native Frappe login (/login) strictly routes users to standard Frappe Desk (/app or /desk).
-# Custom role portals are handled exclusively inside unified_login.
-# role_home_page = {}
+# website user home page (hook method ensures System Users -> desk, Patients -> patient_dashboard)
+get_website_user_home_page = "hospital_management.api.get_website_user_home_page"
 
 # Website Route Rules
 # --------------------
@@ -72,14 +70,18 @@ app_license = "mit"
 # so native Frappe authentication and desk routes remain functional.
 website_route_rules = [
     {"from_route": "/billing", "to_route": "billing"},
+    {"from_route": "/pharmacy_desk", "to_route": "pharmacy_dashboard"},
+    {"from_route": "/receptionist_dashboard", "to_route": "receptionist_dashboard"},
 ]
+
+after_migrate = "hospital_management.setup_demo_users.seed_demo_users"
 
 # Website Redirects
 # -----------------
-# Keep native Frappe routes intact; redirect root to native Frappe login.
-website_redirects = [
-    {"source": r"/$", "target": "/login"},
-]
+# Standard Frappe routes remain intact.
+# website_redirects = [
+#     {"source": r"/$", "target": "/login"},
+# ]
 
 
 # Generators

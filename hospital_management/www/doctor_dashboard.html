@@ -88,9 +88,24 @@
         }, true);
     })();
   </script>
+  <script>
+    (function initCarePlusThemeHead() {
+      try {
+        if (localStorage.getItem('careplus_theme') === 'light') {
+          document.documentElement.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --border-color: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+
       --bg: #0a0e1a;
       --surface: #111827;
       --surface2: #1a2236;
@@ -108,6 +123,267 @@
       --text: #f1f5f9;
       --text-dim: #94a3b8;
       --text-muted: #475569;
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+
+      --bg: var(--bg-main);
+      --surface: var(--bg-card);
+      --surface2: #f8fafc;
+      --surface3: #e2e8f0;
+      --border: var(--border-color);
+      --text: var(--text-primary);
+      --text-dim: var(--text-secondary);
+      --text-muted: #64748b;
+      background: var(--bg-main) !important;
+      background-image: none !important;
+      color: var(--text-primary) !important;
+    }
+
+    body.light-theme .sidebar {
+      background: var(--bg-card) !important;
+      border-right-color: var(--border-color) !important;
+    }
+    body.light-theme .topbar {
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .stat-card,
+    body.light-theme .table-card,
+    body.light-theme .section,
+    body.light-theme .modal-box {
+      background: var(--bg-card) !important;
+      border-color: var(--border-color) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-theme table thead th {
+      background: #f8fafc !important;
+      color: var(--text-secondary) !important;
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme table tbody td {
+      border-bottom-color: var(--border-color) !important;
+      color: var(--text-primary) !important;
+    }
+    body.light-theme input,
+    body.light-theme select,
+    body.light-theme textarea {
+      background: #ffffff !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    body.light-theme .nav-item {
+      color: var(--text-secondary) !important;
+    }
+    body.light-theme .nav-item:hover,
+    body.light-theme .nav-item.active {
+      color: var(--indigo) !important;
+      background: rgba(99, 102, 241, 0.08) !important;
+    }
+    body.light-theme .doctor-quick-info {
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .sidebar-logo {
+      border-bottom-color: var(--border-color) !important;
+    }
+    body.light-theme .sidebar-footer {
+      border-top-color: var(--border-color) !important;
+    }
+
+    /* High Contrast Light Theme Text Overrides */
+    body.light-theme {
+      background-color: #f1f5f9 !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme h1,
+    body.light-theme h2,
+    body.light-theme h3,
+    body.light-theme h4,
+    body.light-theme h5,
+    body.light-theme h6,
+    body.light-theme .brand-title,
+    body.light-theme .brand-text h1,
+    body.light-theme .logo-text,
+    body.light-theme .navbar-brand,
+    body.light-theme .portal-title,
+    body.light-theme .header-info h2,
+    body.light-theme .page-title,
+    body.light-theme .section-title,
+    body.light-theme .greeting h2,
+    body.light-theme .hero-title,
+    body.light-theme .modal-title,
+    body.light-theme .card-title,
+    body.light-theme .panel-title {
+      color: #0f172a !important; /* Deep dark black */
+    }
+
+    body.light-theme p,
+    body.light-theme span:not(.badge):not(.status-tag):not(.badge-status):not(.badge-dot):not(.icon):not(.search-icon):not(.kpi-icon):not(.stat-icon):not(.brand-logo):not(.brand-icon):not(.pulse-dot),
+    body.light-theme label,
+    body.light-theme .sub-text,
+    body.light-theme .header-subtitle,
+    body.light-theme .hero-desc,
+    body.light-theme .header-info p,
+    body.light-theme .panel-subtitle,
+    body.light-theme .kpi-sub,
+    body.light-theme .patient-sub,
+    body.light-theme .stat-label,
+    body.light-theme .metric-label,
+    body.light-theme .metric-sub,
+    body.light-theme .date {
+      color: #334155 !important; /* Slate dark grey */
+    }
+
+    /* Card titles, metric values, and descriptions */
+    body.light-theme .stat-card,
+    body.light-theme .metric-card,
+    body.light-theme .dashboard-card,
+    body.light-theme .kpi-card,
+    body.light-theme .panel,
+    body.light-theme .panel-card,
+    body.light-theme .card,
+    body.light-theme .table-card,
+    body.light-theme .section,
+    body.light-theme .controls-card,
+    body.light-theme .modal-box,
+    body.light-theme .modal-card,
+    body.light-theme .modal-content,
+    body.light-theme .hero-banner {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .stat-card .value,
+    body.light-theme .stat-card .stat-value,
+    body.light-theme .stat-value,
+    body.light-theme .metric-card .stat-number,
+    body.light-theme .metric-val,
+    body.light-theme .kpi-value,
+    body.light-theme .count,
+    body.light-theme .amount-cell {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+
+    /* Tables, row text, headers, and patient lists */
+    body.light-theme table,
+    body.light-theme .table,
+    body.light-theme .custom-table {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table thead th,
+    body.light-theme .custom-table th {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      border-bottom: 2px solid #cbd5e1 !important;
+    }
+
+    body.light-theme table tbody tr,
+    body.light-theme .custom-table tbody tr {
+      border-bottom: 1px solid #e2e8f0 !important;
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme table tbody td,
+    body.light-theme .custom-table td,
+    body.light-theme .patient-name,
+    body.light-theme .doctor-name,
+    body.light-theme .doctor-cell,
+    body.light-theme .invoice-id {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme table tbody td strong,
+    body.light-theme .custom-table td strong {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    body.light-theme table tbody td small,
+    body.light-theme .contact-info,
+    body.light-theme .text-muted {
+      color: #475569 !important; /* Readable dark grey */
+    }
+
+    /* Input Fields, Search Boxes, and Select Dropdowns */
+    body.light-theme input.form-control,
+    body.light-theme select.form-control,
+    body.light-theme textarea.form-control,
+    body.light-theme .search-box input,
+    body.light-theme .patient-search-input,
+    body.light-theme input,
+    body.light-theme select,
+    body.light-theme textarea {
+      background-color: #ffffff !important;
+      border: 1px solid #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme select option,
+    body.light-theme select.form-control option {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme input::placeholder,
+    body.light-theme textarea::placeholder {
+      color: #64748b !important;
+    }
+
+    body.light-theme .pill {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    body.light-theme .pill.active {
+      background: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      color: #0284c7 !important;
+    }
+
+    /* THEME TOGGLE BUTTON */
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.08) rotate(12deg);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    body.light-theme .theme-toggle-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #0f172a;
+    }
+    body.light-theme .theme-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.16);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1175,6 +1451,87 @@
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
     }
 
+    .admin-desk-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .viewing-desk-label {
+      font-size: 11px;
+      color: #fb7185;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-admin-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 8px;
+      color: #fda4af;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-admin-portal:hover {
+      background: rgba(244, 63, 94, 0.25);
+      color: #fff;
+    }
+
+    .sidebar-admin-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(236, 72, 153, 0.2));
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 8px;
+      color: #fda4af;
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar-desk-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid #6366f1;
+      border-radius: 8px;
+      color: #a5b4fc;
+      font-weight: 600;
+      font-size: 12px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
     .doctor-search-results-dropdown {
       position: absolute;
       top: calc(100% + 8px);
@@ -1566,12 +1923,12 @@
       pointer-events: auto;
       min-width: 300px;
       max-width: 420px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.15);
+      background: #ffffff;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       border-radius: 14px;
       padding: 14px 18px;
-      color: #fff;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -1596,29 +1953,29 @@
     .careplus-toast-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #0f172a !important;
       margin-bottom: 2px;
     }
     .careplus-toast-msg {
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #334155 !important;
       line-height: 1.45;
     }
     .careplus-toast.success {
-      border-color: rgba(16, 185, 129, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
     }
-    .careplus-toast.success .careplus-toast-title { color: #34d399; }
+    .careplus-toast.success .careplus-toast-title { color: #059669 !important; }
     .careplus-toast.warning {
-      border-color: rgba(245, 158, 11, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
     }
-    .careplus-toast.warning .careplus-toast-title { color: #fbbf24; }
+    .careplus-toast.warning .careplus-toast-title { color: #d97706 !important; }
     .careplus-toast.error {
-      border-color: rgba(244, 63, 94, 0.5);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(244, 63, 94, 0.2);
+      border-color: #f43f5e;
+      box-shadow: 0 10px 25px rgba(244, 63, 94, 0.15);
     }
-    .careplus-toast.error .careplus-toast-title { color: #fda4af; }
+    .careplus-toast.error .careplus-toast-title { color: #e11d48 !important; }
 
     @keyframes highlightFade {
       0% { background: rgba(16, 185, 129, 0.28); }
@@ -1642,6 +1999,416 @@
     .btn-action-glow:hover {
       transform: translateY(-1px);
       box-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
+    }
+
+    /* ==========================================================================
+       PATIENT HISTORY MODAL & TIMELINE CONTRAST & SCROLLBAR OVERRIDES
+       ========================================================================== */
+
+    /* 1. Remove unwanted horizontal scrollbar on filter tabs */
+    .modal-filter-pills,
+    .patient-timeline-tabs,
+    .timeline-pills-container,
+    .patient-history-filters,
+    .timeline-filter-bar {
+      overflow-x: hidden !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      padding-bottom: 4px !important;
+    }
+
+    /* 2. Stat Cards Contrast in Modal (Dark Mode) */
+    .patient-modal-stat-card,
+    .modal-stats-grid .stat-box,
+    .patient-stat-card,
+    .timeline-metrics-grid .timeline-metric-chip,
+    .timeline-metric-chip {
+      background: #1e293b !important;
+      border: 1px solid #334155 !important;
+    }
+
+    .patient-modal-stat-card .stat-number,
+    .modal-stats-grid .stat-value,
+    .patient-stat-card .stat-value,
+    .timeline-metric-val {
+      color: #38bdf8 !important; /* Bright cyan/blue */
+      font-size: 20px !important;
+      font-weight: 800 !important;
+    }
+
+    .patient-modal-stat-card .stat-label,
+    .modal-stats-grid .stat-title,
+    .patient-stat-card .stat-label,
+    .timeline-metric-lbl {
+      color: #cbd5e1 !important; /* Crisp readable light text */
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.5px !important;
+    }
+
+    /* 3. Timeline Cards Contrast (Dark Mode) */
+    .timeline-card,
+    .prescription-card,
+    .timeline-item-body {
+      background: #111e38 !important;
+      border: 1px solid #1e3a5f !important;
+    }
+
+    .timeline-card h4,
+    .timeline-card .rx-title,
+    .timeline-card-title {
+      color: #f8fafc !important;
+      font-weight: 700 !important;
+    }
+
+    .timeline-card .detail-label,
+    .timeline-detail-lbl {
+      color: #94a3b8 !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      text-transform: uppercase !important;
+    }
+
+    .timeline-card .detail-value,
+    .timeline-detail-val {
+      color: #f1f5f9 !important;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+    }
+
+    /* 4. Ultra-Thin, Sleek Vertical Scrollbar (4px) */
+    .patient-modal-body,
+    .patient-modal-content,
+    .timeline-container,
+    .modal-body,
+    .patient-history-scroll-area,
+    .timeline-drawer-body,
+    .timeline-drawer {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.3) transparent !important;
+    }
+
+    .patient-modal-body::-webkit-scrollbar,
+    .patient-modal-content::-webkit-scrollbar,
+    .timeline-container::-webkit-scrollbar,
+    .modal-body::-webkit-scrollbar,
+    .patient-history-scroll-area::-webkit-scrollbar,
+    .timeline-drawer-body::-webkit-scrollbar,
+    .timeline-drawer::-webkit-scrollbar {
+      width: 4px !important;
+      height: 4px !important;
+    }
+
+    .patient-modal-body::-webkit-scrollbar-track,
+    .patient-modal-content::-webkit-scrollbar-track,
+    .timeline-container::-webkit-scrollbar-track,
+    .modal-body::-webkit-scrollbar-track,
+    .timeline-drawer-body::-webkit-scrollbar-track,
+    .timeline-drawer::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    .patient-modal-body::-webkit-scrollbar-thumb,
+    .patient-modal-content::-webkit-scrollbar-thumb,
+    .timeline-container::-webkit-scrollbar-thumb,
+    .modal-body::-webkit-scrollbar-thumb,
+    .patient-history-scroll-area::-webkit-scrollbar-thumb,
+    .timeline-drawer-body::-webkit-scrollbar-thumb,
+    .timeline-drawer::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35) !important;
+      border-radius: 9999px !important;
+    }
+
+    .patient-modal-body::-webkit-scrollbar-thumb:hover,
+    .patient-modal-content::-webkit-scrollbar-thumb:hover,
+    .timeline-container::-webkit-scrollbar-thumb:hover,
+    .modal-body::-webkit-scrollbar-thumb:hover,
+    .timeline-drawer-body::-webkit-scrollbar-thumb:hover,
+    .timeline-drawer::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.6) !important;
+    }
+
+    /* 5. Light Theme Overrides (High-Contrast) */
+    body.light-theme .patient-modal-content,
+    body.light-theme .timeline-drawer,
+    body.light-theme .timeline-drawer-header,
+    body.light-theme .timeline-drawer-body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.light-theme .timeline-patient-name,
+    body.light-theme .timeline-patient-name span {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .patient-modal-stat-card,
+    body.light-theme .modal-stats-grid .stat-box,
+    body.light-theme .patient-stat-card,
+    body.light-theme .timeline-metric-chip {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    body.light-theme .patient-modal-stat-card .stat-number,
+    body.light-theme .modal-stats-grid .stat-value,
+    body.light-theme .timeline-metric-val {
+      color: #0284c7 !important;
+    }
+
+    body.light-theme .patient-modal-stat-card .stat-label,
+    body.light-theme .modal-stats-grid .stat-title,
+    body.light-theme .timeline-metric-lbl {
+      color: #475569 !important;
+    }
+
+    body.light-theme .timeline-card,
+    body.light-theme .prescription-card,
+    body.light-theme .timeline-item-body {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .timeline-card h4,
+    body.light-theme .timeline-card .rx-title,
+    body.light-theme .timeline-card-title {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .timeline-card .detail-label,
+    body.light-theme .timeline-detail-lbl {
+      color: #64748b !important;
+    }
+
+    body.light-theme .timeline-card .detail-value,
+    body.light-theme .timeline-detail-val {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .timeline-card-sub,
+    body.light-theme .timeline-card-date {
+      color: #475569 !important;
+    }
+
+    body.light-theme .timeline-details-grid {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    body.light-theme .timeline-pill {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #475569 !important;
+    }
+
+    body.light-theme .timeline-pill:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    body.light-theme .timeline-pill.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+
+    body.light-theme .timeline-node-icon {
+      background: #ffffff !important;
+    }
+
+    /* Universal Modern Ultra-Thin Scrollbar */
+    * {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    /* Chrome, Edge, Safari WebKit Engine */
+    ::-webkit-scrollbar {
+      width: 4px !important;
+      height: 4px !important;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28) !important;
+      border-radius: 9999px !important;
+      transition: background 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55) !important;
+    }
+
+    /* Specific wrappers: tables, dropdowns, modals, and sidebars */
+    .table-responsive,
+    .dropdown-menu,
+    .autocomplete-dropdown,
+    .doctor-search-dropdown,
+    .doctor-search-results-dropdown,
+    .modal-body,
+    .sidebar,
+    .drawer-content {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    /* Doctor Search Dropdown Styling & High-Contrast */
+    .doctor-search-dropdown,
+    .doctor-search-results-dropdown {
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent !important;
+    }
+
+    body.light-theme .doctor-search-results-dropdown,
+    body.light-theme .doctor-search-dropdown {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    body.light-theme .doc-search-name {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .doc-search-meta {
+      color: #64748b !important;
+    }
+
+    body.light-theme .doc-search-item:hover,
+    body.light-theme .doc-search-item.highlighted {
+      background: #f1f5f9 !important;
+      border-color: #0284c7 !important;
+    }
+
+    body.light-theme .doc-search-item.active-doctor {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+    }
+
+    body.light-theme .doc-search-empty {
+      color: #64748b !important;
+    }
+
+    body.light-theme .viewing-doctor-search-input {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    body.light-theme .viewing-doctor-search-input::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    body.light-theme .admin-desk-selector {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    body.light-theme .viewing-desk-label {
+      color: #334155 !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme .btn-admin-portal {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+      border: 1px solid #bfdbfe !important;
+    }
+
+    body.light-theme .btn-admin-portal:hover {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+      border-color: #93c5fd !important;
+    }
+
+    body.light-theme .viewing-doctor-select {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    body.light-theme .sidebar-admin-link {
+      background: #fff1f2 !important;
+      border: 1px solid #fecdd3 !important;
+      color: #e11d48 !important;
+    }
+
+    body.light-theme .sidebar-admin-link:hover {
+      background: #ffe4e6 !important;
+      color: #be123c !important;
+    }
+
+    body.light-theme .sidebar-desk-link {
+      background: #eef2ff !important;
+      border: 1px solid #c7d2fe !important;
+      color: #4338ca !important;
+    }
+
+    body.light-theme .sidebar-desk-link:hover {
+      background: #e0e7ff !important;
+      color: #3730a3 !important;
+    }
+
+    body.light-theme .logout-btn {
+      color: #dc2626 !important;
+      border-color: #fca5a5 !important;
+      background: #fff5f5 !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-theme .logout-btn:hover {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+    }
+
+    body.light-theme .careplus-toast {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    body.light-theme .careplus-toast-title {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .careplus-toast-msg {
+      color: #334155 !important;
+    }
+
+    body.light-theme .careplus-modal-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    body.light-theme .careplus-modal-title {
+      color: #0f172a !important;
+    }
+
+    body.light-theme .careplus-modal-desc {
+      color: #334155 !important;
+    }
+
+    body.light-theme .careplus-modal-subtext {
+      color: #64748b !important;
+    }
+
+    body.light-theme .careplus-btn-cancel {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    body.light-theme .careplus-btn-cancel:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
     }
   </style>
 </head>
@@ -1688,10 +2455,10 @@
   </nav>
     <div class="sidebar-footer">
     {% if is_admin %}
-    <a href="/admin_dashboard" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:9px 12px; margin-bottom:8px; background:linear-gradient(135deg, rgba(244,63,94,0.2), rgba(236,72,153,0.2)); border:1px solid rgba(244,63,94,0.4); border-radius:8px; color:#fda4af; font-weight:700; font-size:12px; text-decoration:none; transition:all 0.2s;">
+    <a href="/admin_dashboard" class="sidebar-admin-link">
       <span>🛡️</span> Admin Master Portal
     </a>
-    <a href="/app" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 12px; margin-bottom:8px; background:rgba(99,102,241,0.15); border:1px solid #6366f1; border-radius:8px; color:#a5b4fc; font-weight:600; font-size:12px; text-decoration:none;">
+    <a href="/app" class="sidebar-desk-link">
       <span>⚙️</span> Frappe Desk
     </a>
     {% endif %}
@@ -1716,9 +2483,10 @@
         <span class="duty-status-text" id="headerDutyStatusText">Active / On Duty</span>
       </button>
     </div>
+    <div style="display:inline-flex; align-items:center; gap:12px; margin-left:auto;">
     {% if is_admin and all_doctors %}
-    <div class="admin-desk-selector" style="display:inline-flex; align-items:center; gap:8px; margin-left:auto; background:rgba(30,41,59,0.85); border:1px solid rgba(255,255,255,0.12); padding:6px 14px; border-radius:12px; backdrop-filter:blur(10px); position:relative; flex-wrap:wrap;">
-      <span style="font-size:11px; color:#fb7185; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+    <div class="admin-desk-selector">
+      <span class="viewing-desk-label">
         <span>🛡️</span> Viewing Desk:
       </span>
 
@@ -1733,7 +2501,7 @@
           autocomplete="off"
         />
         <!-- Live autocomplete results dropdown -->
-        <div id="doctorSearchResults" class="doctor-search-results-dropdown" style="display:none;"></div>
+        <div id="doctorSearchResults" class="doctor-search-results-dropdown doctor-search-dropdown" style="display:none;"></div>
       </div>
 
       <!-- Doctor Switcher Dropdown (Supports doctorSwitcher & adminDoctorSwitcher) -->
@@ -1745,7 +2513,7 @@
         {% endfor %}
       </select>
 
-      <a href="/admin_dashboard" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:rgba(244,63,94,0.15); border:1px solid rgba(244,63,94,0.35); border-radius:8px; color:#fda4af; text-decoration:none; font-size:12px; font-weight:700; transition:all 0.2s; white-space:nowrap;">
+      <a href="/admin_dashboard" class="btn-admin-portal">
         &larr; Admin Portal
       </a>
     </div>
@@ -1904,6 +2672,8 @@
       }
     </script>
     {% endif %}
+      <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Theme">🌙</button>
+    </div>
   </div>
 
   <div id="loading">
@@ -1981,8 +2751,26 @@
 
       <div class="tab-panel" id="panel-today">
         <div class="section">
-          <div class="section-header">
-            <div class="section-title"><span class="icon">📆</span> Today Appointments</div>
+          <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="section-title" style="margin-bottom:0;"><span class="icon">📆</span> Today Appointments</div>
+            <button type="button" class="btn-action" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;" onclick="switchTab('profile'); document.getElementById('customScheduleDate')?.scrollIntoView({behavior:'smooth'});">
+              <span>⏱️</span> Set Duty Hours / Shift
+            </button>
+          </div>
+          <!-- Today / Upcoming Shift Banner if active -->
+          <div id="todayShiftNoticeBanner" style="display:none; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.25); border-radius:10px; padding:12px 16px; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:18px;">⏰</span>
+                <div>
+                  <span id="todayShiftNoticeText" style="font-weight:600; font-size:13px; color:var(--text);"></span>
+                  <span id="todayShiftNoticeBadge" class="badge" style="margin-left:8px; background:rgba(34,197,94,0.15); color:var(--green); border:1px solid rgba(34,197,94,0.3); font-size:11px;">Custom Shift</span>
+                </div>
+              </div>
+              <button type="button" onclick="switchTab('profile'); document.getElementById('customScheduleDate')?.scrollIntoView({behavior:'smooth'});" style="background:transparent; border:none; color:var(--indigo); font-size:12px; font-weight:600; cursor:pointer; text-decoration:underline;">
+                Adjust Shift Hours →
+              </button>
+            </div>
           </div>
           <div class="table-card">
             <table>
@@ -2065,7 +2853,207 @@
             </div>
           </div>
           <div class="table-card">
-            <table><tbody id="profile-tbody"></tbody></table>
+            <table>
+              <tbody id="profile-tbody">
+                {% if doctor %}
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;">Full Name</td>
+                  <td>{{ doctor.doctor_name or doctor.formatted_name or '—' }}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;">Department</td>
+                  <td>{{ doctor.department or '—' }}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;">Specialization</td>
+                  <td>{{ doctor.specialization or '—' }}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;vertical-align:middle;">Phone</td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px; max-width:420px; flex-wrap:wrap;">
+                      <div style="position:relative; flex:1; min-width:210px;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--text-dim); pointer-events:none;">📞</span>
+                        <input 
+                          type="tel" 
+                          id="doctorProfilePhoneInput" 
+                          class="doctor-phone-input"
+                          value="{{ doctor.phone or '' }}" 
+                          placeholder="Enter phone number" 
+                          autocomplete="tel"
+                          style="width:100%; padding:8px 12px 8px 34px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:border-color 0.2s, box-shadow 0.2s;"
+                          onfocus="this.style.borderColor='var(--indigo)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.2)';"
+                          onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"
+                          onkeydown="if(event.key==='Enter'){ event.preventDefault(); updateDoctorPhone(); }"
+                        />
+                      </div>
+                      <button 
+                        type="button" 
+                        id="saveDoctorPhoneBtn" 
+                        class="btn-action" 
+                        onclick="updateDoctorPhone()" 
+                        style="display:inline-flex; align-items:center; gap:6px; padding:8px 16px; background:var(--indigo); color:#ffffff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s ease; white-space:nowrap; box-shadow:0 2px 6px rgba(99,102,241,0.25);"
+                        onmouseover="this.style.background='var(--indigo-dim)';"
+                        onmouseout="this.style.background='var(--indigo)';"
+                        title="Save Phone Number"
+                      >
+                        <span id="saveDoctorPhoneIcon" style="font-size:13px; font-weight:bold;">✓</span>
+                        <span id="saveDoctorPhoneText">Save</span>
+                      </button>
+                    </div>
+                    <div id="doctorPhoneMsg" style="display:none; font-size:12px; margin-top:5px; transition:all 0.2s;"></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;">Email</td>
+                  <td>{{ doctor.email or '—' }}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;">Consultation Fee</td>
+                  <td>{% if doctor.consultation_fee %}Rs.{{ doctor.consultation_fee }}{% else %}—{% endif %}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-dim);font-weight:500;width:200px;">Status</td>
+                  <td>{{ 'Active' if doctor.is_active else 'Inactive' }}</td>
+                </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Set Duty Hours / Leave Exception Card -->
+        <div class="section" style="margin-top:28px;">
+          <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+            <div class="section-title" style="margin-bottom:0;">
+              <span class="icon">⏱️</span> Set Duty Hours / Leave Exception
+            </div>
+            <span class="badge" style="background:rgba(99,102,241,0.15); color:var(--indigo); border:1px solid rgba(99,102,241,0.3); padding:4px 12px; border-radius:12px; font-size:12px; font-weight:600;">
+              Custom Schedule
+            </span>
+          </div>
+
+          <div class="table-card" style="padding:24px;">
+            <p style="color:var(--text-dim); font-size:13px; margin:0 0 20px 0; line-height:1.5;">
+              Configure custom shift hours or partial duty exceptions for specific dates. Patient appointment booking slots will automatically align strictly within this active duty window.
+            </p>
+
+            <form id="customScheduleForm" onsubmit="event.preventDefault(); updateDoctorCustomSchedule();">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px; margin-bottom:20px;">
+                <div>
+                  <label for="customScheduleDate" style="display:block; font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Date</label>
+                  <input 
+                    type="date" 
+                    id="customScheduleDate" 
+                    class="form-control"
+                    required
+                    style="width:100%; padding:10px 14px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:border-color 0.2s, box-shadow 0.2s;"
+                    onfocus="this.style.borderColor='var(--indigo)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.2)';"
+                    onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"
+                    onchange="onCustomScheduleDateChanged()"
+                  />
+                </div>
+
+                <div>
+                  <label for="customScheduleStartTime" style="display:block; font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Start Time</label>
+                  <input 
+                    type="time" 
+                    id="customScheduleStartTime" 
+                    class="form-control"
+                    value="09:00"
+                    required
+                    style="width:100%; padding:10px 14px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:border-color 0.2s, box-shadow 0.2s;"
+                    onfocus="this.style.borderColor='var(--indigo)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.2)';"
+                    onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"
+                    onchange="validateDutyTimes()"
+                    oninput="validateDutyTimes()"
+                  />
+                </div>
+
+                <div>
+                  <label for="customScheduleEndTime" style="display:block; font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">End Time</label>
+                  <input 
+                    type="time" 
+                    id="customScheduleEndTime" 
+                    class="form-control"
+                    value="13:00"
+                    required
+                    style="width:100%; padding:10px 14px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:border-color 0.2s, box-shadow 0.2s;"
+                    onfocus="this.style.borderColor='var(--indigo)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.2)';"
+                    onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"
+                    onchange="validateDutyTimes()"
+                    oninput="validateDutyTimes()"
+                  />
+                </div>
+
+                <div>
+                  <label for="customScheduleStatusLabel" style="display:block; font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; margin-bottom:6px;">Status Label</label>
+                  <input 
+                    type="text" 
+                    id="customScheduleStatusLabel" 
+                    class="form-control"
+                    value="Partial Duty - 4 Hours"
+                    placeholder="e.g. Partial Duty - 4 Hours"
+                    style="width:100%; padding:10px 14px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:border-color 0.2s, box-shadow 0.2s;"
+                    onfocus="this.style.borderColor='var(--indigo)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.2)';"
+                    onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"
+                  />
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div id="customScheduleMsg" style="display:none; font-size:13px; font-weight:500;"></div>
+                <button 
+                  type="submit" 
+                  id="btnUpdateCustomSchedule" 
+                  class="btn-action" 
+                  style="display:inline-flex; align-items:center; gap:8px; padding:10px 24px; background:var(--indigo); color:#ffffff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; box-shadow:0 2px 6px rgba(99,102,241,0.25);"
+                  onmouseover="this.style.background='var(--indigo-dim)';"
+                  onmouseout="this.style.background='var(--indigo)';"
+                >
+                  <span id="btnUpdateCustomScheduleIcon" style="font-size:14px;">📅</span>
+                  <span id="btnUpdateCustomScheduleText">Update Availability</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Configured Custom Working Hours List -->
+            <div id="upcomingCustomSchedulesContainer" style="margin-top:26px; border-top:1px solid var(--border); padding-top:18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <div style="font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px;">
+                  Configured Custom Working Hours
+                </div>
+                <button type="button" onclick="loadDoctorCustomSchedules()" style="background:none; border:none; color:var(--indigo); font-size:12px; cursor:pointer; padding:2px 6px;">
+                  ↻ Refresh
+                </button>
+              </div>
+              <div id="doctorCustomSchedulesList" style="display:flex; flex-direction:column; gap:10px;">
+                {% if custom_schedules and custom_schedules|length > 0 %}
+                  {% for cs in custom_schedules %}
+                    <div class="custom-schedule-item" style="display:flex; justify-content:space-between; align-items:center; background:var(--surface3); border:1px solid var(--border); border-radius:8px; padding:12px 16px; flex-wrap:wrap; gap:10px;">
+                      <div>
+                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                          <strong style="color:var(--text); font-size:14px;">{{ cs.date_label }} ({{ cs.schedule_date }})</strong>
+                          <span class="badge" style="background:rgba(99,102,241,0.15); color:var(--indigo); border:1px solid rgba(99,102,241,0.3); font-size:11px; padding:2px 8px; border-radius:10px;">
+                            {{ cs.status_label or 'Custom Shift' }}
+                          </span>
+                        </div>
+                        <div style="color:var(--text-dim); font-size:12px;">
+                          Working Window: <span style="color:var(--text); font-weight:600;">{{ cs.duty_window }}</span>
+                        </div>
+                      </div>
+                      <span class="badge" style="background:rgba(34,197,94,0.15); color:var(--green); border:1px solid rgba(34,197,94,0.3); font-size:11px; padding:4px 10px; border-radius:12px;">
+                        Active
+                      </span>
+                    </div>
+                  {% endfor %}
+                {% else %}
+                  <div style="color:var(--text-dim); font-size:13px; padding:12px; text-align:center; background:var(--surface3); border-radius:8px;">
+                    No custom schedule exceptions set yet. Standard clinic hours apply.
+                  </div>
+                {% endif %}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2188,7 +3176,7 @@
   </div>
 
   <!-- Patient Vitals Entry Modal -->
-  <div class="modal-overlay" id="vitalsModal" style="display:none; z-index:1100;">"modal-overlay" id="vitalsModal" style="display:none; z-index:1100;">
+  <div class="modal-overlay" id="vitalsModal" style="display:none; z-index:1100;">
     <div class="modal-card" style="max-width:700px; max-height:92vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
         <h3 style="margin:0;"><span class="icon">💓</span> Record Patient Vitals <span id="vitalsModalPatient" style="color:var(--indigo); font-size:14px;"></span></h3>
@@ -2301,7 +3289,8 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="rxModal">
+  <div class="modal-overlay" id="prescriptionModal">
+  <div id="rxModal" style="display:contents;"></div>
   <div class="modal-card" style="max-width:960px; width:95%; max-height:92vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:10px;">
       <h3 style="margin:0; font-size:18px; display:flex; align-items:center; gap:8px;">
@@ -2317,16 +3306,33 @@
       <input type="hidden" id="rxPatientId">
       <input type="hidden" id="rxAppointmentId">
 
-      <!-- Patient & Appointment details row -->
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
-        <div class="form-group" style="margin-bottom:0;">
-          <label style="font-size:12px; font-weight:600; color:var(--text-dim); margin-bottom:4px; display:block;">Clinical Diagnosis / Consultation Notes</label>
-          <input type="text" id="rxDiagnosisNotes" class="form-control" placeholder="e.g. Acute viral pharyngitis with mild dehydration..." style="width:100%; padding:8px 12px; background:var(--surface3); border:1px solid var(--border); border-radius:6px; color:var(--text); font-size:13px;">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label style="font-size:12px; font-weight:600; color:var(--text-dim); margin-bottom:4px; display:block;">Pharmacy Transmit Routing</label>
-          <div style="padding:9px 12px; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.25); border-radius:6px; font-size:12px; color:var(--indigo); display:flex; align-items:center; gap:6px;">
-            <span>⚡</span> Auto-transmits to CarePlus Central Pharmacy Desk (Status: Pending Dispense)
+      <!-- Patient & Consultation Row -->
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <!-- Patient Selection Column -->
+          <div class="form-group" style="margin-bottom:0;">
+            <label style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:600; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">
+              <span>Patient (Registered / Walk-in) *</span>
+              <span id="rxSelectedPatientBadge" style="display:none; font-size:11px; color:#10b981; font-weight:700; text-transform:none; background:rgba(16,185,129,0.15); padding:2px 8px; border-radius:10px; border:1px solid rgba(16,185,129,0.3);">✓ Selected</span>
+            </label>
+            <select id="rxPatientSelect" class="form-control" onchange="onRxPatientSelectChanged(this.value)" style="width:100%; padding:9px 12px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; margin-bottom:6px; outline:none;">
+              <option value="">— Select Registered Patient —</option>
+            </select>
+            <div style="position:relative;">
+              <input type="text" id="rxWalkinPatientInput" class="form-control" placeholder="Or type new / walk-in patient name..." oninput="onRxWalkinInputChanged(this.value)" autocomplete="off" style="width:100%; padding:8px 12px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:12.5px; outline:none;">
+              <span style="font-size:10.5px; color:var(--text-dim); margin-top:3px; display:block;">Select an existing patient from the dropdown, or type a walk-in name (auto-creates patient).</span>
+            </div>
+          </div>
+
+          <!-- Clinical Diagnosis & Routing Column -->
+          <div class="form-group" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <label style="font-size:12px; font-weight:600; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; display:block;">Clinical Diagnosis / Consultation Notes</label>
+              <input type="text" id="rxDiagnosisNotes" class="form-control" placeholder="e.g. Acute viral pharyngitis with mild dehydration..." style="width:100%; padding:9px 12px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; outline:none;">
+            </div>
+            <div style="padding:9px 12px; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.25); border-radius:8px; font-size:12px; color:var(--indigo); display:flex; align-items:center; gap:6px; margin-top:8px;">
+              <span>⚡</span> Auto-transmits to CarePlus Central Pharmacy Desk (Status: Pending Dispense)
+            </div>
           </div>
         </div>
       </div>
@@ -2424,7 +3430,7 @@
 <!-- Patient Medical History Timeline Slide-over Drawer -->
 <div class="timeline-drawer-backdrop" id="timelineDrawerBackdrop" onclick="closePatientTimeline()"></div>
 
-<div class="timeline-drawer" id="patientTimelineDrawer" role="dialog" aria-modal="true" aria-labelledby="timelinePatientName">
+<div class="timeline-drawer patient-modal-content" id="patientTimelineDrawer" role="dialog" aria-modal="true" aria-labelledby="timelinePatientName">
   <!-- Drawer Header -->
   <div class="timeline-drawer-header">
     <div class="timeline-header-top">
@@ -2444,27 +3450,27 @@
     </div>
 
     <!-- Quick Metrics Strip -->
-    <div class="timeline-metrics-grid">
-      <div class="timeline-metric-chip">
-        <div class="timeline-metric-val" id="metricTotalVisits">0</div>
-        <div class="timeline-metric-lbl">Total Visits</div>
+    <div class="timeline-metrics-grid modal-stats-grid">
+      <div class="timeline-metric-chip stat-box patient-modal-stat-card patient-stat-card">
+        <div class="timeline-metric-val stat-value stat-number" id="metricTotalVisits">0</div>
+        <div class="timeline-metric-lbl stat-title stat-label">Total Visits</div>
       </div>
-      <div class="timeline-metric-chip">
-        <div class="timeline-metric-val" id="metricPrescriptions">0</div>
-        <div class="timeline-metric-lbl">Prescriptions</div>
+      <div class="timeline-metric-chip stat-box patient-modal-stat-card patient-stat-card">
+        <div class="timeline-metric-val stat-value stat-number" id="metricPrescriptions">0</div>
+        <div class="timeline-metric-lbl stat-title stat-label">Prescriptions</div>
       </div>
-      <div class="timeline-metric-chip">
-        <div class="timeline-metric-val" id="metricVitals">0</div>
-        <div class="timeline-metric-lbl">Vitals Logged</div>
+      <div class="timeline-metric-chip stat-box patient-modal-stat-card patient-stat-card">
+        <div class="timeline-metric-val stat-value stat-number" id="metricVitals">0</div>
+        <div class="timeline-metric-lbl stat-title stat-label">Vitals Logged</div>
       </div>
-      <div class="timeline-metric-chip">
-        <div class="timeline-metric-val" id="metricLastSeen">—</div>
-        <div class="timeline-metric-lbl">Last Seen</div>
+      <div class="timeline-metric-chip stat-box patient-modal-stat-card patient-stat-card">
+        <div class="timeline-metric-val stat-value stat-number" id="metricLastSeen">—</div>
+        <div class="timeline-metric-lbl stat-title stat-label">Last Seen</div>
       </div>
     </div>
 
     <!-- Filter Pills -->
-    <div class="timeline-filter-bar">
+    <div class="timeline-filter-bar modal-filter-pills patient-timeline-tabs timeline-pills-container patient-history-filters">
       <button class="timeline-pill active" onclick="filterTimeline('all', this)">All Events (<span id="countAll">0</span>)</button>
       <button class="timeline-pill" onclick="filterTimeline('appointment', this)">📅 Visits (<span id="countAppts">0</span>)</button>
       <button class="timeline-pill" onclick="filterTimeline('prescription', this)">💊 Prescriptions (<span id="countRxs">0</span>)</button>
@@ -2474,7 +3480,7 @@
   </div>
 
   <!-- Drawer Body -->
-  <div class="timeline-drawer-body" id="timelineDrawerBody">
+  <div class="timeline-drawer-body patient-modal-body timeline-container modal-body patient-history-scroll-area" id="timelineDrawerBody">
     <div class="timeline-loading-box" id="timelineLoadingBox">
       <div class="timeline-spinner"></div>
       <div style="font-weight:600; color:var(--text); margin-bottom:4px;">Retrieving Medical History…</div>
@@ -2511,12 +3517,174 @@
     return `<${tag} class="patient-timeline-trigger" onclick="openPatientTimeline(decodeURIComponent('${safeParam}'))" title="Click to view Patient Medical History Timeline">${clean}</${tag}>`;
   }
 
-  const $ = id => document.getElementById(id);
+  const $ = id => {
+    let el = document.getElementById(id);
+    if (!el && id === 'prescriptionModal') el = document.getElementById('rxModal');
+    if (!el && id === 'rxModal') el = document.getElementById('prescriptionModal');
+    return el;
+  };
   const fmt = v => v || '—';
 
   // ==========================================================================
   // GLOBAL UI & NAVIGATION UTILITIES (WINDOW SCOPE)
   // ==========================================================================
+  let isUpdatingPhone = false;
+  async function updateDoctorPhone() {
+    if (isUpdatingPhone) return;
+
+    const phoneInput = document.getElementById('doctorProfilePhoneInput');
+    const saveBtn = document.getElementById('saveDoctorPhoneBtn');
+    const saveIcon = document.getElementById('saveDoctorPhoneIcon');
+    const saveText = document.getElementById('saveDoctorPhoneText');
+    const msgEl = document.getElementById('doctorPhoneMsg');
+
+    if (!phoneInput) return;
+
+    const newPhone = (phoneInput.value || '').trim();
+
+    // 1. Validate that phone number is not empty
+    if (!newPhone) {
+      if (msgEl) {
+        msgEl.textContent = 'Phone number cannot be empty';
+        msgEl.style.color = 'var(--red)';
+        msgEl.style.display = 'block';
+      }
+      showToast('Phone number cannot be empty', 'error');
+      if (window.showCarePlusToast) showCarePlusToast('Phone number cannot be empty', 'error', 'Validation Error');
+      phoneInput.focus();
+      phoneInput.style.borderColor = 'var(--red)';
+      return;
+    }
+
+    // Reset error styling if valid
+    phoneInput.style.borderColor = 'var(--border)';
+    if (msgEl) msgEl.style.display = 'none';
+
+    // Doctor identifier
+    const docIdentifier = (globalDoctorData && globalDoctorData.doctor && (globalDoctorData.doctor.name || globalDoctorData.doctor.doctor_name))
+      || ("{{ doctor.name if doctor else '' }}")
+      || ("{{ doctor.doctor_name if doctor else '' }}");
+
+    isUpdatingPhone = true;
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.style.opacity = '0.7';
+      if (saveIcon) saveIcon.textContent = '⏳';
+      if (saveText) saveText.textContent = 'Saving...';
+    }
+
+    try {
+      let result = null;
+
+      // Call via frappe.call if available, else fetch
+      if (window.frappe && window.frappe.call) {
+        result = await new Promise((resolve, reject) => {
+          frappe.call({
+            method: 'hospital_management.api.update_doctor_phone',
+            args: {
+              doctor_id: docIdentifier,
+              new_phone: newPhone
+            },
+            callback: function(r) {
+              if (r && r.exc) {
+                reject(new Error(r.exc));
+              } else {
+                resolve(r ? (r.message || r) : {});
+              }
+            },
+            error: function(err) {
+              reject(err);
+            }
+          });
+        });
+      } else {
+        const res = await fetch('/api/method/hospital_management.api.update_doctor_phone', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Frappe-CSRF-Token': (window.frappe && window.frappe.csrf_token) || ''
+          },
+          body: JSON.stringify({
+            doctor_id: docIdentifier,
+            new_phone: newPhone
+          })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `Server returned HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        result = data.message || data;
+      }
+
+      if (result && (result.status === 'success' || result.message === 'Phone updated')) {
+        // Update local doctor data
+        if (globalDoctorData && globalDoctorData.doctor) {
+          globalDoctorData.doctor.phone = newPhone;
+        }
+
+        // Keep displayed phone number updated
+        phoneInput.value = newPhone;
+
+        // Sleek toast notifications
+        showToast('Phone number updated successfully!', 'success');
+        if (window.showCarePlusToast) {
+          showCarePlusToast('Phone number updated successfully!', 'success', 'Profile Updated');
+        }
+        if (window.frappe && window.frappe.show_alert) {
+          frappe.show_alert({ message: 'Phone number updated successfully!', indicator: 'green' });
+        }
+
+        if (msgEl) {
+          msgEl.textContent = '✓ Phone number updated successfully!';
+          msgEl.style.color = 'var(--green)';
+          msgEl.style.display = 'block';
+          setTimeout(() => {
+            if (msgEl) msgEl.style.display = 'none';
+          }, 3500);
+        }
+
+        // Brief visual success confirmation on button
+        if (saveBtn) {
+          saveBtn.style.background = 'var(--green)';
+          if (saveIcon) saveIcon.textContent = '✓';
+          if (saveText) saveText.textContent = 'Saved!';
+          setTimeout(() => {
+            if (saveBtn) {
+              saveBtn.style.background = 'var(--indigo)';
+              if (saveIcon) saveIcon.textContent = '✓';
+              if (saveText) saveText.textContent = 'Save';
+            }
+          }, 1800);
+        }
+      } else {
+        throw new Error((result && result.message) || 'Failed to update phone number');
+      }
+    } catch (err) {
+      console.error('Error updating doctor phone:', err);
+      const errText = err.message || 'Failed to update phone number';
+      showToast(errText, 'error');
+      if (window.showCarePlusToast) showCarePlusToast(errText, 'error');
+      if (msgEl) {
+        msgEl.textContent = '⚠️ ' + errText;
+        msgEl.style.color = 'var(--red)';
+        msgEl.style.display = 'block';
+      }
+    } finally {
+      isUpdatingPhone = false;
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.style.opacity = '1';
+        if (saveIcon && saveText && saveText.textContent !== 'Saved!') {
+          saveIcon.textContent = '✓';
+          saveText.textContent = 'Save';
+        }
+      }
+    }
+  }
+  window.updateDoctorPhone = updateDoctorPhone;
+
   function hideLoading() {
     const loading = document.getElementById('loading');
     if (loading) loading.style.display = 'none';
@@ -2565,7 +3733,7 @@
 
   async function doLogout() {
     try {
-      await fetch('/api/method/hospital_management.api.logout', { method: 'POST' });
+      await fetch('/api/method/logout', { method: 'POST' });
     } catch (err) {
       console.error('Logout error:', err);
     }
@@ -3073,12 +4241,55 @@
         ['Email', doc.email],
         ['Consultation Fee', doc.consultation_fee ? 'Rs.' + parseFloat(doc.consultation_fee).toLocaleString('en-IN') : null],
         ['Status', doc.is_active ? 'Active' : 'Inactive'],
-      ].map(([label, val]) => `
-        <tr>
-          <td style="color:var(--text-dim);font-weight:500;width:200px;">${label}</td>
-          <td>${fmt(val)}</td>
-        </tr>
-      `).join('');
+      ].map(([label, val]) => {
+        if (label === 'Phone') {
+          const currentPhone = val || '';
+          return `
+            <tr>
+              <td style="color:var(--text-dim);font-weight:500;width:200px;vertical-align:middle;">Phone</td>
+              <td>
+                <div style="display:flex; align-items:center; gap:10px; max-width:420px; flex-wrap:wrap;">
+                  <div style="position:relative; flex:1; min-width:210px;">
+                    <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--text-dim); pointer-events:none;">📞</span>
+                    <input 
+                      type="tel" 
+                      id="doctorProfilePhoneInput" 
+                      class="doctor-phone-input"
+                      value="${escapeHtml(currentPhone)}" 
+                      placeholder="Enter phone number" 
+                      autocomplete="tel"
+                      style="width:100%; padding:8px 12px 8px 34px; background:var(--surface3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:border-color 0.2s, box-shadow 0.2s;"
+                      onfocus="this.style.borderColor='var(--indigo)'; this.style.boxShadow='0 0 0 3px rgba(99,102,241,0.2)';"
+                      onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none';"
+                      onkeydown="if(event.key==='Enter'){ if(event.preventDefault) event.preventDefault(); updateDoctorPhone(); }"
+                    />
+                  </div>
+                  <button 
+                    type="button" 
+                    id="saveDoctorPhoneBtn" 
+                    class="btn-action" 
+                    onclick="updateDoctorPhone()" 
+                    style="display:inline-flex; align-items:center; gap:6px; padding:8px 16px; background:var(--indigo); color:#ffffff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s ease; white-space:nowrap; box-shadow:0 2px 6px rgba(99,102,241,0.25);"
+                    onmouseover="this.style.background='var(--indigo-dim)';"
+                    onmouseout="this.style.background='var(--indigo)';"
+                    title="Save Phone Number"
+                  >
+                    <span id="saveDoctorPhoneIcon" style="font-size:13px; font-weight:bold;">✓</span>
+                    <span id="saveDoctorPhoneText">Save</span>
+                  </button>
+                </div>
+                <div id="doctorPhoneMsg" style="display:none; font-size:12px; margin-top:5px; transition:all 0.2s;"></div>
+              </td>
+            </tr>
+          `;
+        }
+        return `
+          <tr>
+            <td style="color:var(--text-dim);font-weight:500;width:200px;">${label}</td>
+            <td>${fmt(val)}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     hideLoading();
@@ -3335,10 +4546,157 @@
   window.removeRxMedicineRow = removeRxMedicineRow;
   window.recalculateRxTotals = recalculateRxTotals;
 
+  function populateRxPatientDropdown(selectedId = '') {
+    const select = $('rxPatientSelect');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">— Select Registered Patient —</option>';
+    const seen = new Set();
+
+    // 1. Doctor's appointment patients
+    const apptPatients = [];
+    if (globalDoctorData && Array.isArray(globalDoctorData.appointments)) {
+      globalDoctorData.appointments.forEach(a => {
+        if (a.patient && !seen.has(a.patient)) {
+          seen.add(a.patient);
+          apptPatients.push({
+            id: a.patient,
+            name: a.patient_name || a.patient
+          });
+        }
+      });
+    }
+
+    if (apptPatients.length > 0) {
+      const grp = document.createElement('optgroup');
+      grp.label = "Doctor's Appointment Patients";
+      apptPatients.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.name} (${p.id})`;
+        if (p.id === selectedId) opt.selected = true;
+        grp.appendChild(opt);
+      });
+      select.appendChild(grp);
+    }
+
+    // 2. All registered patients from cached list
+    const allPatients = window.cachedPatientsList || [];
+    const regPatients = [];
+    allPatients.forEach(p => {
+      const pid = p.name;
+      if (!seen.has(pid)) {
+        seen.add(pid);
+        regPatients.push({
+          id: pid,
+          name: p.patient_name || pid
+        });
+      }
+    });
+
+    if (regPatients.length > 0) {
+      const grp = document.createElement('optgroup');
+      grp.label = "All Registered Patients";
+      regPatients.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.name} (${p.id})`;
+        if (p.id === selectedId) opt.selected = true;
+        grp.appendChild(opt);
+      });
+      select.appendChild(grp);
+    }
+
+    if (selectedId && !seen.has(selectedId)) {
+      const opt = document.createElement('option');
+      opt.value = selectedId;
+      opt.textContent = `${selectedId} (${selectedId})`;
+      opt.selected = true;
+      select.appendChild(opt);
+    }
+  }
+  window.populateRxPatientDropdown = populateRxPatientDropdown;
+
+  function onRxPatientSelectChanged(val) {
+    const hiddenId = $('rxPatientId');
+    const walkinInput = $('rxWalkinPatientInput');
+    const badge = $('rxSelectedPatientBadge');
+    const modalPat = $('rxModalPatient');
+
+    if (val) {
+      if (hiddenId) hiddenId.value = val;
+      if (walkinInput) walkinInput.value = '';
+      if (badge) {
+        badge.style.display = 'inline-block';
+        badge.textContent = `✓ ${val}`;
+      }
+      if (modalPat) modalPat.textContent = `Patient: ${val}`;
+      loadRxVitalsPreview(val, $('rxAppointmentId') ? $('rxAppointmentId').value : '');
+    } else {
+      if (!walkinInput || !walkinInput.value.trim()) {
+        if (hiddenId) hiddenId.value = '';
+        if (badge) badge.style.display = 'none';
+        if (modalPat) modalPat.textContent = 'Patient: Select or Walk-in';
+      }
+    }
+  }
+  window.onRxPatientSelectChanged = onRxPatientSelectChanged;
+
+  function onRxWalkinInputChanged(val) {
+    const hiddenId = $('rxPatientId');
+    const select = $('rxPatientSelect');
+    const badge = $('rxSelectedPatientBadge');
+    const modalPat = $('rxModalPatient');
+    const cleanVal = (val || '').trim();
+
+    if (cleanVal) {
+      if (select) select.value = '';
+      if (hiddenId) hiddenId.value = cleanVal;
+      if (badge) {
+        badge.style.display = 'inline-block';
+        badge.textContent = `✓ Walk-in: ${cleanVal}`;
+      }
+      if (modalPat) modalPat.textContent = `Walk-in: ${cleanVal}`;
+    } else {
+      if (select && select.value) {
+        if (hiddenId) hiddenId.value = select.value;
+        if (badge) {
+          badge.style.display = 'inline-block';
+          badge.textContent = `✓ ${select.value}`;
+        }
+        if (modalPat) modalPat.textContent = `Patient: ${select.value}`;
+      } else {
+        if (hiddenId) hiddenId.value = '';
+        if (badge) badge.style.display = 'none';
+        if (modalPat) modalPat.textContent = 'Patient: Select or Walk-in';
+      }
+    }
+  }
+  window.onRxWalkinInputChanged = onRxWalkinInputChanged;
+
   function openRxModal(patientId, appointmentId) {
-    $('rxPatientId').value = patientId || '';
-    $('rxAppointmentId').value = appointmentId || '';
-    $('rxModalPatient').textContent = 'Patient: ' + (patientId || 'General Consultation');
+    populateRxPatientDropdown(patientId || '');
+    if ($('rxPatientId')) $('rxPatientId').value = patientId || '';
+    if ($('rxAppointmentId')) $('rxAppointmentId').value = appointmentId || '';
+    if ($('rxWalkinPatientInput')) $('rxWalkinPatientInput').value = '';
+
+    const select = $('rxPatientSelect');
+    if (select && patientId) {
+      select.value = patientId;
+    }
+
+    const badge = $('rxSelectedPatientBadge');
+    if (patientId) {
+      if ($('rxModalPatient')) $('rxModalPatient').textContent = 'Patient: ' + patientId;
+      if (badge) {
+        badge.style.display = 'inline-block';
+        badge.textContent = `✓ ${patientId}`;
+      }
+    } else {
+      if ($('rxModalPatient')) $('rxModalPatient').textContent = 'Patient: Select or Walk-in';
+      if (badge) badge.style.display = 'none';
+    }
+
     if ($('rxDiagnosisNotes')) $('rxDiagnosisNotes').value = '';
 
     const tbody = $('rxRowsTbody') || document.querySelector('#prescribed-medications-table tbody') || $('medication-rows-container');
@@ -3347,22 +4705,45 @@
       addRxMedicineRow(); // Automatically append the first active medicine row
     }
 
-    $('rxModal').style.display = 'flex';
-    loadRxVitalsPreview(patientId, appointmentId);
+    const modal = $('prescriptionModal') || $('rxModal');
+    if (modal) modal.style.display = 'flex';
+
+    if (patientId) {
+      loadRxVitalsPreview(patientId, appointmentId);
+    } else {
+      const previewCard = $('rxVitalsPreviewCard');
+      if (previewCard) {
+        previewCard.innerHTML = '<div style="font-size:12px; color:var(--text-dim); text-align:center; padding:6px 0;">Select a patient above to view recorded vitals and history.</div>';
+      }
+    }
   }
+  window.openRxModal = openRxModal;
 
   function closeRxModal() {
-    $('rxModal').style.display = 'none';
+    const modal = $('prescriptionModal') || $('rxModal');
+    if (modal) modal.style.display = 'none';
     const tbody = $('rxRowsTbody') || document.querySelector('#prescribed-medications-table tbody') || $('medication-rows-container');
     if (tbody) tbody.innerHTML = '';
     recalculateRxTotals();
   }
+  window.closeRxModal = closeRxModal;
 
   async function submitPrescription(e) {
     e.preventDefault();
     const btn = $('rxSubmitBtn');
     btn.disabled = true;
     btn.textContent = 'Transmitting E-Prescription…';
+
+    const patientVal = (($('rxPatientId') && $('rxPatientId').value) ||
+                        ($('rxWalkinPatientInput') && $('rxWalkinPatientInput').value) ||
+                        ($('rxPatientSelect') && $('rxPatientSelect').value) || '').trim();
+
+    if (!patientVal) {
+      showCarePlusToast('Please select a registered patient or enter a walk-in patient name.', 'warning');
+      btn.disabled = false;
+      btn.textContent = '💊 Issue E-Prescription & Transmit';
+      return;
+    }
 
     const tbody = $('rxRowsTbody') || document.querySelector('#prescribed-medications-table tbody') || $('medication-rows-container');
     const rows = tbody ? tbody.querySelectorAll('tr.rx-item-row') : [];
@@ -3405,9 +4786,9 @@
     }
 
     const payload = {
-      patient: $('rxPatientId').value,
+      patient: patientVal,
       doctor: (globalDoctorData && globalDoctorData.doctor && globalDoctorData.doctor.name) || '',
-      appointment: $('rxAppointmentId').value || null,
+      appointment: ($('rxAppointmentId') && $('rxAppointmentId').value) || null,
       diagnosis_notes: ($('rxDiagnosisNotes') && $('rxDiagnosisNotes').value.trim()) || '',
       items: items
     };
@@ -3427,6 +4808,12 @@
 
         const rxDoc = data.message.data || data.message.prescription || {};
         const rxName = rxDoc.name || data.message.prescription_id || '';
+
+        // Show mandatory success toast
+        showCarePlusToast('E-Prescription issued and sent to Pharmacy successfully!', 'success', 'Prescription Issued');
+        if (typeof showToast === 'function') {
+          showToast('E-Prescription issued and sent to Pharmacy successfully!', 'success');
+        }
 
         const sModal = $('rxSuccessModal');
         if (sModal) {
@@ -3449,6 +4836,7 @@
       btn.textContent = '💊 Issue E-Prescription & Transmit';
     }
   }
+  window.submitPrescription = submitPrescription;
 
   async function loadMedicinesDropdown() {
     await ensureMedicinesLoaded();
@@ -3465,10 +4853,9 @@
   function loadMedicinesStockList() { return []; }
 
   function openGenericRxModal() {
-    const pat = prompt('Enter Patient ID or Name:');
-    if (!pat) return;
-    openRxModal(pat.trim(), '');
+    openRxModal('', '');
   }
+  window.openGenericRxModal = openGenericRxModal;
 
   function closeRxSuccessModal() {
     const m = $('rxSuccessModal');
@@ -3824,8 +5211,447 @@
 
 // (confirmAndLogout & doLogout defined at top of script)
 
+  // ==========================================================================
+  // DOCTOR CUSTOM AVAILABILITY / SHIFT HOURS CONTROLLER
+  // ==========================================================================
+  let isUpdatingSchedule = false;
+
+  function getMinutesFromTimeString(str) {
+    if (!str) return null;
+    str = str.trim();
+
+    // Format 1: "12:00 AM", "03:00 PM", "10:30 AM"
+    const ampmRegex = /^(\d{1,2}):(\d{2})(?:\s*(AM|PM))$/i;
+    const match = str.match(ampmRegex);
+    if (match) {
+      let h = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const period = match[3].toUpperCase();
+
+      if (period === 'AM') {
+        if (h === 12) h = 0; // 12:00 AM midnight is 00:00
+      } else if (period === 'PM') {
+        if (h !== 12) h += 12; // 01:00 PM -> 13, 03:00 PM -> 15, 12:00 PM -> 12
+      }
+      return (h * 60) + m;
+    }
+
+    // Format 2: Standard 24h format "00:00" - "23:59" from input.value
+    const standardMatch = str.match(/^(\d{1,2}):(\d{2})/);
+    if (standardMatch) {
+      let h = parseInt(standardMatch[1], 10);
+      const m = parseInt(standardMatch[2], 10);
+      return (h * 60) + m;
+    }
+
+    return null;
+  }
+
+  const parseTimeToMinutes = getMinutesFromTimeString;
+
+  function convertTo24Hour(timeStr) {
+    if (!timeStr) return "";
+    timeStr = timeStr.trim();
+    const match = timeStr.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+    if (!match) return timeStr;
+    let h = parseInt(match[1], 10);
+    const m = match[2];
+    const modifier = match[3] ? match[3].toUpperCase() : null;
+    if (modifier === 'PM' && h < 12) h += 12;
+    if (modifier === 'AM' && h === 12) h = 0;
+    return `${String(h).padStart(2, '0')}:${m}:00`;
+  }
+
+  function showDutyWarning(msg) {
+    const text = msg.startsWith('⚠️') ? msg : ('⚠️ ' + msg);
+    const msgEl = document.getElementById('customScheduleMsg');
+    if (msgEl) {
+      msgEl.textContent = text;
+      msgEl.style.color = 'var(--red, #ef4444)';
+      msgEl.style.display = 'block';
+    }
+    const endInput = document.getElementById('customScheduleEndTime');
+    if (endInput) {
+      endInput.style.borderColor = 'var(--red, #ef4444)';
+      endInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.2)';
+    }
+  }
+
+  function hideDutyWarning() {
+    const msgEl = document.getElementById('customScheduleMsg');
+    if (msgEl) {
+      if (msgEl.textContent && (msgEl.textContent.includes('strictly after') || msgEl.textContent.includes('identical'))) {
+        msgEl.style.display = 'none';
+        msgEl.textContent = '';
+      }
+    }
+    const endInput = document.getElementById('customScheduleEndTime');
+    if (endInput) {
+      endInput.style.borderColor = 'var(--border)';
+      endInput.style.boxShadow = 'none';
+    }
+  }
+
+  function disableSubmitButton() {
+    const btn = document.getElementById('btnUpdateCustomSchedule');
+    if (btn) {
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.style.cursor = 'not-allowed';
+    }
+  }
+
+  function enableSubmitButton() {
+    const btn = document.getElementById('btnUpdateCustomSchedule');
+    if (btn && !isUpdatingSchedule) {
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+    }
+  }
+
+  function showWarning(msg) {
+    showDutyWarning(msg);
+  }
+
+  function hideWarning() {
+    hideDutyWarning();
+  }
+
+  /**
+   * Fix Dynamic Validation and Status Label Computation:
+   * When start time or end time inputs change:
+   *   - startMins = parseTimeToMinutes(startTimeInput.value);
+   *   - endMins = parseTimeToMinutes(endTimeInput.value);
+   *   - if (endMins <= startMins):
+   *       Show warning: "⚠️ End Time must be strictly after Start Time."
+   *       Disable "#btnUpdateCustomSchedule" button.
+   *       Clear or hide status label.
+   *   - else (endMins > startMins):
+   *       Hide warning message.
+   *       Enable "#btnUpdateCustomSchedule" button.
+   *       Calculate duration: diffHours = (endMins - startMins) / 60;
+   *       Set #customScheduleStatusLabel:
+   *         If whole number: Partial Duty - ${diffHours} Hours (e.g. 11:00 AM to 02:00 PM = 180 mins / 60 = 3 Hours)
+   *         Else: Partial Duty - ${diffHours.toFixed(1)} Hours
+   */
+  function validateDutyTimes() {
+    const startTimeInput = document.getElementById('customScheduleStartTime');
+    const endTimeInput = document.getElementById('customScheduleEndTime');
+    const labelInput = document.getElementById('customScheduleStatusLabel');
+
+    if (!startTimeInput || !endTimeInput) return true;
+
+    const startVal = (startTimeInput.value || '').trim();
+    const endVal = (endTimeInput.value || '').trim();
+    if (!startVal || !endVal) return false;
+
+    const startMins = getMinutesFromTimeString(startVal);
+    const endMins = getMinutesFromTimeString(endVal);
+
+    if (startMins !== null && endMins !== null) {
+      if (endMins === startMins) {
+        showWarning("⚠️ End Time cannot be identical to Start Time.");
+        disableSubmitButton();
+        if (labelInput) {
+          labelInput.value = '';
+        }
+        return false;
+      } else {
+        hideWarning();
+        enableSubmitButton();
+        let diffMinutes = endMins - startMins;
+        if (diffMinutes < 0) {
+          // Cross-midnight / overnight shift (e.g. 11:00 PM to 02:00 AM)
+          diffMinutes += 24 * 60;
+        }
+        const diffHours = diffMinutes / 60;
+        if (labelInput) {
+          if (Number.isInteger(diffHours)) {
+            labelInput.value = `Partial Duty - ${diffHours} Hours`;
+          } else {
+            labelInput.value = `Partial Duty - ${diffHours.toFixed(1)} Hours`;
+          }
+        }
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function calculateCustomStatusLabel() {
+    return validateDutyTimes();
+  }
+
+  function initCustomScheduleCard() {
+    const dateInput = document.getElementById('customScheduleDate');
+    if (!dateInput) return;
+
+    // Calculate today and tomorrow dates
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowStr = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
+
+    // Set min to today and default date to tomorrow
+    dateInput.min = todayStr;
+    if (!dateInput.value) {
+      dateInput.value = tomorrowStr;
+    }
+
+    validateDutyTimes();
+    onCustomScheduleDateChanged();
+    loadDoctorCustomSchedules();
+  }
+
+  async function onCustomScheduleDateChanged() {
+    const dateInput = document.getElementById('customScheduleDate');
+    if (!dateInput || !dateInput.value) return;
+
+    const docIdentifier = (globalDoctorData && globalDoctorData.doctor && (globalDoctorData.doctor.name || globalDoctorData.doctor.doctor_name))
+      || ("{{ doctor.name if doctor else '' }}")
+      || ("{{ doctor.doctor_name if doctor else '' }}");
+
+    if (!docIdentifier) return;
+
+    try {
+      const url = `/api/method/hospital_management.api.get_doctor_custom_schedule?doctor=${encodeURIComponent(docIdentifier)}&date=${encodeURIComponent(dateInput.value)}`;
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        const sched = data.message && data.message.schedule;
+        if (sched) {
+          if (sched.start_time_24 || sched.start_time) {
+            const s = (sched.start_time_24 || sched.start_time).substring(0, 5);
+            const startInput = document.getElementById('customScheduleStartTime');
+            if (startInput) startInput.value = s;
+          }
+          if (sched.end_time_24 || sched.end_time) {
+            const e = (sched.end_time_24 || sched.end_time).substring(0, 5);
+            const endInput = document.getElementById('customScheduleEndTime');
+            if (endInput) endInput.value = e;
+          }
+          if (sched.status_label) {
+            const labelInput = document.getElementById('customScheduleStatusLabel');
+            if (labelInput) labelInput.value = sched.status_label;
+          }
+          validateDutyTimes();
+        } else {
+          validateDutyTimes();
+        }
+      }
+    } catch (e) {
+      console.warn('Could not check schedule for date:', e);
+    }
+  }
+
+  async function updateDoctorCustomSchedule() {
+    if (isUpdatingSchedule) return;
+
+    const dateInput = document.getElementById('customScheduleDate');
+    const startInput = document.getElementById('customScheduleStartTime');
+    const endInput = document.getElementById('customScheduleEndTime');
+    const labelInput = document.getElementById('customScheduleStatusLabel');
+    const btn = document.getElementById('btnUpdateCustomSchedule');
+    const icon = document.getElementById('btnUpdateCustomScheduleIcon');
+    const text = document.getElementById('btnUpdateCustomScheduleText');
+    const msgEl = document.getElementById('customScheduleMsg');
+
+    if (!dateInput || !startInput || !endInput) return;
+
+    const dateVal = (dateInput.value || '').trim();
+    const startVal = (startInput.value || '').trim();
+    const endVal = (endInput.value || '').trim();
+    const labelVal = (labelInput ? labelInput.value : '').trim();
+
+    if (!dateVal) {
+      showToast('Please select a valid date', 'error');
+      dateInput.focus();
+      return;
+    }
+
+    if (!startVal || !endVal) {
+      showToast('Please specify both start and end time', 'error');
+      return;
+    }
+
+    // Validate using robust minutes comparison
+    if (!validateDutyTimes()) {
+      showToast('End Time must be strictly after Start Time.', 'error');
+      if (window.showCarePlusToast) {
+        showCarePlusToast('End Time must be strictly after Start Time.', 'warning', 'Invalid Time Range');
+      }
+      return;
+    }
+
+    const docIdentifier = (globalDoctorData && globalDoctorData.doctor && (globalDoctorData.doctor.name || globalDoctorData.doctor.doctor_name))
+      || ("{{ doctor.name if doctor else '' }}")
+      || ("{{ doctor.doctor_name if doctor else '' }}");
+
+    isUpdatingSchedule = true;
+    if (btn) {
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+    }
+    if (icon) icon.textContent = '⏳';
+    if (text) text.textContent = 'Updating...';
+    if (msgEl) msgEl.style.display = 'none';
+
+    try {
+      const payload = {
+        doctor: docIdentifier,
+        date: dateVal,
+        start_time: convertTo24Hour(startVal),
+        end_time: convertTo24Hour(endVal),
+        status_label: labelVal
+      };
+
+      const res = await fetch('/api/method/hospital_management.api.set_doctor_custom_schedule', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': (window.frappe && window.frappe.csrf_token) || ''
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `Server returned HTTP ${res.status}`);
+      }
+
+      const resData = await res.json();
+      const result = resData.message || resData;
+
+      if (result && result.status === 'error') {
+        throw new Error(result.message || 'Failed to update schedule');
+      }
+
+      const successMsg = result.message || 'Availability updated successfully!';
+      showToast(successMsg, 'success');
+      if (window.showCarePlusToast) {
+        showCarePlusToast(successMsg, 'success', 'Schedule Updated');
+      }
+      if (window.frappe && window.frappe.show_alert) {
+        frappe.show_alert({ message: successMsg, indicator: 'green' });
+      }
+
+      if (msgEl) {
+        msgEl.textContent = '✓ ' + successMsg;
+        msgEl.style.color = 'var(--green)';
+        msgEl.style.display = 'block';
+      }
+
+      await loadDoctorCustomSchedules();
+    } catch (err) {
+      console.error('Error updating doctor custom schedule:', err);
+      const errMsg = err.message || 'Failed to update schedule';
+      showToast(errMsg, 'error');
+      if (window.showCarePlusToast) showCarePlusToast(errMsg, 'error', 'Error');
+      if (msgEl) {
+        msgEl.textContent = '⚠️ ' + errMsg;
+        msgEl.style.color = 'var(--red)';
+        msgEl.style.display = 'block';
+      }
+    } finally {
+      isUpdatingSchedule = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+      if (icon) icon.textContent = '📅';
+      if (text) text.textContent = 'Update Availability';
+    }
+  }
+
+  async function loadDoctorCustomSchedules() {
+    const listEl = document.getElementById('doctorCustomSchedulesList');
+    if (!listEl) return;
+
+    const docIdentifier = (globalDoctorData && globalDoctorData.doctor && (globalDoctorData.doctor.name || globalDoctorData.doctor.doctor_name))
+      || ("{{ doctor.name if doctor else '' }}")
+      || ("{{ doctor.doctor_name if doctor else '' }}");
+
+    if (!docIdentifier) return;
+
+    try {
+      const res = await fetch(`/api/method/hospital_management.api.get_doctor_custom_schedule?doctor=${encodeURIComponent(docIdentifier)}`);
+      if (!res.ok) return;
+
+      const data = await res.json();
+      const schedules = (data.message && data.message.schedules) || [];
+
+      if (!schedules || schedules.length === 0) {
+        listEl.innerHTML = `
+          <div style="color:var(--text-dim); font-size:13px; padding:12px; text-align:center; background:var(--surface3); border-radius:8px;">
+            No custom schedule exceptions set yet. Standard clinic hours apply.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = schedules.map(s => `
+        <div class="custom-schedule-item" style="display:flex; justify-content:space-between; align-items:center; background:var(--surface3); border:1px solid var(--border); border-radius:8px; padding:12px 16px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <strong style="color:var(--text); font-size:14px;">${escapeHtml(s.date_label || s.schedule_date)} (${escapeHtml(s.schedule_date)})</strong>
+              <span class="badge" style="background:rgba(99,102,241,0.15); color:var(--indigo); border:1px solid rgba(99,102,241,0.3); font-size:11px; padding:2px 8px; border-radius:10px;">
+                ${escapeHtml(s.status_label || 'Custom Shift')}
+              </span>
+            </div>
+            <div style="color:var(--text-dim); font-size:12px;">
+              Working Window: <span style="color:var(--text); font-weight:600;">${escapeHtml(s.duty_window || `${s.start_time} - ${s.end_time}`)}</span>
+            </div>
+          </div>
+          <span class="badge" style="background:rgba(34,197,94,0.15); color:var(--green); border:1px solid rgba(34,197,94,0.3); font-size:11px; padding:4px 10px; border-radius:12px;">
+            Active
+          </span>
+        </div>
+      `).join('');
+
+      // Also update todayShiftNoticeBanner in #panel-today if applicable
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const todaySched = schedules.find(s => s.schedule_date === todayStr);
+      const banner = document.getElementById('todayShiftNoticeBanner');
+      const bannerText = document.getElementById('todayShiftNoticeText');
+      if (banner && bannerText) {
+        if (todaySched) {
+          banner.style.display = 'block';
+          bannerText.textContent = `Today's Shift: ${todaySched.duty_window} (${todaySched.status_label})`;
+        } else {
+          banner.style.display = 'none';
+        }
+      }
+    } catch (e) {
+      console.warn('Could not load custom schedules:', e);
+    }
+  }
+
+  window.getMinutesFromTimeString = getMinutesFromTimeString;
+  window.parseTimeToMinutes = getMinutesFromTimeString;
+  window.convertTo24Hour = convertTo24Hour;
+  window.showDutyWarning = showDutyWarning;
+  window.hideDutyWarning = hideDutyWarning;
+  window.disableSubmitButton = disableSubmitButton;
+  window.enableSubmitButton = enableSubmitButton;
+  window.showWarning = showWarning;
+  window.hideWarning = hideWarning;
+  window.validateDutyTimes = validateDutyTimes;
+  window.calculateCustomStatusLabel = calculateCustomStatusLabel;
+  window.initCustomScheduleCard = initCustomScheduleCard;
+  window.onCustomScheduleDateChanged = onCustomScheduleDateChanged;
+  window.updateDoctorCustomSchedule = updateDoctorCustomSchedule;
+  window.loadDoctorCustomSchedules = loadDoctorCustomSchedules;
+
   loadMedicinesDropdown();
   loadDoctorDashboard();
+  initCustomScheduleCard();
 
   // ==========================================================================
   // PATIENT MEDICAL HISTORY TIMELINE CONTROLLER
@@ -3979,8 +5805,8 @@
             const isFull = (v && String(v).length > 35) || k.toLowerCase().includes('instruction') || k.toLowerCase().includes('treatment') || k.toLowerCase().includes('notes') || k.toLowerCase().includes('reason');
             return `
               <div class="timeline-detail-col ${isFull ? 'full-span' : ''}">
-                <span class="timeline-detail-lbl">${escapeHtml(k)}</span>
-                <span class="timeline-detail-val">${escapeHtml(String(v || '—'))}</span>
+                <span class="timeline-detail-lbl detail-label">${escapeHtml(k)}</span>
+                <span class="timeline-detail-val detail-value">${escapeHtml(String(v || '—'))}</span>
               </div>
             `;
           }).join('') + `</div>`;
@@ -4004,14 +5830,14 @@
           <div class="timeline-node-icon ${typeCls}" title="${escapeHtml(typeLabel)}">
             ${ev.icon || '📌'}
           </div>
-          <div class="timeline-card">
+          <div class="timeline-card prescription-card timeline-item-body">
             <div class="timeline-card-meta">
               <span class="timeline-card-date">
                 📅 ${formattedDate}${timeStr}
               </span>
               <span class="timeline-badge ${badgeCls}">${escapeHtml(typeLabel)}</span>
             </div>
-            <div class="timeline-card-title">${escapeHtml(ev.title || 'Clinical Entry')}</div>
+            <h4 class="timeline-card-title rx-title" style="margin:0 0 4px 0;">${escapeHtml(ev.title || 'Clinical Entry')}</h4>
             <div class="timeline-card-sub">${escapeHtml(ev.subtitle || '')}</div>
             ${detailsHtml}
             ${actionLink}
@@ -4490,6 +6316,32 @@
         console.warn('Auto-print exception:', err);
       }
     }, 250);
+  }
+
+  // CarePlus Theme Toggle & Persistence
+  function setupCarePlusThemeToggle() {
+    const btn = document.getElementById('theme-toggle-btn');
+    if (!btn) return;
+    const currentTheme = localStorage.getItem('careplus_theme') || 'dark';
+    if (currentTheme === 'light') {
+      document.body.classList.add('light-theme');
+      btn.textContent = '☀️';
+    } else {
+      document.body.classList.remove('light-theme');
+      btn.textContent = '🌙';
+    }
+
+    btn.addEventListener('click', function () {
+      const isLight = document.body.classList.toggle('light-theme');
+      const newTheme = isLight ? 'light' : 'dark';
+      btn.textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('careplus_theme', newTheme);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupCarePlusThemeToggle);
+  } else {
+    setupCarePlusThemeToggle();
   }
 
 </script>
